@@ -1,0 +1,207 @@
+/* ═══ HEADER — SWISS MODERN COMPACT ═══ */
+
+.header {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  height: 72px;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  /* Visible visible frame on all sides */
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+.headerInner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ─── BRAND ──────────────────────────── */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.logoMark {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--blanc);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.logoDot {
+  width: 4px;
+  height: 4px;
+  background: var(--blanc);
+  border-radius: 0;
+  /* Square logo mark */
+}
+
+/* ─── NAV ────────────────────────────── */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  /* Plus d'espace entre les liens */
+  margin-left: auto;
+  /* Push to right */
+  margin-right: 48px;
+}
+
+.navLink {
+  position: relative;
+  padding: 8px 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--gris-texte-sec);
+  text-decoration: none;
+  transition: color 0.3s var(--ease-apple);
+}
+
+.navLink::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--blanc);
+  transition: width 0.3s var(--ease-apple);
+}
+
+.navLink:hover {
+  color: var(--blanc);
+}
+
+.navLink:hover::after,
+.navLink.active::after {
+  width: 100%;
+}
+
+.navLink.active {
+  color: var(--blanc);
+}
+
+/* ─── ACTIONS ────────────────────────── */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.socialBtn {
+  color: var(--gris-moyen);
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+}
+
+.socialBtn:hover {
+  color: var(--blanc);
+}
+
+.ctaBtn {
+  background: var(--blanc);
+  color: var(--noir);
+  padding: 10px 20px;
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  transition: all 0.3s var(--ease-apple);
+  border: 1px solid var(--blanc);
+}
+
+.ctaBtn:hover {
+  background: transparent;
+  color: var(--blanc);
+}
+
+/* ─── MOBILE ─────────────────────────── */
+.menuToggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.menuToggle span {
+  display: block;
+  width: 20px;
+  height: 1.5px;
+  background: var(--blanc);
+}
+
+.mobileMenu {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.mobileNav {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mobileLink {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-transform: uppercase;
+  color: var(--blanc);
+  text-decoration: none;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  letter-spacing: 0.1em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mobileLink:last-child {
+  border-bottom: none;
+}
+
+@media (max-width: 768px) {
+
+  .nav,
+  .actions {
+    display: none;
+  }
+
+  .menuToggle {
+    display: flex;
+  }
+
+  .headerInner {
+    padding: 0 16px;
+  }
+}

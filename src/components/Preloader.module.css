@@ -1,0 +1,125 @@
+/* ═══ PRELOADER — PREMIUM DARK ═══ */
+
+.preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: #050505;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.preloaderContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    z-index: 2;
+}
+
+/* ─── LOGO ───────────────────────────── */
+.logoContainer {
+    position: relative;
+}
+
+.logoOuter {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logoInner {
+    width: 52px;
+    height: 52px;
+    background: linear-gradient(135deg, #ffffff 0%, #b0b0b0 100%);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+        0 0 40px rgba(255, 255, 255, 0.1),
+        0 0 80px rgba(255, 255, 255, 0.05);
+}
+
+.logoLetters {
+    font-family: var(--font-sans, 'Inter', sans-serif);
+    font-size: 20px;
+    font-weight: 800;
+    color: #050505;
+    letter-spacing: -1px;
+}
+
+.spinRing {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.progressCircle {
+    transition: stroke-dasharray 0.15s ease-out;
+}
+
+/* ─── PROGRESS BAR ───────────────────── */
+.progressInfo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 200px;
+}
+
+.progressBar {
+    width: 100%;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 1px;
+    overflow: hidden;
+}
+
+.progressFill {
+    height: 100%;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.8));
+    border-radius: 1px;
+    transition: width 0.15s ease-out;
+}
+
+.progressMeta {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.progressLabel {
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 10px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+}
+
+.progressPercent {
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 10px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.6);
+    letter-spacing: 0.05em;
+}
+
+/* ─── BACKGROUND GRID ────────────────── */
+.bgGrid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.5;
+}

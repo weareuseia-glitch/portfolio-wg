@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OneTap Santé - Bénin</title>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0f8a6b",
+                        "secondary": "#DF7C47",
+                        "background-light": "#f9fafb",
+                        "background-dark": "#1c1f22",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#2d3135",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"],
+                        "body": ["Manrope", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem", 
+                        "lg": "0.5rem", 
+                        "xl": "0.75rem", 
+                        "2xl": "1rem",
+                        "3xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                        'card': '0 0 0 1px rgba(0,0,0,0.03), 0 2px 8px rgba(0,0,0,0.04)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Epilogue', 'Noto Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-[#111816] dark:text-gray-100 transition-colors duration-200">
+<div class="relative flex h-full min-h-screen w-full flex-col mx-auto max-w-md bg-background-light dark:bg-background-dark overflow-x-hidden pb-24">
+<!-- Top App Bar -->
+<div class="sticky top-0 z-30 flex items-center bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md p-4 pb-2 justify-between border-b border-gray-100 dark:border-gray-800">
+<div class="text-[#111816] dark:text-white flex size-10 shrink-0 items-center justify-center rounded-full active:bg-gray-100 dark:active:bg-gray-800 cursor-pointer">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</div>
+<h2 class="text-[#111816] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Santé</h2>
+<div class="flex w-10 items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[24px]">help</span>
+</div>
+</div>
+<!-- Hero Section: Digital Health Card -->
+<div class="p-4 pt-6">
+<div class="relative w-full overflow-hidden rounded-2xl bg-gradient-to-br from-primary to-[#095c47] shadow-lg text-white p-6 aspect-[1.58/1]">
+<!-- Decorative Pattern -->
+<div class="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10 blur-2xl"></div>
+<div class="absolute -left-10 -bottom-10 h-32 w-32 rounded-full bg-white/10 blur-xl"></div>
+<div class="relative flex flex-col justify-between h-full z-10">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-white/90">verified_user</span>
+<span class="text-sm font-medium tracking-wide text-white/90">OneTap Assure</span>
+</div>
+<span class="text-xs font-bold bg-white/20 px-2 py-1 rounded backdrop-blur-sm">ACTIF</span>
+</div>
+<div class="mt-4">
+<p class="text-white/70 text-xs font-medium uppercase tracking-wider mb-1">Solde Santé</p>
+<h1 class="text-3xl font-bold tracking-tight">25.000 <span class="text-lg font-normal text-white/80">XOF</span></h1>
+</div>
+<div class="mt-auto pt-4 border-t border-white/20 flex justify-between items-end">
+<div>
+<p class="text-white/60 text-[10px] uppercase tracking-wider">ID Membre</p>
+<p class="font-mono text-base tracking-wider">8900 1234 5678</p>
+</div>
+<div class="bg-white p-1 rounded">
+<!-- Using a CSS gradient to simulate QR for performance/no-image rule -->
+<div aria-label="QR Code" class="w-8 h-8 bg-[conic-gradient(at_top_right,_var(--tw-gradient-stops))] from-gray-900 via-gray-100 to-gray-900 opacity-80"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Actions Grid -->
+<div class="px-4 py-2">
+<h3 class="text-[#111816] dark:text-white text-base font-bold leading-tight tracking-tight mb-3 px-1">Actions Rapides</h3>
+<div class="grid grid-cols-3 gap-3">
+<!-- Action 1 -->
+<button class="group flex flex-col items-center gap-3 p-4 rounded-xl bg-surface-light dark:bg-surface-dark shadow-card active:scale-95 transition-transform duration-100">
+<div class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 group-hover:bg-blue-100 dark:group-hover:bg-blue-900/50 transition-colors">
+<span class="material-symbols-outlined text-[28px]">stethoscope</span>
+</div>
+<span class="text-sm font-medium text-center text-gray-700 dark:text-gray-200">Consultation</span>
+</button>
+<!-- Action 2 -->
+<button class="group flex flex-col items-center gap-3 p-4 rounded-xl bg-surface-light dark:bg-surface-dark shadow-card active:scale-95 transition-transform duration-100">
+<div class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 group-hover:bg-emerald-100 dark:group-hover:bg-emerald-900/50 transition-colors">
+<span class="material-symbols-outlined text-[28px]">pill</span>
+</div>
+<span class="text-sm font-medium text-center text-gray-700 dark:text-gray-200">Pharmacie</span>
+</button>
+<!-- Action 3 -->
+<button class="group flex flex-col items-center gap-3 p-4 rounded-xl bg-surface-light dark:bg-surface-dark shadow-card active:scale-95 transition-transform duration-100">
+<div class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 group-hover:bg-purple-100 dark:group-hover:bg-purple-900/50 transition-colors">
+<span class="material-symbols-outlined text-[28px]">biotech</span>
+</div>
+<span class="text-sm font-medium text-center text-gray-700 dark:text-gray-200">Analyses</span>
+</button>
+</div>
+</div>
+<!-- Nearby Partners Section (Horizontal Scroll) -->
+<div class="pt-6 pb-2">
+<div class="flex items-center justify-between px-4 mb-3">
+<h3 class="text-[#111816] dark:text-white text-base font-bold leading-tight tracking-tight">Partenaires à proximité</h3>
+<a class="text-primary text-sm font-semibold" href="#">Voir tout</a>
+</div>
+<div class="flex overflow-x-auto gap-4 px-4 pb-4 hide-scrollbar snap-x snap-mandatory">
+<!-- Partner Card 1 -->
+<div class="snap-center shrink-0 w-64 flex flex-col rounded-xl bg-surface-light dark:bg-surface-dark shadow-soft overflow-hidden border border-gray-100 dark:border-gray-800">
+<div class="relative h-32 w-full bg-gray-200 dark:bg-gray-700">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Façade moderne de l'Hôpital CNHU à Cotonou" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCULKN3iiKQZjCuFhbIsWDwJtr6Jmf3Sh3yUPm3vkEiBibE6xfQbL_bn0pm7-3mjOQW9BREfqmKyON3BeS1roOhamxIz2-lKt3ZpEAN7k1-KZQ8rvocklFz4RRxtd_cV-iTNOxa-f4SKhWUYnpXISS4VaPoVL6yUTetWwGY05nnUdA-kjvQWDc_c3rPYsojx4eE7pCgyDYd50JbZePH7l4tRqVuCf18dsSEd4xS_k_V_hKv1ZnJdQI1wSKq7yC9WS5KEksHjsW5d3U');"></div>
+<div class="absolute top-2 right-2 bg-green-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide">Ouvert</div>
+</div>
+<div class="p-3">
+<h4 class="font-bold text-[#111816] dark:text-white text-base truncate">CNHU Cotonou</h4>
+<p class="text-gray-500 dark:text-gray-400 text-xs mb-2">Hôpital Public • 0.8 km</p>
+<div class="flex items-center gap-1 text-primary text-xs font-semibold">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>Partenaire Certifié</span>
+</div>
+</div>
+</div>
+<!-- Partner Card 2 -->
+<div class="snap-center shrink-0 w-64 flex flex-col rounded-xl bg-surface-light dark:bg-surface-dark shadow-soft overflow-hidden border border-gray-100 dark:border-gray-800">
+<div class="relative h-32 w-full bg-gray-200 dark:bg-gray-700">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Intérieur propre de la Pharmacie Camp Guezo" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB4DbzH5cD0No5-JmOiFyU4QHW9CgLYxolBAfQitTtfmrmPF0kljjc_9oJzsloAbPA73Zof8MmV4G-KhHJv0DU_ak6fb7j7qtJaXH7_zB1ZJQByGhIX1XycpLiltzM4cTZQ8W1cT-0N6mowlQu4grmTaNGHDLYaULgLGeRVOcJE1NCmlZmnJH4HLI7hVSnrX9P0iHHJVDugbah8oc_Psa1ekhpu6YB3pEvgWOAhTQR2H0bHmumO9xT43oDR3qO6X-DNMbLubXdM4fI');"></div>
+<div class="absolute top-2 right-2 bg-green-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide">Ouvert</div>
+</div>
+<div class="p-3">
+<h4 class="font-bold text-[#111816] dark:text-white text-base truncate">Pharmacie Camp Guezo</h4>
+<p class="text-gray-500 dark:text-gray-400 text-xs mb-2">Pharmacie de garde • 1.2 km</p>
+<div class="flex items-center gap-1 text-primary text-xs font-semibold">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>Partenaire Certifié</span>
+</div>
+</div>
+</div>
+<!-- Partner Card 3 -->
+<div class="snap-center shrink-0 w-64 flex flex-col rounded-xl bg-surface-light dark:bg-surface-dark shadow-soft overflow-hidden border border-gray-100 dark:border-gray-800">
+<div class="relative h-32 w-full bg-gray-200 dark:bg-gray-700">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Équipement de laboratoire médical moderne" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDAWV9ihyPgZWkt7EfId5noeHYV2bRxO9ZXkqNOhWF6der9Jvx9jA3JY0ZM4XkQ3__-Dh6OOD-EBEQfJiyx9OLbziQK1WRxkHfJw9eUWMfntwx5dLb6ol24eVT0oSgkPgN21bPcRCAjexBEg033TF84FisV-7-VfMSrBVbfhYSDc6nxF2zoc5J1fGD-okddLtznxhJKMo3wChb7mHpbROl4pJk33mZf-Eclmo0Qo0z3eLZXz3TfS6Ra2iDQaLiizzpKn7itJLcVtKE');"></div>
+<div class="absolute top-2 right-2 bg-gray-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide">Fermé</div>
+</div>
+<div class="p-3">
+<h4 class="font-bold text-[#111816] dark:text-white text-base truncate">BioLab Benin</h4>
+<p class="text-gray-500 dark:text-gray-400 text-xs mb-2">Laboratoire d'analyses • 2.5 km</p>
+<div class="flex items-center gap-1 text-primary text-xs font-semibold">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>Partenaire Certifié</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Transactions -->
+<div class="px-4 py-2">
+<h3 class="text-[#111816] dark:text-white text-base font-bold leading-tight tracking-tight mb-3">Dépenses Récentes</h3>
+<div class="flex flex-col gap-3">
+<!-- Transaction Item -->
+<div class="flex items-center justify-between p-3 rounded-xl bg-surface-light dark:bg-surface-dark border border-gray-100 dark:border-gray-800">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center w-10 h-10 rounded-full bg-orange-50 dark:bg-orange-900/20 text-orange-600 dark:text-orange-400">
+<span class="material-symbols-outlined text-[20px]">prescriptions</span>
+</div>
+<div>
+<p class="text-sm font-bold text-[#111816] dark:text-white">Pharmacie Jonquet</p>
+<p class="text-xs text-gray-500 dark:text-gray-400">Aujourd'hui, 14:30</p>
+</div>
+</div>
+<span class="text-sm font-bold text-[#111816] dark:text-white">- 4.500 F</span>
+</div>
+<!-- Transaction Item -->
+<div class="flex items-center justify-between p-3 rounded-xl bg-surface-light dark:bg-surface-dark border border-gray-100 dark:border-gray-800">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center w-10 h-10 rounded-full bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400">
+<span class="material-symbols-outlined text-[20px]">medical_services</span>
+</div>
+<div>
+<p class="text-sm font-bold text-[#111816] dark:text-white">Clinique Mahuna</p>
+<p class="text-xs text-gray-500 dark:text-gray-400">Hier, 09:15</p>
+</div>
+</div>
+<span class="text-sm font-bold text-[#111816] dark:text-white">- 15.000 F</span>
+</div>
+<!-- Transaction Item -->
+<div class="flex items-center justify-between p-3 rounded-xl bg-surface-light dark:bg-surface-dark border border-gray-100 dark:border-gray-800">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center w-10 h-10 rounded-full bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400">
+<span class="material-symbols-outlined text-[20px]">hematology</span>
+</div>
+<div>
+<p class="text-sm font-bold text-[#111816] dark:text-white">Laboratoire X</p>
+<p class="text-xs text-gray-500 dark:text-gray-400">12 Oct, 11:00</p>
+</div>
+</div>
+<span class="text-sm font-bold text-[#111816] dark:text-white">- 8.200 F</span>
+</div>
+</div>
+</div>
+<!-- Spacer for Bottom Nav -->
+<div class="h-6"></div>
+<!-- Bottom Navigation Bar -->
+<div class="fixed bottom-0 left-0 right-0 z-40 bg-white/90 dark:bg-[#1c1f22]/90 backdrop-blur-lg border-t border-gray-200 dark:border-gray-800 pb-safe max-w-md mx-auto">
+<div class="flex items-center justify-around h-[60px] px-2">
+<!-- Home Tab -->
+<button class="flex flex-col items-center justify-center gap-1 w-14 h-full text-gray-400 dark:text-gray-500">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<span class="text-[10px] font-medium">Accueil</span>
+</button>
+<!-- Transport Tab -->
+<button class="flex flex-col items-center justify-center gap-1 w-14 h-full text-gray-400 dark:text-gray-500">
+<span class="material-symbols-outlined text-[24px]">directions_bus</span>
+<span class="text-[10px] font-medium">Transport</span>
+</button>
+<!-- Health Tab (Active) -->
+<div class="relative -top-5">
+<button class="flex items-center justify-center w-14 h-14 rounded-full bg-primary text-white shadow-lg shadow-primary/40 transform transition-transform active:scale-95">
+<span class="material-symbols-outlined text-[28px]">ecg_heart</span>
+</button>
+</div>
+<!-- Shop Tab -->
+<button class="flex flex-col items-center justify-center gap-1 w-14 h-full text-gray-400 dark:text-gray-500">
+<span class="material-symbols-outlined text-[24px]">shopping_bag</span>
+<span class="text-[10px] font-medium">Achats</span>
+</button>
+<!-- Profile Tab -->
+<button class="flex flex-col items-center justify-center gap-1 w-14 h-full text-gray-400 dark:text-gray-500">
+<span class="material-symbols-outlined text-[24px]">person</span>
+<span class="text-[10px] font-medium">Profil</span>
+</button>
+</div>
+<!-- iOS Home Indicator Safe Area -->
+<div class="h-1 w-full"></div>
+</div>
+</div>
+</body></html>

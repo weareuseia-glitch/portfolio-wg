@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Connexion - MenuKR</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ffbc0d",
+                        "primary-glow": "#ffbc0d",
+                        "background-light": "#FFFFFF",
+                        "background-dark": "#FFFFFF",
+                        "surface-dark": "#FFFFFF",
+                        "border-dark": "#E5E5E5",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "body": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "2xl": "1.5rem", "full": "9999px" },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                        'hero-glow': 'radial-gradient(circle at center, rgba(255, 214, 0, 0.15) 0%, rgba(255, 255, 255, 0) 70%)',
+                        'card-gradient': 'linear-gradient(180deg, #FFFFFF 0%, #FAFAFA 100%)',
+                    }
+                },
+            },
+        }</script>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-black antialiased selection:bg-primary selection:text-black flex flex-col min-h-screen">
+    <!-- Navigation (Simplified for Auth Pages) -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center group cursor-pointer">
+                <span
+                    class="text-2xl font-black tracking-tight text-black group-hover:text-primary transition-colors duration-300">MenuKR</span>
+            </a>
+            <a href="index.html"
+                class="text-sm font-medium text-gray-600 hover:text-black transition-colors flex items-center gap-2">
+                <span class="material-symbols-outlined text-sm">arrow_back</span> Retour au site
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="relative pt-16 pb-12 flex-grow flex items-center justify-center px-6 md:px-10">
+        <!-- Background Glow -->
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full max-w-4xl bg-hero-glow pointer-events-none z-0 opacity-50">
+        </div>
+
+        <div class="w-full max-w-md relative z-10">
+            <div class="bg-white border border-gray-200 p-8 rounded-2xl shadow-2xl">
+                <div class="text-center mb-8">
+                    <h1 class="text-2xl font-bold text-black mb-2">Heureux de vous revoir</h1>
+                    <p class="text-gray-600">Votre tableau de bord vous attend.</p>
+                </div>
+
+                <form class="space-y-4">
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email
+                            professionnel</label>
+                        <input type="email" id="email" name="email"
+                            class="w-full bg-background-dark border border-gray-200 rounded-lg px-4 py-3 text-black focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all placeholder-gray-600"
+                            placeholder="vous@restaurant.com" required>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="password" class="block text-sm font-medium text-gray-700">Mot de passe</label>
+                            <a href="#" class="text-xs text-primary hover:text-primary-glow transition-colors">Mot de
+                                passe oublié ?</a>
+                        </div>
+                        <input type="password" id="password" name="password"
+                            class="w-full bg-background-dark border border-gray-200 rounded-lg px-4 py-3 text-black focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all placeholder-gray-600"
+                            placeholder="••••••••" required>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full bg-primary hover:bg-primary-glow text-black font-bold py-3.5 rounded-lg transition-all duration-300 shadow-lg shadow-primary/20 hover:shadow-primary/40">
+                        Accéder à mon espace
+                    </button>
+                </form>
+
+                <div class="mt-8 pt-6 border-t border-gray-100 text-center">
+                    <p class="text-gray-600 text-sm">
+                        Pas encore de compte ?
+                        <a href="inscription.html"
+                            class="text-primary hover:text-primary-glow font-medium transition-colors">Créer un compte
+                            en 2 minutes</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer (Simplified) -->
+    <footer class="border-t border-gray-100 py-8 text-center text-black text-xs">
+        <p>© 2026 MenuKR Inc. Tous droits réservés. <a href="confidentialite.html"
+                class="hover:text-black">Confidentialité</a> &bull; <a href="cgu.html" class="hover:text-black">CGU</a>
+        </p>
+    </footer>
+
+    </main>
+
+    <script src="assets/js/script.js"></script>
+
+
+    <!-- Cookie Consent Banner -->
+    <div id="cookieConsent"
+        class="fixed bottom-0 left-0 right-0 z-50 transform translate-y-0 transition-transform duration-300 hidden">
+        <div class="bg-black border-t-4 border-primary shadow-2xl">
+            <div class="max-w-6xl mx-auto px-6 md:px-10 py-4">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                    <!-- Cookie Message -->
+                    <div class="flex items-center gap-4 flex-1">
+                        <span class="material-symbols-outlined text-primary text-3xl flex-shrink-0">cookie</span>
+                        <div>
+                            <p class="text-white font-medium mb-1">🍪 Nous utilisons des cookies</p>
+                            <p class="text-gray-400 text-sm">Ce site utilise des cookies pour améliorer votre
+                                expérience. En continuant, vous acceptez notre <a href="cookies.html"
+                                    class="text-primary hover:underline">politique de cookies</a>.</p>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex gap-3 flex-shrink-0">
+                        <button id="rejectCookies"
+                            class="px-6 md:px-10 py-2.5 bg-gray-800 text-white rounded-lg hover:bg-gray-700 transition-colors duration-300 font-medium text-sm">
+                            Refuser
+                        </button>
+                        <button id="acceptCookies"
+                            class="px-6 md:px-10 py-2.5 bg-primary text-black rounded-lg hover:bg-yellow-400 transition-colors duration-300 font-bold text-sm shadow-lg">
+                            Accepter
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Widget -->
+    <div id="chatbotWidget" class="fixed bottom-6 right-6 z-40">
+        <!-- Chat Bubble Container -->
+        <div id="chatBubble"
+            class="absolute bottom-20 right-0 w-[380px] bg-white rounded-2xl shadow-2xl border-2 border-gray-200 overflow-hidden transform scale-0 origin-bottom-right transition-transform duration-300 opacity-0">
+            <!-- Chat Header -->
+            <div class="bg-primary p-4 flex items-center justify-between border-b-2 border-black">
+                <div class="flex items-center gap-3">
+                    <div class="size-10 bg-black rounded-full flex items-center justify-center">
+                        <span class="material-symbols-outlined text-primary text-xl">support_agent</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-black">MenuKR Assistant</h3>
+                        <p class="text-xs text-black/70">En ligne • Réponse instantanée</p>
+                    </div>
+                </div>
+                <button id="closeChatBtn"
+                    class="size-8 rounded-full hover:bg-black/10 flex items-center justify-center transition-colors">
+                    <span class="material-symbols-outlined text-black">close</span>
+                </button>
+            </div>
+
+            <!-- Chat Messages -->
+            <div id="chatMessages" class="h-[400px] overflow-y-auto p-4 bg-gray-50">
+                <!-- Welcome Message -->
+                <div class="flex gap-3 mb-4">
+                    <div class="size-8 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
+                        <span class="material-symbols-outlined text-black text-sm">smart_toy</span>
+                    </div>
+                    <div class="bg-white rounded-2xl rounded-tl-none p-3 shadow-sm max-w-[280px]">
+                        <p class="text-sm text-gray-800">
+                            👋 Bonjour! Je suis l'assistant virtuel MenuKR. Comment puis-je vous aider aujourd'hui?
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Quick Questions -->
+                <div class="mb-4">
+                    <p class="text-xs text-gray-500 mb-2 px-2">Questions fréquentes :</p>
+                    <div class="flex flex-col gap-2">
+                        <button
+                            class="faq-btn text-left px-4 py-2.5 bg-white hover:bg-primary/10 rounded-xl text-sm text-gray-700 hover:text-black transition-colors border border-gray-200 hover:border-primary"
+                            data-question="Quels sont vos tarifs?">
+                            💰 Quels sont vos tarifs?
+                        </button>
+                        <button
+                            class="faq-btn text-left px-4 py-2.5 bg-white hover:bg-primary/10 rounded-xl text-sm text-gray-700 hover:text-black transition-colors border border-gray-200 hover:border-primary"
+                            data-question="Comment fonctionne MenuKR?">
+                            🤔 Comment fonctionne MenuKR?
+                        </button>
+                        <button
+                            class="faq-btn text-left px-4 py-2.5 bg-white hover:bg-primary/10 rounded-xl text-sm text-gray-700 hover:text-black transition-colors border border-gray-200 hover:border-primary"
+                            data-question="Puis-je avoir une démo?">
+                            🎯 Puis-je avoir une démo?
+                        </button>
+                        <button
+                            class="faq-btn text-left px-4 py-2.5 bg-white hover:bg-primary/10 rounded-xl text-sm text-gray-700 hover:text-black transition-colors border border-gray-200 hover:border-primary"
+                            data-question="Contact support">
+                            📞 Contacter le support
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Input -->
+            <div class="p-4 bg-white border-t-2 border-gray-200">
+                <div class="flex gap-2">
+                    <input type="text" id="chatInput" placeholder="Posez votre question..."
+                        class="flex-1 px-4 py-2.5 bg-gray-50 rounded-xl text-sm border border-gray-200 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+                    <button id="sendChatBtn"
+                        class="size-10 bg-primary hover:bg-yellow-400 rounded-xl flex items-center justify-center transition-colors shadow-lg">
+                        <span class="material-symbols-outlined text-black">send</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chatbot Button with White Border -->
+        <button id="chatbotButton"
+            class="group relative size-16 bg-primary rounded-full shadow-2xl hover:scale-110 transition-all duration-300 flex items-center justify-center animate-pulse hover:animate-none border-4 border-white">
+            <!-- Glow Effect -->
+            <div
+                class="absolute inset-0 bg-primary rounded-full blur-xl opacity-50 group-hover:opacity-75 transition-opacity">
+            </div>
+
+            <!-- Icon -->
+            <span
+                class="material-symbols-outlined text-black text-3xl relative z-10 group-hover:scale-110 transition-transform">
+                support_agent
+            </span>
+
+            <!-- Notification Badge -->
+            <span id="chatBadge"
+                class="absolute -top-1 -right-1 size-5 bg-red-500 rounded-full flex items-center justify-center text-white text-xs font-bold border-2 border-white">
+                1
+            </span>
+        </button>
+    </div>
+
+    <script>
+        // Cookie Consent Logic
+        document.addEventListener('DOMContentLoaded', function () {
+            const cookieConsent = document.getElementById('cookieConsent');
+            const acceptBtn = document.getElementById('acceptCookies');
+            const rejectBtn = document.getElementById('rejectCookies');
+
+            // Check if user has already made a choice
+            const cookieChoice = localStorage.getItem('cookieConsent');
+
+            if (!cookieChoice) {
+                // Show banner after 1 second
+                setTimeout(() => {
+                    cookieConsent.classList.remove('hidden');
+                }, 1000);
+            }
+
+            // Accept cookies
+            acceptBtn.addEventListener('click', function () {
+                localStorage.setItem('cookieConsent', 'accepted');
+                hideBanner();
+            });
+
+            // Reject cookies
+            rejectBtn.addEventListener('click', function () {
+                localStorage.setItem('cookieConsent', 'rejected');
+                hideBanner();
+            });
+
+            function hideBanner() {
+                cookieConsent.classList.add('translate-y-full');
+                setTimeout(() => {
+                    cookieConsent.classList.add('hidden');
+                }, 300);
+            }
+        });
+
+        // Chatbot Widget Logic
+        document.addEventListener('DOMContentLoaded', function () {
+            const chatbotButton = document.getElementById('chatbotButton');
+            const chatBubble = document.getElementById('chatBubble');
+            const closeChatBtn = document.getElementById('closeChatBtn');
+            const chatMessages = document.getElementById('chatMessages');
+            const chatInput = document.getElementById('chatInput');
+            const sendChatBtn = document.getElementById('sendChatBtn');
+            const chatBadge = document.getElementById('chatBadge');
+            const faqButtons = document.querySelectorAll('.faq-btn');
+
+            let isChatOpen = false;
+
+            // FAQ Responses
+            const responses = {
+                "Quels sont vos tarifs?": "💰 Nos tarifs commencent à partir de 29 000 FCFA/mois pour le pack complet incluant : Menu digital, Concierge IA, Analytics et Identité visuelle unifiée. Consultez notre page <a href='tarifs.html' class='text-primary underline'>Tarifs</a> pour plus de détails!",
+                "Comment fonctionne MenuKR?": "🚀 MenuKR est une plateforme tout-en-un pour digitaliser votre restaurant :\n\n✅ Menu digital dynamique\n✅ Concierge IA 24/7\n✅ Analytics en temps réel\n✅ Branding professionnel\n\nTout est géré depuis un tableau de bord unique. Simple et puissant!",
+                "Puis-je avoir une démo?": "🎯 Absolument! Nous serions ravis de vous montrer MenuKR en action. <a href="#" class='text-primary underline'>Réservez une démo gratuite</a> ou contactez-nous au +229 XX XX XX XX pour un appel immédiat!",
+                "Contact support": "📞 Notre équipe est disponible 24/7 :\n\n📧 Email: support@menukr.com\n📱 WhatsApp: +229 XX XX XX XX\n💬 Chat: Vous êtes déjà au bon endroit!\n\nComment pouvons-nous vous aider?"
+            };
+
+            // Toggle chat
+            chatbotButton.addEventListener('click', function () {
+                toggleChat();
+            });
+
+            closeChatBtn.addEventListener('click', function () {
+                toggleChat();
+            });
+
+            function toggleChat() {
+                isChatOpen = !isChatOpen;
+
+                if (isChatOpen) {
+                    chatBubble.classList.remove('scale-0', 'opacity-0');
+                    chatBubble.classList.add('scale-100', 'opacity-100');
+                    chatbotButton.classList.remove('animate-pulse');
+                    chatBadge.style.display = 'none';
+                } else {
+                    chatBubble.classList.add('scale-0', 'opacity-0');
+                    chatBubble.classList.remove('scale-100', 'opacity-100');
+                }
+            }
+
+            // Handle FAQ buttons
+            faqButtons.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const question = this.dataset.question;
+                    sendMessage(question, true);
+                });
+            });
+
+            // Handle send button
+            sendChatBtn.addEventListener('click', function () {
+                const message = chatInput.value.trim();
+                if (message) {
+                    sendMessage(message, true);
+                    chatInput.value = '';
+                }
+            });
+
+            // Handle Enter key
+            chatInput.addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') {
+                    sendChatBtn.click();
+                }
+            });
+
+            function sendMessage(message, isUser = true) {
+                // Add user message
+                if (isUser) {
+                    const userMsgDiv = document.createElement('div');
+                    userMsgDiv.className = 'flex gap-3 mb-4 justify-end';
+                    userMsgDiv.innerHTML = `
+                        <div class="bg-primary rounded-2xl rounded-tr-none p-3 shadow-sm max-w-[280px]">
+                            <p class="text-sm text-black">${message}</p>
+                        </div>
+                        <div class="size-8 bg-black rounded-full flex items-center justify-center flex-shrink-0">
+                            <span class="material-symbols-outlined text-primary text-sm">person</span>
+                        </div>
+                    `;
+                    chatMessages.appendChild(userMsgDiv);
+                }
+
+                // Scroll to bottom
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                // Show typing indicator
+                const typingDiv = document.createElement('div');
+                typingDiv.className = 'flex gap-3 mb-4';
+                typingDiv.id = 'typingIndicator';
+                typingDiv.innerHTML = `
+                    <div class="size-8 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
+                        <span class="material-symbols-outlined text-black text-sm">smart_toy</span>
+                    </div>
+                    <div class="bg-white rounded-2xl rounded-tl-none p-3 shadow-sm">
+                        <div class="flex gap-1">
+                            <div class="size-2 bg-gray-400 rounded-full animate-bounce"></div>
+                            <div class="size-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
+                            <div class="size-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                        </div>
+                    </div>
+                `;
+                chatMessages.appendChild(typingDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                // Simulate response delay
+                setTimeout(() => {
+                    document.getElementById('typingIndicator').remove();
+
+                    // Get response
+                    const response = responses[message] || "Merci pour votre message! Un membre de notre équipe vous répondra sous peu. Pour une assistance immédiate, appelez-nous au +229 XX XX XX XX. 😊";
+
+                    const botMsgDiv = document.createElement('div');
+                    botMsgDiv.className = 'flex gap-3 mb-4';
+                    botMsgDiv.innerHTML = `
+                        <div class="size-8 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
+                            <span class="material-symbols-outlined text-black text-sm">smart_toy</span>
+                        </div>
+                        <div class="bg-white rounded-2xl rounded-tl-none p-3 shadow-sm max-w-[280px]">
+                            <p class="text-sm text-gray-800" style="white-space: pre-line">${response}</p>
+                        </div>
+                    `;
+                    chatMessages.appendChild(botMsgDiv);
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 1500);
+            }
+        });
+    </script>
+</body>
+
+</html>

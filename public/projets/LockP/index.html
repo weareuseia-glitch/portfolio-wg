@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Connexion - LockPass</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Theme Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1152d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased min-h-screen flex flex-col">
+    <div class="layout-container flex h-full grow flex-col">
+        <!-- TopNavBar -->
+        <header
+            class="sticky top-0 z-50 w-full bg-white dark:bg-[#1a2332] border-b border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="px-4 md:px-10 py-3 flex items-center justify-between">
+                <!-- Logo -->
+                <a href="landing.html"
+                    class="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity">
+                    <div class="flex items-center justify-center size-8 rounded bg-primary/10 text-primary">
+                        <span class="material-symbols-outlined text-xl">lock</span>
+                    </div>
+                    <h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">
+                        LockPass</h2>
+                </a>
+                <div class="flex items-center gap-3">
+                    <span class="hidden md:block text-sm text-slate-500 dark:text-slate-400 font-medium">Vous n'avez pas
+                        de compte ?</span>
+                    <button onclick="window.location.href='index.html'"
+                        class="flex items-center justify-center overflow-hidden rounded-lg h-9 px-4 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-slate-900 dark:text-white text-sm font-bold transition-colors">
+                        <span class="truncate">S'inscrire</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-grow flex items-center justify-center p-4">
+            <div class="w-full max-w-md">
+                <div class="text-center mb-8">
+                    <div
+                        class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-900/20 text-primary mb-6">
+                        <span class="material-symbols-outlined text-[28px]">shield_lock</span>
+                    </div>
+                    <h1 class="text-slate-900 dark:text-white text-3xl font-bold leading-tight tracking-tight mb-3">
+                        Connectez-vous à LockPass</h1>
+                    <p class="text-slate-500 dark:text-slate-400 text-base font-normal max-w-xs mx-auto">
+                        Entrez votre numéro de téléphone pour recevoir un mot de passe unique sécurisé.
+                    </p>
+                </div>
+
+                <div
+                    class="bg-white dark:bg-[#1a2332] rounded-2xl shadow-xl p-8 border border-slate-100 dark:border-slate-800">
+                    <form class="flex flex-col gap-6"
+                        onsubmit="event.preventDefault(); window.location.href='dashboard.html'">
+                        <div class="flex flex-col gap-2">
+                            <label
+                                class="text-sm font-semibold text-slate-700 dark:text-slate-300 flex justify-between">
+                                <span>Numéro de téléphone</span>
+                                <span class="text-xs text-primary cursor-pointer hover:underline font-normal">Utiliser
+                                    l'e-mail</span>
+                            </label>
+                            <div class="relative flex items-center">
+                                <div
+                                    class="absolute left-3 flex items-center gap-1 text-slate-500 font-bold border-r border-slate-200 dark:border-slate-700 pr-3">
+                                    <span class="text-sm">+229</span>
+                                </div>
+                                <input type="tel" placeholder="00 00 00 00"
+                                    class="w-full pl-20 pr-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#151c2a] text-slate-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all font-medium">
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox"
+                                    class="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary">
+                                <span class="text-sm text-slate-600 dark:text-slate-400">Se souvenir de moi</span>
+                            </label>
+                            <a href="#" class="text-sm font-bold text-primary hover:underline">Aide ?</a>
+                        </div>
+
+                        <button
+                            class="w-full bg-primary hover:bg-blue-700 text-white font-bold py-4 rounded-xl shadow-lg shadow-blue-500/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+                            Continuer
+                            <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+                        </button>
+                    </form>
+
+                    <div class="relative my-8">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t border-slate-200 dark:border-slate-800"></div>
+                        </div>
+                        <div class="relative flex justify-center text-sm font-medium"><span
+                                class="bg-white dark:bg-[#1a2332] px-4 text-slate-400">Ou continuer avec</span></div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <button
+                            class="flex items-center justify-center gap-2 px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                            <img src="https://www.google.com/favicon.ico" class="size-4" alt="Google">
+                            <span class="text-sm font-bold">Google</span>
+                        </button>
+                        <button
+                            class="flex items-center justify-center gap-2 px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                            <span class="material-symbols-outlined text-lg text-blue-600">facebook</span>
+                            <span class="text-sm font-bold">Facebook</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex flex-col items-center gap-4">
+                    <div class="flex items-center gap-1.5 text-slate-400">
+                        <span class="material-symbols-outlined text-sm">lock</span>
+                        <span class="text-[10px] uppercase font-bold tracking-widest">Sécurisé par LockPass</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

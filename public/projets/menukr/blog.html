@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Blog - MenuKR</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ffbc0d",
+                        "primary-glow": "#ffbc0d",
+                        "background-light": "#FFFFFF",
+                        "background-dark": "#FFFFFF",
+                        "surface-dark": "#FFFFFF",
+                        "border-dark": "#E5E5E5",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "body": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "2xl": "1.5rem", "full": "9999px" },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                        'hero-glow': 'radial-gradient(circle at center, rgba(255, 214, 0, 0.15) 0%, rgba(255, 255, 255, 0) 70%)',
+                        'card-gradient': 'linear-gradient(180deg, #FFFFFF 0%, #FAFAFA 100%)',
+                    }
+                },
+            },
+        }</script>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-black antialiased selection:bg-primary selection:text-black flex flex-col min-h-screen">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center group cursor-pointer">
+                <span
+                    class="text-2xl font-black tracking-tight text-black group-hover:text-primary transition-colors duration-300">MenuKR</span>
+            </a>
+            <div class="hidden md:flex items-center gap-5">
+                <a class="text-sm font-medium text-gray-600 hover:text-black transition-colors"
+                    href="index.html">Accueil</a>
+                <a class="text-sm font-medium text-gray-600 hover:text-black transition-colors"
+                    href="solutions.html">Solutions</a>
+                <a class="text-sm font-medium text-gray-600 hover:text-black transition-colors"
+                    href="tarifs.html">Tarifs</a>
+                <a class="text-sm font-medium text-black transition-colors" href="ressources.html">Ressources</a>
+                <a class="text-sm font-medium text-gray-600 hover:text-black transition-colors"
+                    href="contact.html">Contact</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="#" class="bg-primary hover:bg-white text-black text-sm font-bold px-5 py-2.5 rounded-xl transition-all duration-300 shadow-lg shadow-primary/20 hover:shadow-white/20 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-lg">restaurant</span>
+                    Visiter le site démo
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="relative pt-16 pb-12 flex-grow px-6 md:px-10 bg-gray-50">
+        <div class="max-w-6xl mx-auto pt-10">
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gray-200 bg-white mb-6">
+                    <span class="text-xs font-bold text-primary uppercase tracking-wide">Blog & Actualités</span>
+                </div>
+                <h1 class="text-4xl md:text-6xl font-extrabold mb-6 text-black tracking-tight">Le Blog des Restaurateurs
+                </h1>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">Conseils d'experts, tendances du
+                    marché et stratégies gagnantes pour faire décoller votre établissement.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Article 1 -->
+                <article
+                    class="bg-white border border-gray-200 rounded-2xl overflow-hidden group hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full">
+                    <div class="aspect-[4/3] bg-gray-100 relative overflow-hidden">
+                        <!-- Placeholder Image -->
+                        <div class="absolute inset-0 flex items-center justify-center bg-gray-200 text-gray-400">
+                            <span class="material-symbols-outlined text-6xl">restaurant_menu</span>
+                        </div>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span
+                                class="px-2.5 py-0.5 rounded-md bg-primary/10 text-primary text-xs font-bold uppercase">Digitalisation</span>
+                            <span class="text-xs text-gray-400">Lecture : 5 min</span>
+                        </div>
+                        <h3
+                            class="text-2xl font-bold text-black mb-3 leading-tight group-hover:text-primary transition-colors">
+                            Pourquoi le Menu Digital est indispensable en 2026 ?</h3>
+                        <p class="text-gray-600 text-sm mb-6 leading-relaxed flex-grow">L'époque des menus papier
+                            graisseux est révolue. Découvrez comment le QR code transforme l'expérience client et booste
+                            vos revenus.</p>
+                        <button onclick="openModal('article-1')"
+                            class="text-black font-bold text-sm flex items-center gap-2 hover:gap-3 transition-all mt-auto group/btn">
+                            Lire l'article <span
+                                class="material-symbols-outlined text-sm transition-transform group-hover/btn:translate-x-1">arrow_forward</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Article 2 -->
+                <article
+                    class="bg-white border border-gray-200 rounded-2xl overflow-hidden group hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full">
+                    <div class="aspect-[4/3] bg-gray-100 relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center bg-gray-200 text-gray-400">
+                            <span class="material-symbols-outlined text-6xl">trending_up</span>
+                        </div>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span
+                                class="px-2.5 py-0.5 rounded-md bg-green-100 text-green-700 text-xs font-bold uppercase">Ventes</span>
+                            <span class="text-xs text-gray-400">Lecture : 7 min</span>
+                        </div>
+                        <h3
+                            class="text-2xl font-bold text-black mb-3 leading-tight group-hover:text-primary transition-colors">
+                            Augmentez votre ticket moyen de 20% grâce à l'IA</h3>
+                        <p class="text-gray-600 text-sm mb-6 leading-relaxed flex-grow">Le "suggestive selling"
+                            automatisé est votre meilleur allié. Comment notre Concierge IA suggère le bon dessert au
+                            bon moment.</p>
+                        <button onclick="openModal('article-2')"
+                            class="text-black font-bold text-sm flex items-center gap-2 hover:gap-3 transition-all mt-auto group/btn">
+                            Lire l'article <span
+                                class="material-symbols-outlined text-sm transition-transform group-hover/btn:translate-x-1">arrow_forward</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Article 3 -->
+                <article
+                    class="bg-white border border-gray-200 rounded-2xl overflow-hidden group hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full">
+                    <div class="aspect-[4/3] bg-gray-100 relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center bg-gray-200 text-gray-400">
+                            <span class="material-symbols-outlined text-6xl">loyalty</span>
+                        </div>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span
+                                class="px-2.5 py-0.5 rounded-md bg-purple-100 text-purple-700 text-xs font-bold uppercase">Fidélisation</span>
+                            <span class="text-xs text-gray-400">Lecture : 6 min</span>
+                        </div>
+                        <h3
+                            class="text-2xl font-bold text-black mb-3 leading-tight group-hover:text-primary transition-colors">
+                            Fidéliser sa clientèle : Le secret des pros</h3>
+                        <p class="text-gray-600 text-sm mb-6 leading-relaxed flex-grow">Ne laissez plus repartir vos
+                            clients sans un moyen de les recontacter. La stratégie DATA qui change tout.</p>
+                        <button onclick="openModal('article-3')"
+                            class="text-black font-bold text-sm flex items-center gap-2 hover:gap-3 transition-all mt-auto group/btn">
+                            Lire l'article <span
+                                class="material-symbols-outlined text-sm transition-transform group-hover/btn:translate-x-1">arrow_forward</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Article 4 -->
+                <article
+                    class="bg-white border border-gray-200 rounded-2xl overflow-hidden group hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full">
+                    <div class="aspect-[4/3] bg-gray-100 relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center bg-gray-200 text-gray-400">
+                            <span class="material-symbols-outlined text-6xl">photo_camera</span>
+                        </div>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span
+                                class="px-2.5 py-0.5 rounded-md bg-blue-100 text-blue-700 text-xs font-bold uppercase">Marketing
+                                Visuel</span>
+                            <span class="text-xs text-gray-400">Lecture : 4 min</span>
+                        </div>
+                        <h3
+                            class="text-2xl font-bold text-black mb-3 leading-tight group-hover:text-primary transition-colors">
+                            L'importance de la photographie culinaire</h3>
+                        <p class="text-gray-600 text-sm mb-6 leading-relaxed flex-grow">On mange d'abord avec les yeux.
+                            Pourquoi des photos professionnelles peuvent doubler vos commandes.</p>
+                        <button onclick="openModal('article-4')"
+                            class="text-black font-bold text-sm flex items-center gap-2 hover:gap-3 transition-all mt-auto group/btn">
+                            Lire l'article <span
+                                class="material-symbols-outlined text-sm transition-transform group-hover/btn:translate-x-1">arrow_forward</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Article 5 -->
+                <article
+                    class="bg-white border border-gray-200 rounded-2xl overflow-hidden group hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full">
+                    <div class="aspect-[4/3] bg-gray-100 relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center bg-gray-200 text-gray-400">
+                            <span class="material-symbols-outlined text-6xl">inventory_2</span>
+                        </div>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span
+                                class="px-2.5 py-0.5 rounded-md bg-orange-100 text-orange-700 text-xs font-bold uppercase">Gestion</span>
+                            <span class="text-xs text-gray-400">Lecture : 8 min</span>
+                        </div>
+                        <h3
+                            class="text-2xl font-bold text-black mb-3 leading-tight group-hover:text-primary transition-colors">
+                            Gérer vos stocks et éviter le gaspillage</h3>
+                        <p class="text-gray-600 text-sm mb-6 leading-relaxed flex-grow">Le coût matière est votre ennemi
+                            n°1. Apprenez à le maîtriser avec des outils simples et efficaces.</p>
+                        <button onclick="openModal('article-5')"
+                            class="text-black font-bold text-sm flex items-center gap-2 hover:gap-3 transition-all mt-auto group/btn">
+                            Lire l'article <span
+                                class="material-symbols-outlined text-sm transition-transform group-hover/btn:translate-x-1">arrow_forward</span>
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <!-- HIDDEN CONTENT FOR MODALS -->
+    <div class="hidden">
+        <!-- Article 1 Content -->
+        <div id="article-1-content">
+            <h2 class="text-3xl font-bold mb-6">Pourquoi le Menu Digital est indispensable en 2026 ?</h2>
+            <p class="text-gray-700 mb-4 leading-relaxed">Le menu papier traditionnel vit ses dernières heures. Plus
+                qu'une simple tendance technologique, le menu digital est devenu un standard attendu par les
+                consommateurs et un outil de rentabilité crucial pour les restaurateurs.</p>
+
+            <h3 class="text-xl font-bold mt-6 mb-3">1. La Flexibilité Absolue</h3>
+            <p class="text-gray-700 mb-4 leading-relaxed">Fini les ratures ou les réimpressions coûteuses à chaque
+                changement de carte ou hausse de prix. Avec un menu digital comme celui de MenuKR, vous modifiez un
+                prix, masquez un plat en rupture ou ajoutez une suggestion du jour en 3 secondes depuis votre
+                smartphone. Cette agilité vous permet de réagir en temps réel aux aléas du service.</p>
+
+            <h3 class="text-xl font-bold mt-6 mb-3">2. L'Expérience Client Améliorée</h3>
+            <p class="text-gray-700 mb-4 leading-relaxed">Un menu illustré avec de belles photos donne envie. Le papier
+                ne permet pas de tout montrer. Le digital offre une immersion visuelle totale. De plus, avec les filtres
+                allergènes et les descriptions détaillées, vous rassurez vos clients sans mobiliser vos serveurs pour
+                des questions basiques.</p>
+
+            <h3 class="text-xl font-bold mt-6 mb-3">3. La Data au service de la Rentabilité</h3>
+            <p class="text-gray-700 mb-4 leading-relaxed">Savez-vous quel plat est le plus consulté mais le moins
+                commandé ? Le papier ne vous le dira jamais. Le menu digital collecte des données précieuses sur le
+                comportement de vos clients, vous permettant d'optimiser votre carte pour maximiser vos marges.</p>
+
+            <div class="bg-primary/10 p-4 rounded-xl border-l-4 border-primary mt-6">
+                <strong>Conclusion :</strong> Passer au digital n'est pas une option, c'est une nécessité pour rester
+                compétitif. C'est un investissement qui se rentabilise souvent dès le premier mois grâce aux économies
+                d'impression et à l'augmentation du ticket moyen.
+            </div>
+        </div>
+
+        <!-- Article 2 Content -->
+        <div id="article-2-content">
+            <h2 class="text-3xl font-bold mb-6">Augmentez votre ticket moyen de 20% grâce à l'IA</h2>
+            <p class="text-gray-700 mb-4 leading-relaxed">L'Intelligence Artificielle n'est pas de la science-fiction,
+                c'est votre meilleur vendeur. Là où un serveur débordé peut oublier de proposer un café ou un dessert,
+                l'IA ne rate jamais une occasion.</p>
+
+            <h3 class="text-xl font-bold mt-6 mb-3">Qu'est-ce que le "Suggestive Selling" ?</h3>
+            <p class="text-gray-700 mb-4 leading-relaxed">C'est l'art de proposer le bon produit complémentaire au bon
+                moment. "Voulez-vous des frites avec ça ?" est l'exemple le plus connu. MenuKR automatise ce processus
+                de manière intelligente et personnalisée.</p>
+
+            <h3 class="text-xl font-bold mt-6 mb-3">Le Timing Parfait</h3>
+            <p class="text-gray-700 mb-4 leading-relaxed">Lorsqu'un client commande une entrecôte, le système suggère
+                immédiatement le vin rouge qui s'accorde parfaitement. Au moment de valider la commande, une suggestion
+                de dessert "à partager" apparaît. Ces micros-incitations, sans être intrusives, sont redoutablement
+                efficaces.</p>
+
+            <h3 class="text-xl font-bold mt-6 mb-3">Les Résultats Chiffrés</h3>
+            <p class="text-gray-700 mb-4 leading-relaxed">Nos statistiques montrent qu'un menu digital doté de
+                suggestions intelligentes augmente le ticket moyen de 15 à 25%. Sur un chiffre d'affaires mensuel de 5
+                millions FCFA, cela représente 1 million de revenus supplémentaires, sans aucun effort de votre part.
+            </p>
+        </div>
+
+        <!-- Article 3 Content -->
+        <div id="article-3-content">
+            <h2 class="text-3xl font-bold mb-6">Fidéliser sa clientèle : Le secret des pros</h2>
+            <p class="text-gray-700 mb-4 leading-relaxed">Acquérir un nouveau client coûte 5 fois plus cher que d'en
+                fidéliser un ancien. Pourtant, beaucoup de restaurateurs négligent leur base de clients existante. Voici
+                comment inverser la tendance.</p>
+
+            <h3 class="text-xl font-bold mt-6 mb-3">La Capture de Données (Data Capture)</h3>
+            <p class="text-gray-700 mb-4 leading-relaxed">Le problème du restaurant traditionnel est l'anonymat. Un
+                client vient, paie et repart. Avec MenuKR, vous pouvez capturer (avec consentement) l'email ou le numéro
+                WhatsApp de vos clients, par exemple pour leur envoyer leur reçu ou leur offrir une réduction de
+                bienvenue.</p>
+
+            <h3 class="text-xl font-bold mt-6 mb-3">Le Marketing Automatisé</h3>
+            <p class="text-gray-700 mb-4 leading-relaxed">Imaginez pouvoir souhaiter un bon anniversaire à tous vos
+                clients automatiquement avec une offre "Dessert Offert". Ou relancer ceux qui ne sont pas venus depuis
+                30 jours avec une promotion spéciale. C'est ce que permet une base de données connectée.</p>
+
+            <div class="bg-gray-100 p-4 rounded-xl mt-6">
+                <em>"La régularité est la clé. En restant dans l'esprit de vos clients ('Top of Mind'), vous devenez
+                    leur choix par défaut pour leurs sorties."</em>
+            </div>
+        </div>
+
+        <!-- Article 4 Content -->
+        <div id="article-4-content">
+            <h2 class="text-3xl font-bold mb-6">L'importance de la photographie culinaire</h2>
+            <p class="text-gray-700 mb-4 leading-relaxed">Sur un écran, le goût et l'odeur n'existent pas. Tout passe
+                par la vue. Une photo médiocre peut tuer un plat excellent, tandis qu'une photo sublime peut faire
+                vendre un plat simple.</p>
+
+            <h3 class="text-xl font-bold mt-6 mb-3">L'Appétence Visuelle</h3>
+            <p class="text-gray-700 mb-4 leading-relaxed">Une photo professionnelle, bien éclairée, mettant en valeur la
+                texture et la fraîcheur des aliments, déclenche une réaction physiologique de faim. C'est le "Food
+                Porn". Sur MenuKR, les plats avec photos se vendent 3 fois plus que les plats sans photo.</p>
+
+            <h3 class="text-xl font-bold mt-6 mb-3">Cohérence et Image de Marque</h3>
+            <p class="text-gray-700 mb-4 leading-relaxed">Des photos homogènes, avec le même style et la même lumière,
+                renvoient une image de professionnalisme et d'hygiène. À l'inverse, des photos floues prises au
+                smartphone, avec des éclairages différents, donnent une impression d'amateurisme qui nuit à la
+                confiance.</p>
+
+            <p class="text-gray-700 mb-4 leading-relaxed">C'est pourquoi nos packs Business et Prestige incluent un
+                shooting photo professionnel. Ce n'est pas du luxe, c'est un outil commercial indispensable.</p>
+        </div>
+
+        <!-- Article 5 Content -->
+        <div id="article-5-content">
+            <h2 class="text-3xl font-bold mb-6">Gérer vos stocks et éviter le gaspillage</h2>
+            <p class="text-gray-700 mb-4 leading-relaxed">Le gaspillage alimentaire est une double perte : vous avez
+                payé la matière première et vous avez payé pour la jeter. En Afrique, la gestion des stocks est souvent
+                le point faible des restaurants.</p>
+
+            <h3 class="text-xl font-bold mt-6 mb-3">La Gestion en Temps Réel</h3>
+            <p class="text-gray-700 mb-4 leading-relaxed">MenuKR décrémente vos stocks automatiquement à chaque
+                commande. Si vous avez 10 steaks en stock, le 11ème client verra le plat "Épuisé" automatiquement. Fini
+                la déception client en salle après la commande.</p>
+
+            <h3 class="text-xl font-bold mt-6 mb-3">L'Analyse des Pertes</h3>
+            <p class="text-gray-700 mb-4 leading-relaxed">En analysant vos ventes, vous pouvez prédire vos besoins avec
+                plus de précision. Si vous savez que vous vendez en moyenne 15 burgers le mardi, inutile d'en préparer
+                30. Le tableau de bord MenuKR vous donne ces tendances pour ajuster vos achats.</p>
+
+            <h3 class="text-xl font-bold mt-6 mb-3">La Clé de la Marge</h3>
+            <p class="text-gray-700 mb-4 leading-relaxed">On dit souvent que la marge se fait à l'achat, mais elle se
+                préserve à l'utilisation. Une gestion rigoureuse des stocks peut augmenter votre marge nette de 5 à 10
+                points.</p>
+        </div>
+    </div>
+
+
+    <!-- ARTICLE MODAL LAYOUT -->
+    <div id="article-modal" class="fixed inset-0 z-[100] hidden">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm transition-opacity opacity-0" id="modal-backdrop"
+            onclick="closeModal()"></div>
+
+        <!-- Modal Content -->
+        <div class="absolute inset-0 flex items-center justify-center p-4 pointer-events-none">
+            <div class="bg-white w-full max-w-3xl max-h-[90vh] rounded-3xl overflow-hidden shadow-2xl transform scale-95 opacity-0 transition-all duration-300 pointer-events-auto flex flex-col"
+                id="modal-panel">
+
+                <!-- Header -->
+                <div class="p-6 border-b border-gray-100 flex items-center justify-between bg-white sticky top-0 z-10">
+                    <div class="flex items-center gap-2">
+                        <span class="size-2 rounded-full bg-primary animate-pulse"></span>
+                        <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">Article de Blog</span>
+                    </div>
+                    <button onclick="closeModal()"
+                        class="size-10 rounded-full bg-gray-50 hover:bg-gray-100 flex items-center justify-center transition-colors">
+                        <span class="material-symbols-outlined text-black">close</span>
+                    </button>
+                </div>
+
+                <!-- Scrollable Body -->
+                <div class="overflow-y-auto p-8 md:p-12 custom-scrollbar" id="modal-body">
+                    <!-- Content injected via JS -->
+                </div>
+
+                <!-- Footer CTA -->
+                <div class="p-6 bg-gray-50 border-t border-gray-100 flex justify-center sticky bottom-0 z-10">
+                    <a href="inscription.html"
+                        class="bg-primary hover:bg-primary-glow text-black font-bold px-8 py-3 rounded-xl shadow-lg transition-all transform hover:scale-105">
+                        Passer à l'action avec MenuKR
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-200 bg-primary pt-16 pb-8">
+        <div class="max-w-6xl mx-auto px-6 md:px-10 grid grid-cols-2 md:grid-cols-4 gap-5 mb-8">
+            <div class="col-span-2 md:col-span-1">
+                <a href="#" class="text-2xl font-black tracking-tight text-black mb-6 block">MenuKR</a>
+                <p class="text-black text-sm leading-relaxed">La solution complète pour digitaliser votre restaurant.
+                    Menus QR, commandes, paiements et marketing.</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-black mb-4">Produit</h4>
+                <ul class="space-y-2 text-sm text-black">
+                    <li><a href="solutions.html" class="hover:text-black transition-colors">Fonctionnalités</a></li>
+                    <li><a href="tarifs.html" class="hover:text-black transition-colors">Tarifs</a></li>
+                    <li><a href="#" class="hover:text-black transition-colors">Démo</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-black mb-4">Ressources</h4>
+                <ul class="space-y-2 text-sm text-black">
+                    <li><a href="ressources.html" class="hover:text-black transition-colors">Blog</a></li>
+                    <li><a href="tutoriels.html" class="hover:text-black transition-colors">Tutoriels</a></li>
+                    <li><a href="communaute.html" class="hover:text-black transition-colors">Communauté</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-black mb-4">Légal</h4>
+                <ul class="space-y-2 text-sm text-black">
+                    <li><a href="legal.html" class="hover:text-black transition-colors">Mentions légales</a></li>
+                    <li><a href="confidentialite.html" class="hover:text-black transition-colors">Confidentialité</a>
+                    </li>
+                    <li><a href="cgu.html" class="hover:text-black transition-colors">CGU</a></li>
+                    <li><a href="cookies.html" class="hover:text-black transition-colors">Cookies</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto px-6 md:px-10 pt-8 border-t border-gray-100 text-center text-black text-sm">
+            <p>© 2026 MenuKR Inc. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+
+    <!-- Modal Logic -->
+    <script>
+        function openModal(articleId) {
+            const modal = document.getElementById('article-modal');
+            const backdrop = document.getElementById('modal-backdrop');
+            const panel = document.getElementById('modal-panel');
+            const body = document.getElementById('modal-body');
+            const content = document.getElementById(articleId + '-content');
+
+            if (content) {
+                body.innerHTML = content.innerHTML;
+                modal.classList.remove('hidden');
+
+                // Animate in
+                setTimeout(() => {
+                    backdrop.classList.remove('opacity-0');
+                    panel.classList.remove('scale-95', 'opacity-0');
+                    panel.classList.add('scale-100', 'opacity-100');
+                }, 10);
+
+                document.body.style.overflow = 'hidden'; // Prevent scrolling
+            }
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('article-modal');
+            const backdrop = document.getElementById('modal-backdrop');
+            const panel = document.getElementById('modal-panel');
+
+            // Animate out
+            backdrop.classList.add('opacity-0');
+            panel.classList.remove('scale-100', 'opacity-100');
+            panel.classList.add('scale-95', 'opacity-0');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto'; // Re-enable scrolling
+            }, 300);
+        }
+
+        // Close on Escape key
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+
+</html>

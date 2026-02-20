@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>EcomAfrica - Sourcez en Chine, Vendez en Afrique</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#19e65e",
+                        "primary-dark": "#14b84b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#112116",
+                        "surface-dark": "#1a2e22",
+                        "surface-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    backgroundImage: {
+                        'grid-pattern': "linear-gradient(to right, #19e65e0a 1px, transparent 1px), linear-gradient(to bottom, #19e65e0a 1px, transparent 1px)",
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .glass-effect {
+            background: rgba(17, 33, 22, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(25, 230, 94, 0.1);
+        }
+
+        .text-glow {
+            text-shadow: 0 0 20px rgba(25, 230, 94, 0.3);
+        }
+
+        /* Hide scrollbar for horizontal scroll containers */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-white font-display overflow-x-hidden selection:bg-primary selection:text-background-dark">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-effect top-0 border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
+                    <div
+                        class="w-8 h-8 rounded bg-primary flex items-center justify-center text-background-dark font-bold text-xl">
+                        E</div>
+                    <span class="font-bold text-xl tracking-tight">Ecom<span class="text-primary">Africa</span></span>
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a class="text-sm font-medium text-slate-400 hover:text-primary transition-colors"
+                        href="marketplace.html">Marketplace</a>
+                    <a class="text-sm font-medium text-slate-400 hover:text-primary transition-colors"
+                        href="logistique.html">Logistique</a>
+                    <a class="text-sm font-medium text-slate-400 hover:text-primary transition-colors"
+                        href="simulateur.html">Simulateur</a>
+                    <a class="text-sm font-medium text-slate-400 hover:text-primary transition-colors"
+                        href="academie.html">Académie</a>
+                </div>
+                <!-- Auth Buttons -->
+                <div class="flex items-center space-x-4">
+                    <a class="text-sm font-medium text-white hover:text-primary hidden sm:block"
+                        href="connexion.html">Connexion</a>
+                    <a class="px-5 py-2.5 text-sm font-bold bg-primary text-background-dark rounded-lg hover:bg-primary-dark transition-colors shadow-[0_0_15px_rgba(25,230,94,0.3)]"
+                        href="marketplace.html">
+                        Commencer
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Hero Section -->
+    <div class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+        <!-- Background Grid -->
+        <div class="absolute inset-0 bg-grid-pattern bg-[length:40px_40px] opacity-20 pointer-events-none"></div>
+        <div
+            class="absolute inset-0 bg-gradient-to-b from-transparent via-background-dark/50 to-background-dark pointer-events-none">
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="space-y-8 text-center lg:text-left">
+                    <div
+                        class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-wider mx-auto lg:mx-0">
+                        <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                        Nouveau: Expédition Groupée Disponible
+                    </div>
+                    <h1 class="text-5xl lg:text-7xl font-extrabold tracking-tight leading-tight">
+                        Sourcez en Chine, <br />
+                        <span class="text-primary text-glow">Vendez en Afrique</span>
+                    </h1>
+                    <p class="text-lg text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        La plateforme tout-en-un pour les entrepreneurs africains. Importez des produits gagnants,
+                        simulez vos coûts de douane et gérez la logistique jusqu'à votre porte, sans stress.
+                    </p>
+                    <!-- Quick Simulator Widget -->
+                    <div
+                        class="bg-surface-dark/50 backdrop-blur-sm border border-white/10 p-2 rounded-xl flex flex-col sm:flex-row gap-2 max-w-lg mx-auto lg:mx-0 shadow-2xl">
+                        <div class="relative flex-grow">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <span class="material-icons-round text-slate-500">link</span>
+                            </div>
+                            <input
+                                class="block w-full pl-10 pr-3 py-3 border-none rounded-lg bg-background-dark text-white placeholder-slate-500 focus:ring-2 focus:ring-primary sm:text-sm"
+                                placeholder="Collez un lien Alibaba ou 1688 ici..." type="text" />
+                        </div>
+                        <button onclick="window.location.href='simulateur.html'"
+                            class="flex-shrink-0 px-6 py-3 bg-white text-background-dark font-bold rounded-lg hover:bg-slate-200 transition-colors flex items-center justify-center gap-2">
+                            Simuler Coût
+                            <span class="material-icons-round text-sm">arrow_forward</span>
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-center lg:justify-start gap-6 text-sm text-slate-500">
+                        <div class="flex items-center gap-2">
+                            <span class="material-icons-round text-primary text-base">verified</span>
+                            Paiement local sécurisé
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="material-icons-round text-primary text-base">verified</span>
+                            Dédouanement inclus
+                        </div>
+                    </div>
+                </div>
+                <!-- Hero Visual -->
+                <div class="relative lg:h-[600px] flex items-center justify-center">
+                    <div
+                        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[100px] pointer-events-none">
+                    </div>
+                    <div
+                        class="relative w-full aspect-square max-w-lg rounded-2xl overflow-hidden shadow-2xl border border-white/10 group">
+                        <img alt="Shipping containers stacked in a modern port with global logistics theme"
+                            class="object-cover w-full h-full opacity-80 group-hover:scale-105 transition-transform duration-700"
+                            data-alt="Container shipping logistics visualization"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSN_Fp_-fhfh9kEuPgH5x7hWQRp8zT9tEmv7HkAVQlQawy2w0-pkBPqPvabSDdC7puPPqOBPEjnqiYqFx0S7YdB3VxncjE4HLWqXoFRpZAOKTMOHacvMs4z9e8qn1684JZtA-TUBgcX7fOB4NqP6zBKJaAel7bQUw7NusGe-ywT8Rt8g6jOllGB38RV7ZLsUsdS6Glop6XcaOiGoZhc_HyBMJ7QGSyK_rSd7nLZa1M5pqCtY-OeRKUMKo45_cBKVCPhVDkqj2EkfA" />
+                        <!-- Floating Data Cards -->
+                        <div
+                            class="absolute top-8 right-8 bg-surface-dark/90 backdrop-blur border border-white/10 p-4 rounded-xl shadow-lg transform translate-y-4 animate-[float_4s_ease-in-out_infinite]">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div
+                                    class="w-8 h-8 rounded bg-green-500/20 flex items-center justify-center text-primary">
+                                    <span class="material-icons-round text-sm">trending_up</span>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-400">Marge Est.</div>
+                                    <div class="text-sm font-bold text-white">+240%</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="absolute bottom-12 left-8 bg-surface-dark/90 backdrop-blur border border-white/10 p-4 rounded-xl shadow-lg transform -translate-y-4 animate-[float_5s_ease-in-out_infinite_reverse]">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full overflow-hidden border border-white/20">
+                                    <img alt="Profile" class="w-full h-full object-cover"
+                                        data-alt="African entrepreneur portrait"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBsBGeHPmHBcXgz_kLiCNl1Pq6LUJaAWdtZnvufgD989_SL2zV0ire6t0rVMiECeouLb6ev3yoE21kynn228PMTjjJy6OQbskqbqKy8fLDGkFcFXDfq_z1XaA7EjuFsPf6p8sgT3dS-nhb-CxCQyYh6vafHLgB819RVMhMBjrsU7eSIvvRPHwpswmfACd-Ke9sjMMO8-7wcWA5PPgWVdTPdtvs0Unq_PAzThW5eqZUTKRRW7mmubjstA7abFXjlKCj0U7_YWgp7DE" />
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-400">Dernière commande</div>
+                                    <div class="text-sm font-bold text-white">Abidjan, CI <span
+                                            class="text-primary text-xs ml-1">En transit</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Stats / Partners Strip -->
+    <div class="border-y border-white/5 bg-surface-dark/30 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div
+                class="grid grid-cols-2 md:grid-cols-4 gap-8 items-center justify-items-center opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+                <!-- Partner Placeholders (using text for simplicity but styled like logos) -->
+                <div class="text-xl font-bold tracking-widest text-white flex items-center gap-2"><span
+                        class="material-icons-round text-3xl">local_shipping</span> DHL</div>
+                <div class="text-xl font-bold tracking-widest text-white flex items-center gap-2"><span
+                        class="material-icons-round text-3xl">flight</span> MAERSK</div>
+                <div class="text-xl font-bold tracking-widest text-white flex items-center gap-2"><span
+                        class="material-icons-round text-3xl">account_balance</span> Orange Money</div>
+                <div class="text-xl font-bold tracking-widest text-white flex items-center gap-2"><span
+                        class="material-icons-round text-3xl">shopping_cart</span> Alibaba.com</div>
+            </div>
+        </div>
+    </div>
+    <!-- How It Works Section -->
+    <section class="py-24 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Comment ça marche ?</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">Votre parcours d'importation simplifié en 6 étapes claires.
+                    Nous gérons la complexité pour que vous puissiez vous concentrer sur la vente.</p>
+            </div>
+            <div class="grid md:grid-cols-3 lg:grid-cols-6 gap-6 relative">
+                <!-- Connecting Line (Desktop) -->
+                <div
+                    class="hidden lg:block absolute top-12 left-0 w-full h-0.5 bg-gradient-to-r from-primary/0 via-primary/30 to-primary/0 z-0">
+                </div>
+                <!-- Step 1 -->
+                <div class="relative z-10 group">
+                    <div
+                        class="bg-surface-dark border border-white/5 rounded-xl p-6 h-full hover:border-primary/50 transition-colors duration-300">
+                        <div
+                            class="w-12 h-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-4 text-xl font-bold border border-primary/20 group-hover:bg-primary group-hover:text-background-dark transition-colors">
+                            1</div>
+                        <h3 class="font-bold text-lg mb-2">Trouver</h3>
+                        <p class="text-sm text-slate-400 leading-snug">Sélectionnez vos produits sur Alibaba ou 1688.
+                        </p>
+                    </div>
+                </div>
+                <!-- Step 2 -->
+                <div class="relative z-10 group">
+                    <div
+                        class="bg-surface-dark border border-white/5 rounded-xl p-6 h-full hover:border-primary/50 transition-colors duration-300">
+                        <div
+                            class="w-12 h-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-4 text-xl font-bold border border-primary/20 group-hover:bg-primary group-hover:text-background-dark transition-colors">
+                            2</div>
+                        <h3 class="font-bold text-lg mb-2">Simuler</h3>
+                        <p class="text-sm text-slate-400 leading-snug">Calculez le coût total rendu (Douane +
+                            Transport).</p>
+                    </div>
+                </div>
+                <!-- Step 3 -->
+                <div class="relative z-10 group">
+                    <div
+                        class="bg-surface-dark border border-white/5 rounded-xl p-6 h-full hover:border-primary/50 transition-colors duration-300">
+                        <div
+                            class="w-12 h-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-4 text-xl font-bold border border-primary/20 group-hover:bg-primary group-hover:text-background-dark transition-colors">
+                            3</div>
+                        <h3 class="font-bold text-lg mb-2">Payer</h3>
+                        <p class="text-sm text-slate-400 leading-snug">Payez en FCFA, KES ou NGN via Mobile Money.</p>
+                    </div>
+                </div>
+                <!-- Step 4 -->
+                <div class="relative z-10 group">
+                    <div
+                        class="bg-surface-dark border border-white/5 rounded-xl p-6 h-full hover:border-primary/50 transition-colors duration-300">
+                        <div
+                            class="w-12 h-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-4 text-xl font-bold border border-primary/20 group-hover:bg-primary group-hover:text-background-dark transition-colors">
+                            4</div>
+                        <h3 class="font-bold text-lg mb-2">Qualité</h3>
+                        <p class="text-sm text-slate-400 leading-snug">Inspection de la marchandise avant expédition.
+                        </p>
+                    </div>
+                </div>
+                <!-- Step 5 -->
+                <div class="relative z-10 group">
+                    <div
+                        class="bg-surface-dark border border-white/5 rounded-xl p-6 h-full hover:border-primary/50 transition-colors duration-300">
+                        <div
+                            class="w-12 h-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-4 text-xl font-bold border border-primary/20 group-hover:bg-primary group-hover:text-background-dark transition-colors">
+                            5</div>
+                        <h3 class="font-bold text-lg mb-2">Expédier</h3>
+                        <p class="text-sm text-slate-400 leading-snug">Transport aérien ou maritime sécurisé.</p>
+                    </div>
+                </div>
+                <!-- Step 6 -->
+                <div class="relative z-10 group">
+                    <div
+                        class="bg-surface-dark border border-white/5 rounded-xl p-6 h-full hover:border-primary/50 transition-colors duration-300">
+                        <div
+                            class="w-12 h-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-4 text-xl font-bold border border-primary/20 group-hover:bg-primary group-hover:text-background-dark transition-colors">
+                            6</div>
+                        <h3 class="font-bold text-lg mb-2">Recevoir</h3>
+                        <p class="text-sm text-slate-400 leading-snug">Livraison à domicile ou retrait en agence.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Opportunity Grid Section -->
+    <section class="py-24 bg-surface-dark/20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
+                <div>
+                    <h2 class="text-3xl font-bold mb-2">Opportunités du moment</h2>
+                    <p class="text-slate-400">Produits tendances sélectionnés par notre IA avec un fort potentiel de
+                        revente.</p>
+                </div>
+                <a class="text-primary hover:text-white font-medium flex items-center gap-2 transition-colors"
+                    href="marketplace.html">
+                    Voir tout le catalogue <span class="material-icons-round">arrow_forward</span>
+                </a>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product Card 1 -->
+                <div
+                    class="bg-background-dark border border-white/5 rounded-xl overflow-hidden hover:border-primary/30 hover:shadow-[0_0_20px_rgba(25,230,94,0.1)] transition-all duration-300 group">
+                    <div class="relative aspect-[4/3] overflow-hidden">
+                        <div
+                            class="absolute top-3 left-3 z-10 bg-primary text-background-dark text-xs font-bold px-2 py-1 rounded">
+                            Score 9.4</div>
+                        <img alt="Modern smartwatch with sleek black band"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            data-alt="Smartwatch product"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIVLf6QHf1e_G9BHGjcZe1m_VlBPHFg0MyhNmHrMLi-tp6MEF-NVz3KIBs3N_gpCq3BDGwpgfXK7e5oHTHLqUSRYTFLWTkmyw9h7mAYgT_8YkKnQdyoHlJdT_8L8G6HbU0HN17d3oIy2jWQSTcPEOZJgmynxoGFHWHL5MJM0oN5LilM-qlMaDzWRPbnGcApF4SDzmVgbQ8qhfSv41WcNqK_JG6l_TLNK8TaVvtJMAbLICptzC5x5JlC0rh8LZ1EqFWFly1_eesWMM" />
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg mb-1 truncate">Smart Watch Series 8 Clone</h3>
+                        <div class="text-xs text-slate-500 mb-4">Electronics • Shenzhen</div>
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div class="bg-white/5 p-2 rounded">
+                                <div class="text-xs text-slate-400">Achat Chine</div>
+                                <div class="font-bold text-primary">$12.50</div>
+                            </div>
+                            <div class="bg-white/5 p-2 rounded">
+                                <div class="text-xs text-slate-400">Revente Est.</div>
+                                <div class="font-bold text-white">$45.00</div>
+                            </div>
+                        </div>
+                        <button
+                            class="w-full py-2 bg-primary/10 text-primary border border-primary/20 rounded-lg hover:bg-primary hover:text-background-dark font-bold text-sm transition-colors">
+                            Calculer Profit
+                            </a>
+                    </div>
+                </div>
+                <!-- Product Card 2 -->
+                <div
+                    class="bg-background-dark border border-white/5 rounded-xl overflow-hidden hover:border-primary/30 hover:shadow-[0_0_20px_rgba(25,230,94,0.1)] transition-all duration-300 group">
+                    <div class="relative aspect-[4/3] overflow-hidden">
+                        <div
+                            class="absolute top-3 left-3 z-10 bg-primary text-background-dark text-xs font-bold px-2 py-1 rounded">
+                            Score 9.1</div>
+                        <img alt="High quality wireless headphones"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            data-alt="Wireless headphones product"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuADXAR1zc8eUr-SDcfvjZU9IQCI1lfDszBWOmKmme35OxDXW4t1PGO4hQA5eztOsdDpMiJT6szx-8dRTQIbhsbFfV-EzoEnFD7oMGEp9jqm6hUwZ6qoKMoTX4zoM26wl0h0QfIxZmtEMCx9LmRhO9URouTm6_VFN-qr6dO9kAwPCraAYnHVq1UCsRyE0IOyyGC_pXoLqqHPsHFP6l0BgHmgl9bPXcrNK7vQJgFSrPKE7ExLF2VV2geM0YwWy5tUeXz4COIPTsm9Mbk" />
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg mb-1 truncate">Casque Sans Fil Premium</h3>
+                        <div class="text-xs text-slate-500 mb-4">Audio • Guangzhou</div>
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div class="bg-white/5 p-2 rounded">
+                                <div class="text-xs text-slate-400">Achat Chine</div>
+                                <div class="font-bold text-primary">$8.20</div>
+                            </div>
+                            <div class="bg-white/5 p-2 rounded">
+                                <div class="text-xs text-slate-400">Revente Est.</div>
+                                <div class="font-bold text-white">$25.00</div>
+                            </div>
+                        </div>
+                        <button
+                            class="w-full py-2 bg-primary/10 text-primary border border-primary/20 rounded-lg hover:bg-primary hover:text-background-dark font-bold text-sm transition-colors">
+                            Calculer Profit
+                            </a>
+                    </div>
+                </div>
+                <!-- Product Card 3 -->
+                <div
+                    class="bg-background-dark border border-white/5 rounded-xl overflow-hidden hover:border-primary/30 hover:shadow-[0_0_20px_rgba(25,230,94,0.1)] transition-all duration-300 group">
+                    <div class="relative aspect-[4/3] overflow-hidden">
+                        <div
+                            class="absolute top-3 left-3 z-10 bg-primary text-background-dark text-xs font-bold px-2 py-1 rounded">
+                            Score 8.8</div>
+                        <img alt="Professional ring light for photography"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            data-alt="Ring light product"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWZEJ24vXhzyjiwz_wZpAho_WeAKg40f0BCnDdXnyfhmuNa8kTeeDYK2KulC1r5Gx8vAmBQAZO2hm5jBbyRxxa6TWm7lRvgha7ycoMSOi1_LpcR4V0Mcvv0-MCl0-DsouAj36wKZS8xhenTbL3G-BSk6TG3AiK4_vUD14TpIQbW6OxBSAgKixzdddGjnkUs-0JNgkLO03C-Mcr4TBu2GG__7r_kVAgQdTbMvlcH0v2yEv8HnZQSy31sIj7yy_9kI5IOnRJ4Qb8xGo" />
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg mb-1 truncate">Ring Light LED 18"</h3>
+                        <div class="text-xs text-slate-500 mb-4">Photography • Yiwu</div>
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div class="bg-white/5 p-2 rounded">
+                                <div class="text-xs text-slate-400">Achat Chine</div>
+                                <div class="font-bold text-primary">$15.00</div>
+                            </div>
+                            <div class="bg-white/5 p-2 rounded">
+                                <div class="text-xs text-slate-400">Revente Est.</div>
+                                <div class="font-bold text-white">$55.00</div>
+                            </div>
+                        </div>
+                        <button
+                            class="w-full py-2 bg-primary/10 text-primary border border-primary/20 rounded-lg hover:bg-primary hover:text-background-dark font-bold text-sm transition-colors">
+                            Calculer Profit
+                            </a>
+                    </div>
+                </div>
+                <!-- Product Card 4 -->
+                <div
+                    class="bg-background-dark border border-white/5 rounded-xl overflow-hidden hover:border-primary/30 hover:shadow-[0_0_20px_rgba(25,230,94,0.1)] transition-all duration-300 group">
+                    <div class="relative aspect-[4/3] overflow-hidden">
+                        <div
+                            class="absolute top-3 left-3 z-10 bg-primary/80 text-white text-xs font-bold px-2 py-1 rounded">
+                            Score 8.5</div>
+                        <img alt="Portable blender for smoothies"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            data-alt="Portable blender product"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_qazHVPdBO68CohYyraxe16TAbxh2v18Pjn00Z-K72owud647L5iYc0mZZLb_lx2fqU44x-IhdlnLdLwOXxr1bCH3oPqa4SeuAhWHqrlEw9GJOOYBJN0rfoUL4UR_h36ciyFoPaWk-QG2ZE6vIiCjDS72-P0XO1b45bz8Ew7jYkFqkmwcUs9r6E9Xq8vzxA7p_mrB3Ch4qpXhtXMSW3n8K8okpjl-qc6j4ENm5JiueOWGnt7tzZCGADy8UuSgSmj8xhnROwEhtvY" />
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg mb-1 truncate">Blender Portable USB</h3>
+                        <div class="text-xs text-slate-500 mb-4">Home • Ningbo</div>
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div class="bg-white/5 p-2 rounded">
+                                <div class="text-xs text-slate-400">Achat Chine</div>
+                                <div class="font-bold text-primary">$4.50</div>
+                            </div>
+                            <div class="bg-white/5 p-2 rounded">
+                                <div class="text-xs text-slate-400">Revente Est.</div>
+                                <div class="font-bold text-white">$18.00</div>
+                            </div>
+                        </div>
+                        <button
+                            class="w-full py-2 bg-primary/10 text-primary border border-primary/20 rounded-lg hover:bg-primary hover:text-background-dark font-bold text-sm transition-colors">
+                            Calculer Profit
+                            </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Testimonials Section -->
+    <section class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold mb-12 text-center">Ils ont réussi avec EcomAfrica</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="p-8 bg-surface-dark border border-white/5 rounded-2xl relative">
+                    <span class="absolute top-6 right-8 text-6xl text-white/5 font-serif">"</span>
+                    <div class="flex items-center gap-4 mb-6">
+                        <img alt="Portrait of happy customer Sarah"
+                            class="w-16 h-16 rounded-full object-cover border-2 border-primary"
+                            data-alt="Smiling african business woman"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcvK9XScQ6C_OdK_SAliJczthKIPGnLTggXvTSP-EFExFG5Hac_igvsazOFI5QSUDlLzx2gKXc5PazzM71IqB7E7qPPZgUQdImiwTQ2ZVXxhnDTHrIwh6QoKeZTYWzc50FXMSAyYBTYvmwFQ3Z9tuaLKt1E0T4nrYYYGi19-tvnop4jeLlEMI5_6Bhvu1x5mXKVVzMtWyPUDOeIvxbJ0ch0RD89z4hHgh5oYxSRrzwJe4MVkxrgGzv8XTvHyFqHaU-mIucaV_IkuY" />
+                        <div>
+                            <div class="font-bold text-lg">Sarah K.</div>
+                            <div class="text-primary text-sm">Boutique Mode, Dakar</div>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 italic">"Avant, importer depuis la Chine était un cauchemar logistique.
+                        Avec EcomAfrica, je connais mon coût de revient exact avant même de commander. Mes marges ont
+                        augmenté de 40%."</p>
+                    <div class="flex gap-1 mt-4 text-primary">
+                        <span class="material-icons-round text-sm">star</span>
+                        <span class="material-icons-round text-sm">star</span>
+                        <span class="material-icons-round text-sm">star</span>
+                        <span class="material-icons-round text-sm">star</span>
+                        <span class="material-icons-round text-sm">star</span>
+                    </div>
+                </div>
+                <!-- Testimonial 2 -->
+                <div class="p-8 bg-surface-dark border border-white/5 rounded-2xl relative">
+                    <span class="absolute top-6 right-8 text-6xl text-white/5 font-serif">"</span>
+                    <div class="flex items-center gap-4 mb-6">
+                        <img alt="Portrait of happy customer Michel"
+                            class="w-16 h-16 rounded-full object-cover border-2 border-primary"
+                            data-alt="Confident african business man"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHDSPYdIVjdjcf01FTkSt-Bx4djb3Kj9CnE4ygqYqGwVU0r-D4xAHp6pMdZ2KNNrikgpIFKwuysagSWocZv5gScfwX0IHUp6ufyHxvJ7gkvF-I2lkpFcURmVreLRTvTC-MoNCSczqKtLzhyV8yAtDP14iuffBdDFnucjipAb4jOek4M69lPRu7Omyl_881H_hpD7dKmBpTuLO9qQriWYsDbO0NOOzyU_zhjhUUfkYOhuXDqDWE8uQV5mDd4-lFjzk0vGW8nPQ4DwM" />
+                        <div>
+                            <div class="font-bold text-lg">Michel T.</div>
+                            <div class="text-primary text-sm">Grossiste Tech, Abidjan</div>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 italic">"La transparence est totale. Pas de frais cachés à l'arrivée au
+                        port. Le groupage me permet de commander de plus petites quantités pour tester de nouveaux
+                        produits sans risque."</p>
+                    <div class="flex gap-1 mt-4 text-primary">
+                        <span class="material-icons-round text-sm">star</span>
+                        <span class="material-icons-round text-sm">star</span>
+                        <span class="material-icons-round text-sm">star</span>
+                        <span class="material-icons-round text-sm">star</span>
+                        <span class="material-icons-round text-sm">star</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- CTA Section -->
+    <section class="py-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div
+                class="relative bg-gradient-to-r from-primary to-green-400 rounded-3xl p-12 overflow-hidden text-center text-background-dark">
+                <div class="absolute inset-0 bg-grid-pattern opacity-10"></div>
+                <div class="relative z-10">
+                    <h2 class="text-3xl md:text-5xl font-extrabold mb-6">Prêt à lancer votre business ?</h2>
+                    <p class="text-lg md:text-xl font-medium opacity-90 mb-8 max-w-2xl mx-auto">Rejoignez 15,000+
+                        entrepreneurs qui transforment l'import en Afrique. Créez votre compte gratuitement aujourd'hui.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="marketplace.html"
+                            class="px-8 py-4 bg-background-dark text-white font-bold rounded-xl hover:bg-background-dark/90 transition-all shadow-xl hover:scale-105 inline-block">
+                            Créer un Compte Gratuit
+                        </a>
+                        <a href="simulateur.html"
+                            class="px-8 py-4 bg-white text-background-dark font-bold rounded-xl hover:bg-slate-100 transition-all shadow-xl hover:scale-105 inline-block">
+                            Voir la Démo
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="border-t border-white/5 bg-background-dark pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
+                <div class="col-span-2 lg:col-span-2">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div
+                            class="w-8 h-8 rounded bg-primary flex items-center justify-center text-background-dark font-bold text-xl">
+                            E</div>
+                        <span class="font-bold text-xl tracking-tight text-white">Ecom<span
+                                class="text-primary">Africa</span></span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-6 max-w-xs">
+                        La solution logistique de bout en bout pour le commerce sino-africain. Simplifiez, importez,
+                        réussissez.
+                    </p>
+                    <div class="flex gap-4">
+                        <a class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary hover:text-background-dark transition-colors"
+                            href="#"><i class="material-icons-round text-lg">facebook</i></a>
+                        <a class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary hover:text-background-dark transition-colors"
+                            href="#"><i class="material-icons-round text-lg">camera_alt</i></a>
+                        <!-- Instagram equivalent icon -->
+                        <a class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary hover:text-background-dark transition-colors"
+                            href="#"><i class="material-icons-round text-lg">alternate_email</i></a>
+                        <!-- Twitter equivalent icon -->
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-6">Plateforme</h4>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li><a class="hover:text-primary transition-colors" href="#">Sourcing</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Simulateur de Coûts</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Suivi de Colis</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Tarifs</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-6">Ressources</h4>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li><a class="hover:text-primary transition-colors" href="#">Blog E-commerce</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Guides d'Import</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Formation Gratuite</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Communauté</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-6">Entreprise</h4>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li><a class="hover:text-primary transition-colors" href="#">À Propos</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Carrières</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Contact</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Politique de Confidentialité</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div
+                class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-slate-500">
+                <p>© 2023 EcomAfrica Inc. Tous droits réservés.</p>
+                <div class="flex gap-6 mt-4 md:mt-0">
+                    <span>Abidjan</span>
+                    <span>Dakar</span>
+                    <span>Lagos</span>
+                    <span>Guangzhou</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

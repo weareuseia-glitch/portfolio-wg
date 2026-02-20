@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>VidForge IA - Tableau de Bord</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Theme Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2547f4",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#101322",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for webkit browsers */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #444;
+        }
+
+        /* Glassmorphism utilities */
+        .glass-panel {
+            background: rgba(30, 35, 50, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(37, 71, 244, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        .primary-glow {
+            box-shadow: 0 0 20px -5px rgba(37, 71, 244, 0.3);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display antialiased min-h-screen flex overflow-hidden">
+    <!-- Sidebar Navigation -->
+    <aside
+        class="w-20 lg:w-64 flex-shrink-0 flex flex-col border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-[#15192b] transition-all duration-300 z-20">
+        <!-- Logo Area -->
+        <div
+            class="h-20 flex items-center justify-center lg:justify-start lg:px-6 border-b border-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-10 h-10 bg-gradient-to-br from-primary to-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-primary/20">
+                    <span class="material-icons-outlined text-white text-xl">auto_awesome_motion</span>
+                </div>
+                <span
+                    class="text-xl font-bold tracking-tight hidden lg:block bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400">VidForge</span>
+            </div>
+        </div>
+        <!-- Navigation Links -->
+        <nav class="flex-1 overflow-y-auto py-6 flex flex-col gap-2 px-3">
+            <a class="flex items-center gap-4 px-3 py-3 rounded-xl bg-primary/10 text-primary border border-primary/20 transition-colors group"
+                href="#">
+                <span class="material-icons-outlined">dashboard</span>
+                <span class="hidden lg:block font-medium">Tableau de Bord</span>
+            </a>
+            <a class="flex items-center gap-4 px-3 py-3 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors group"
+                href="#">
+                <span class="material-icons-outlined group-hover:text-primary transition-colors">movie_creation</span>
+                <span class="hidden lg:block font-medium">Mes Projets</span>
+            </a>
+            <a class="flex items-center gap-4 px-3 py-3 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors group"
+                href="#">
+                <span class="material-icons-outlined group-hover:text-primary transition-colors">folder_open</span>
+                <span class="hidden lg:block font-medium">Ressources</span>
+            </a>
+            <a class="flex items-center gap-4 px-3 py-3 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors group"
+                href="#">
+                <span class="material-icons-outlined group-hover:text-primary transition-colors">style</span>
+                <span class="hidden lg:block font-medium">Modèles</span>
+            </a>
+            <div class="my-4 border-t border-slate-200 dark:border-slate-800 mx-2"></div>
+            <a class="flex items-center gap-4 px-3 py-3 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors group"
+                href="#">
+                <span class="material-icons-outlined group-hover:text-primary transition-colors">bar_chart</span>
+                <span class="hidden lg:block font-medium">Statistiques</span>
+            </a>
+            <a class="flex items-center gap-4 px-3 py-3 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors group"
+                href="#">
+                <span class="material-icons-outlined group-hover:text-primary transition-colors">settings</span>
+                <span class="hidden lg:block font-medium">Paramètres</span>
+            </a>
+        </nav>
+        <!-- User Profile & Plan -->
+        <div class="p-4 border-t border-slate-200 dark:border-slate-800">
+            <!-- Usage Widget -->
+            <div
+                class="mb-4 hidden lg:block p-4 rounded-xl bg-slate-100 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/50">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-xs font-semibold uppercase text-slate-500 tracking-wider">Crédits</span>
+                    <span class="text-xs font-bold text-primary">850/1000</span>
+                </div>
+                <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5">
+                    <div class="bg-primary h-1.5 rounded-full" style="width: 85%"></div>
+                </div>
+                <button
+                    class="w-full mt-3 text-xs font-semibold text-white bg-slate-900 dark:bg-slate-700 hover:bg-primary transition-colors py-2 rounded-lg">Améliorer
+                    le Plan</button>
+            </div>
+            <div class="flex items-center gap-3 cursor-pointer group">
+                <img alt="User Profile"
+                    class="w-10 h-10 rounded-full object-cover border-2 border-transparent group-hover:border-primary transition-all"
+                    data-alt="Portrait of a user"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCY2LLvOJhfAye8cd7QgQIQqa5BqkF33MZrXpkfwx0JsAv0W0gtYViUDhuIw9M76Fp5DQy24v_iuVE47_6ACEBG8WLV_NTBA81cfoV_gYAhd763oqNOwHbTE7HnNLtKYIo9eIh-trYrDP5vEUyKPRnPIoe9jyZNu0COjwyYY2OS-UlqNPEnuj10MUCyW9rkjKS4J4SdL07pKKzUkcTZe13sO8Qm88yy1m_g-2JNQfO8uPC87CRc062DER3bK_O1H2HmxzyykVpYf64" />
+                <div class="hidden lg:block overflow-hidden">
+                    <p class="text-sm font-bold text-slate-900 dark:text-white truncate">Alex Morgan</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 truncate">alex@vidforge.ai</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col h-screen overflow-hidden relative">
+        <!-- Top Header -->
+        <header
+            class="h-20 flex-shrink-0 flex items-center justify-between px-6 lg:px-10 glass-panel z-10 sticky top-0">
+            <div>
+                <h1 class="text-xl font-bold">Tableau de Bord</h1>
+                <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">Bon retour, prêt à forger votre
+                    prochaine campagne ?</p>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="relative hidden md:block">
+                    <span
+                        class="absolute left-3 top-1/2 -translate-y-1/2 material-icons-outlined text-slate-400 text-lg">search</span>
+                    <input
+                        class="pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 text-slate-900 dark:text-white w-64 placeholder-slate-500 dark:placeholder-slate-500 transition-all"
+                        placeholder="Rechercher des projets..." type="text" />
+                </div>
+                <button
+                    class="relative p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
+                    <span class="material-icons-outlined">notifications</span>
+                    <span
+                        class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white dark:border-background-dark"></span>
+                </button>
+                <button class="lg:hidden bg-primary text-white p-2 rounded-lg shadow-lg shadow-primary/30">
+                    <span class="material-icons-outlined">add</span>
+                </button>
+            </div>
+        </header>
+        <!-- Scrollable Content -->
+        <div class="flex-1 overflow-y-auto p-6 lg:p-10 pb-24">
+            <!-- Quick Start Hero Section -->
+            <section class="mb-10">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-lg font-bold text-slate-900 dark:text-white">Créer Nouveau</h2>
+                    <a class="text-sm text-primary hover:text-primary/80 font-medium flex items-center gap-1" href="#">
+                        Voir les Modèles <span class="material-icons-outlined text-sm">arrow_forward</span>
+                    </a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Card 1 -->
+                    <div class="glass-card rounded-2xl p-6 relative group cursor-pointer overflow-hidden">
+                        <div
+                            class="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full -mr-10 -mt-10 blur-2xl group-hover:bg-primary/20 transition-all">
+                        </div>
+                        <div class="relative z-10 flex flex-col h-full">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-primary flex items-center justify-center mb-4 shadow-lg shadow-primary/20 group-hover:scale-110 transition-transform duration-300">
+                                <span class="material-icons-outlined text-white">link</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">URL vers Vidéo</h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 flex-1">Transformez articles de
+                                blog et pages web en clips vidéo captivants automatiquement.</p>
+                            <div
+                                class="flex items-center text-primary font-semibold text-sm group-hover:translate-x-1 transition-transform">
+                                Commencer la Génération <span
+                                    class="material-icons-outlined text-base ml-1">arrow_forward</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="glass-card rounded-2xl p-6 relative group cursor-pointer overflow-hidden">
+                        <div
+                            class="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 rounded-full -mr-10 -mt-10 blur-2xl group-hover:bg-purple-500/20 transition-all">
+                        </div>
+                        <div class="relative z-10 flex flex-col h-full">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center mb-4 shadow-lg shadow-purple-500/20 group-hover:scale-110 transition-transform duration-300">
+                                <span class="material-icons-outlined text-white">description</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Script vers Vidéo</h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 flex-1">Collez votre script et
+                                laissez l'IA visualiser scène par scène.</p>
+                            <div
+                                class="flex items-center text-purple-400 font-semibold text-sm group-hover:translate-x-1 transition-transform">
+                                Commencer la Génération <span
+                                    class="material-icons-outlined text-base ml-1">arrow_forward</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="glass-card rounded-2xl p-6 relative group cursor-pointer overflow-hidden">
+                        <div
+                            class="absolute top-0 right-0 w-32 h-32 bg-pink-500/10 rounded-full -mr-10 -mt-10 blur-2xl group-hover:bg-pink-500/20 transition-all">
+                        </div>
+                        <div class="relative z-10 flex flex-col h-full">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center mb-4 shadow-lg shadow-pink-500/20 group-hover:scale-110 transition-transform duration-300">
+                                <span class="material-icons-outlined text-white">image</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Image vers Vidéo</h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 flex-1">Animez vos visuels
+                                statiques en motion graphics instantanément.</p>
+                            <div
+                                class="flex items-center text-pink-400 font-semibold text-sm group-hover:translate-x-1 transition-transform">
+                                Commencer la Génération <span
+                                    class="material-icons-outlined text-base ml-1">arrow_forward</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Recent Generations -->
+            <section>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-4">
+                    <h2 class="text-lg font-bold text-slate-900 dark:text-white">Générations Récentes</h2>
+                    <div class="flex items-center gap-2 text-sm bg-slate-100 dark:bg-slate-800 p-1 rounded-lg w-fit">
+                        <button
+                            class="px-3 py-1.5 rounded-md bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm font-medium">Tout</button>
+                        <button
+                            class="px-3 py-1.5 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">Terminés</button>
+                        <button
+                            class="px-3 py-1.5 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">Brouillons</button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                    <!-- Project Item 1: Processing -->
+                    <div
+                        class="bg-white dark:bg-[#15192b] rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 group hover:border-primary/50 transition-all shadow-sm dark:shadow-none">
+                        <div class="h-48 relative bg-slate-800 group-hover:brightness-110 transition-all">
+                            <img alt="Abstract gradient background for video thumbnail"
+                                class="w-full h-full object-cover opacity-80"
+                                data-alt="Abstract colorful gradient shapes"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBucyY_PQw6uwNDsAMccU1B9oEUhdsxdYZQ2o5Nh2XsPRJJEIjx_dw6OJZbbibZs-woDBM4Q1hIBp4PyIOh7zdMziF1GtTS1AbGwWakDhg8f4xM7ADHNGCHXBLJKM5wbc6ORR11aVMPuV7Zr9quPP71n8q96TVgwcpR2FVbz48E3jYiBWp1MnMAwJ650dC_j0X_wII_3vMYtDGN_pdqSX3HTTkdMB3VJBwfwNmJyZwb-uffOrKlvAC2V-S9Ev4ZbwUhgnHdH0eZJTI" />
+                            <!-- Overlay -->
+                            <div
+                                class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center backdrop-blur-[2px]">
+                                <div
+                                    class="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin mb-3">
+                                </div>
+                                <span class="text-white font-medium text-sm bg-black/50 px-3 py-1 rounded-full">Rendu
+                                    45%</span>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="font-bold text-slate-900 dark:text-white truncate pr-4">Promo Story Instagram
+                                </h4>
+                                <button class="text-slate-400 hover:text-white"><span
+                                        class="material-icons-outlined">more_vert</span></button>
+                            </div>
+                            <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                                <span>Mis à jour il y a 2 min</span>
+                                <span class="flex items-center gap-1 text-yellow-500"><span
+                                        class="w-2 h-2 rounded-full bg-yellow-500"></span> En cours</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Project Item 2: Completed -->
+                    <div
+                        class="bg-white dark:bg-[#15192b] rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 group hover:border-primary/50 transition-all shadow-sm dark:shadow-none">
+                        <div class="h-48 relative bg-slate-800">
+                            <img alt="Tech setup with screens"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                data-alt="Futuristic tech workspace"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7Uee1LYVr9L6SxXmXPes3r9h0qxmsOTdib27wa18NnfFIwtGDDIstRZ56Yz5Qi19lG41ax6X9p1s6P-39byOwYhVWz2_X44rW8-P6xzqDhQdHs2xxkXu3Hl-JfUu87SxBsN-2kk7cPN8xNbKkrATCwJHDv0DGa91qTg24EZU8MXsVHTl1jUqjj4v6W05sHHOvQkB2N9BxobE981rWG93v7xIMlJn2I-3lg9AcCADp125eP9f9KO2GFowwnFtNgmu4kWpmylmX7tU" />
+                            <!-- Play Overlay -->
+                            <div
+                                class="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
+                                <button
+                                    class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center transform scale-90 group-hover:scale-100 transition-all shadow-lg primary-glow">
+                                    <span class="material-icons-outlined ml-1">play_arrow</span>
+                                </button>
+                            </div>
+                            <div
+                                class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] px-2 py-0.5 rounded font-medium">
+                                00:32
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="font-bold text-slate-900 dark:text-white truncate pr-4">Teaser Marketing T3
+                                </h4>
+                                <button class="text-slate-400 hover:text-white"><span
+                                        class="material-icons-outlined">more_vert</span></button>
+                            </div>
+                            <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                                <span>Hier</span>
+                                <span class="flex items-center gap-1 text-green-500"><span
+                                        class="w-2 h-2 rounded-full bg-green-500"></span> Prêt</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Project Item 3: Draft -->
+                    <div
+                        class="bg-white dark:bg-[#15192b] rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 group hover:border-primary/50 transition-all shadow-sm dark:shadow-none">
+                        <div class="h-48 relative bg-slate-800 flex items-center justify-center">
+                            <div class="absolute inset-0 bg-gradient-to-tr from-slate-800 to-slate-700"></div>
+                            <span
+                                class="material-icons-outlined text-6xl text-slate-600 dark:text-slate-600 relative z-10">movie_edit</span>
+                            <!-- Edit Overlay -->
+                            <div
+                                class="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100 z-20">
+                                <button
+                                    class="px-4 py-2 bg-white/10 backdrop-blur-md border border-white/20 text-white rounded-lg flex items-center gap-2 text-sm hover:bg-white/20 transition-colors">
+                                    <span class="material-icons-outlined text-sm">edit</span> Continuer l'Édition
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="font-bold text-slate-900 dark:text-white truncate pr-4">Démo Produit v2</h4>
+                                <button class="text-slate-400 hover:text-white"><span
+                                        class="material-icons-outlined">more_vert</span></button>
+                            </div>
+                            <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                                <span>Il y a 3 jours</span>
+                                <span class="flex items-center gap-1 text-slate-400"><span
+                                        class="w-2 h-2 rounded-full bg-slate-400"></span> Brouillon</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Project Item 4: Completed -->
+                    <div
+                        class="bg-white dark:bg-[#15192b] rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 group hover:border-primary/50 transition-all shadow-sm dark:shadow-none hidden xl:block">
+                        <div class="h-48 relative bg-slate-800">
+                            <img alt="Network pattern"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                data-alt="Digital network connections pattern"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuARWLm8edbJjkXUWs-fwkObIm9-9t3PSrOGtLM_0JFulD4hf4EKvwoy5pa3GQIUCtJbnAfc1SQzCPHREwFH-sODmXwNKBgh4423nNekz2ohBBwoku9MK_b0TrzVg2Xn9q-rPNEs_d_DaNYiTrV1aL8DtpgGZdXRTcfUcIMIZ6pSQq2dkoohGDHpp0vXabsoGEX3yRWKDrxrOXB5xsjGrEUbjUeXH2pnFh_wpjwIi9Noy6Vi3KrhybKShawcBRY8BbQRPuZjRVukGw8" />
+                            <!-- Play Overlay -->
+                            <div
+                                class="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
+                                <button
+                                    class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center transform scale-90 group-hover:scale-100 transition-all shadow-lg primary-glow">
+                                    <span class="material-icons-outlined ml-1">play_arrow</span>
+                                </button>
+                            </div>
+                            <div
+                                class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] px-2 py-0.5 rounded font-medium">
+                                01:15
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="font-bold text-slate-900 dark:text-white truncate pr-4">Explicatif
+                                    Cybersécurité</h4>
+                                <button class="text-slate-400 hover:text-white"><span
+                                        class="material-icons-outlined">more_vert</span></button>
+                            </div>
+                            <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                                <span>Il y a 5 jours</span>
+                                <span class="flex items-center gap-1 text-green-500"><span
+                                        class="w-2 h-2 rounded-full bg-green-500"></span> Prêt</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <!-- Floating Action Button for Mobile -->
+    <button
+        class="lg:hidden fixed bottom-6 right-6 w-14 h-14 bg-primary text-white rounded-full shadow-lg shadow-primary/40 flex items-center justify-center z-50 active:scale-95 transition-transform">
+        <span class="material-icons-outlined text-2xl">add</span>
+    </button>
+</body>
+
+</html>

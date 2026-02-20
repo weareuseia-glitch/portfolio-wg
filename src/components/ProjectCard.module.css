@@ -1,0 +1,365 @@
+/* ═══ CARTE PROJET - STYLE MINI FENÊTRE ═══ */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: #0a0a0a;
+  border: 1px solid #1a1a1a;
+  border-radius: 0;
+  overflow: hidden;
+  text-decoration: none;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+  height: 100%;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.4) 50%,
+      transparent 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  border-color: #2a2a2a;
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 0 60px rgba(255, 255, 255, 0.03);
+}
+
+/* ─── BARRE SUPÉRIEURE TYPE FENÊTRE ─────────────────────────── */
+.windowBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: #0f0f0f;
+  border-bottom: 1px solid #1a1a1a;
+  gap: 12px;
+}
+
+.windowDots {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 0;
+  background: #2a2a2a;
+  transition: background 0.3s ease;
+}
+
+.card:hover .dot:nth-child(1) {
+  background: #ff5f57;
+}
+
+.card:hover .dot:nth-child(2) {
+  background: #ffbd2e;
+}
+
+.card:hover .dot:nth-child(3) {
+  background: #28ca42;
+}
+
+.windowTitle {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--gris-texte-sec);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+.windowIndicator {
+  flex-shrink: 0;
+}
+
+.statusDot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 0;
+  background: #2a2a2a;
+  animation: pulse-status 2s infinite;
+}
+
+.card:hover .statusDot {
+  background: var(--blanc);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+}
+
+@keyframes pulse-status {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* ─── PREVIEW ÉCRAN ─────────────────────────────────────────── */
+.preview {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: linear-gradient(135deg, #0a0a0a 0%, #121212 100%);
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.previewInner {
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mockup d'écran d'application */
+.mockupScreen {
+  width: 100%;
+  height: 100%;
+  background: #0f0f0f;
+  border: 1px solid #1a1a1a;
+  border-radius: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.4s ease;
+}
+
+.card:hover .mockupScreen {
+  border-color: #2a2a2a;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+.mockupHeader {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-bottom: 1px solid #1a1a1a;
+  background: #0a0a0a;
+}
+
+.mockupNav {
+  flex: 1;
+  height: 6px;
+  background: #1a1a1a;
+  border-radius: 0;
+}
+
+.mockupContent {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  flex: 1;
+}
+
+.mockupSidebar {
+  width: 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mockupItem {
+  width: 100%;
+  height: 32px;
+  background: #1a1a1a;
+  border-radius: 0;
+  transition: background 0.3s ease;
+}
+
+.card:hover .mockupItem {
+  background: #242424;
+}
+
+.mockupMain {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mockupBlock {
+  width: 100%;
+  height: 40px;
+  background: #1a1a1a;
+  border-radius: 0;
+  transition: background 0.3s ease;
+}
+
+.card:hover .mockupBlock {
+  background: #242424;
+}
+
+.mockupGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  flex: 1;
+}
+
+.mockupCard {
+  background: #1a1a1a;
+  border-radius: 0;
+  border: 1px solid #242424;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.mockupCard::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #ffffff20, transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card:hover .mockupCard {
+  background: #242424;
+  border-color: #2a2a2a;
+}
+
+.card:hover .mockupCard::before {
+  opacity: 1;
+}
+
+/* ─── INFORMATIONS ──────────────────────────────────────────── */
+.info {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.meta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.category {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 4px 10px;
+  background: #0f0f0f;
+  border: 1px solid #1a1a1a;
+  border-radius: 0;
+  color: var(--gris-clair);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.card:hover .category {
+  background: #1a1a1a;
+  border-color: #2a2a2a;
+  color: var(--blanc);
+}
+
+.year {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--gris-texte-sec);
+  font-weight: 500;
+}
+
+.title {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--blanc);
+  line-height: 1.3;
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+.card:hover .title {
+  color: var(--blanc);
+}
+
+.description {
+  font-size: var(--text-sm);
+  color: var(--gris-moyen);
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+}
+
+/* ─── EFFET HOVER GLOW ──────────────────────────────────────── */
+.hoverGlow {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  opacity: 0;
+  background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      rgba(255, 255, 255, 0.03),
+      transparent 40%);
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.card:hover .hoverGlow {
+  opacity: 1;
+}
+
+/* ─── RESPONSIVE ────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .windowTitle {
+    font-size: 10px;
+  }
+
+  .mockupContent {
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .mockupSidebar {
+    width: 40px;
+  }
+
+  .mockupGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+
+  .info {
+    padding: 16px;
+  }
+}

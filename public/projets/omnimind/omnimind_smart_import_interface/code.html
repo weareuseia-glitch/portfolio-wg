@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OmniMind Smart Import Interface</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#3d3df5",
+              "background-light": "#f5f5f8",
+              "background-dark": "#101022",
+              "surface-light": "#ffffff",
+              "surface-dark": "#1a1a2e",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+            boxShadow: {
+                'glow': '0 0 20px -5px rgba(61, 61, 245, 0.3)',
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .gradient-border-mask {
+            position: relative;
+        }
+        
+        .gradient-border-mask::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit; 
+            padding: 2px; 
+            background: linear-gradient(to bottom right, rgba(61, 61, 245, 0.1), rgba(61, 61, 245, 0.4)); 
+            -webkit-mask: 
+                linear-gradient(#fff 0 0) content-box, 
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-100 min-h-screen flex items-center justify-center p-4">
+<!-- Backdrop with blur effect -->
+<div class="fixed inset-0 bg-gray-900/10 dark:bg-black/40 backdrop-blur-sm z-0"></div>
+<!-- Main Modal Container -->
+<main class="relative z-10 w-full max-w-4xl bg-surface-light dark:bg-surface-dark rounded-xl shadow-2xl overflow-hidden flex flex-col md:flex-row min-h-[600px] border border-gray-100 dark:border-gray-800">
+<!-- Left Sidebar: Context & Progress -->
+<aside class="w-full md:w-1/3 bg-gray-50 dark:bg-background-dark/50 p-8 flex flex-col border-r border-gray-100 dark:border-gray-800">
+<div class="mb-8">
+<div class="flex items-center space-x-2 mb-6 text-primary">
+<span class="material-icons text-2xl">psychology</span>
+<span class="font-bold text-lg tracking-tight">OmniMind</span>
+</div>
+<h1 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Import Source</h1>
+<p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+                    Transform your raw data into structured knowledge. Select a source to begin the cognitive synthesis.
+                </p>
+</div>
+<!-- Progress State (Inactive/Future State Visual) -->
+<div class="mt-auto space-y-6">
+<div class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4">Pipeline Status</div>
+<div class="relative pl-6 border-l-2 border-primary">
+<div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-primary border-4 border-white dark:border-surface-dark"></div>
+<div class="mb-1 text-sm font-medium text-primary">Input Selection</div>
+<div class="text-xs text-gray-500 dark:text-gray-400">Waiting for data...</div>
+</div>
+<div class="relative pl-6 border-l-2 border-gray-200 dark:border-gray-700">
+<div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-gray-200 dark:bg-gray-700 border-4 border-white dark:border-surface-dark"></div>
+<div class="mb-1 text-sm font-medium text-gray-400">Parsing</div>
+</div>
+<div class="relative pl-6 border-l-2 border-gray-200 dark:border-gray-700">
+<div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-gray-200 dark:bg-gray-700 border-4 border-white dark:border-surface-dark"></div>
+<div class="mb-1 text-sm font-medium text-gray-400">Embedding</div>
+</div>
+<div class="relative pl-6">
+<div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-gray-200 dark:bg-gray-700 border-4 border-white dark:border-surface-dark"></div>
+<div class="mb-1 text-sm font-medium text-gray-400">Synthesizing</div>
+</div>
+</div>
+</aside>
+<!-- Right Content: Inputs & Settings -->
+<section class="w-full md:w-2/3 p-8 flex flex-col">
+<!-- Tab Navigation -->
+<div class="flex space-x-1 mb-8 bg-gray-100 dark:bg-gray-800/50 p-1 rounded-lg self-start">
+<button class="px-4 py-2 rounded-md bg-white dark:bg-surface-dark shadow-sm text-sm font-medium text-primary transition-all flex items-center gap-2">
+<span class="material-icons text-sm">description</span>
+                    Files
+                </button>
+<button class="px-4 py-2 rounded-md text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white text-sm font-medium transition-all flex items-center gap-2">
+<span class="material-icons text-sm">link</span>
+                    Link
+                </button>
+<button class="px-4 py-2 rounded-md text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white text-sm font-medium transition-all flex items-center gap-2">
+<span class="material-icons text-sm">mic</span>
+                    Audio
+                </button>
+</div>
+<!-- Drag & Drop Zone (Files Tab) -->
+<div class="flex-1 mb-8">
+<div class="h-64 w-full border-2 border-dashed border-primary/30 hover:border-primary/60 bg-primary/5 dark:bg-primary/5 rounded-xl flex flex-col items-center justify-center transition-all group cursor-pointer relative overflow-hidden">
+<!-- Abstract Background Pattern -->
+<div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMDEiLz4KPGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9IiMzZDNkZjUiIGZpbGwtb3BhY2l0eT0iMC4wNSIvPgo8L3N2Zz4=')] opacity-50"></div>
+<div class="z-10 bg-white dark:bg-surface-dark p-4 rounded-full shadow-lg mb-4 group-hover:scale-110 transition-transform duration-300">
+<span class="material-icons text-primary text-3xl">cloud_upload</span>
+</div>
+<h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2 z-10">Drop files to upload</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400 z-10">or <span class="text-primary font-medium hover:underline">browse</span></p>
+<p class="text-xs text-gray-400 mt-4 z-10">PDF, DOCX, TXT (Max 50MB)</p>
+</div>
+</div>
+<!-- Processing Settings -->
+<div class="mb-8">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-sm font-semibold text-gray-900 dark:text-white uppercase tracking-wider">Processing Output</h2>
+<span class="text-xs text-gray-500 bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded">3 Credits</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+<!-- Summary Option (Selected) -->
+<label class="relative flex items-start p-3 border-2 border-primary bg-primary/5 rounded-lg cursor-pointer transition-all shadow-glow">
+<input checked="" class="absolute top-3 right-3 text-primary focus:ring-primary rounded" type="checkbox"/>
+<div class="flex flex-col">
+<span class="material-icons text-primary mb-2">short_text</span>
+<span class="font-medium text-sm text-gray-900 dark:text-white">Summary</span>
+<span class="text-xs text-gray-500 mt-1">Concise overview &amp; key points</span>
+</div>
+</label>
+<!-- Flashcards Option -->
+<label class="relative flex items-start p-3 border border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600 rounded-lg cursor-pointer transition-all bg-white dark:bg-surface-dark/50">
+<input class="absolute top-3 right-3 text-gray-300 focus:ring-primary rounded" type="checkbox"/>
+<div class="flex flex-col">
+<span class="material-icons text-gray-400 mb-2">style</span>
+<span class="font-medium text-sm text-gray-900 dark:text-white">Flashcards</span>
+<span class="text-xs text-gray-500 mt-1">Spaced repetition decks</span>
+</div>
+</label>
+<!-- Mindmap Option -->
+<label class="relative flex items-start p-3 border border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600 rounded-lg cursor-pointer transition-all bg-white dark:bg-surface-dark/50">
+<input class="absolute top-3 right-3 text-gray-300 focus:ring-primary rounded" type="checkbox"/>
+<div class="flex flex-col">
+<span class="material-icons text-gray-400 mb-2">account_tree</span>
+<span class="font-medium text-sm text-gray-900 dark:text-white">Mindmap</span>
+<span class="text-xs text-gray-500 mt-1">Structural visualization</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="mt-auto flex items-center justify-end gap-3 pt-6 border-t border-gray-100 dark:border-gray-800">
+<button class="px-5 py-2.5 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                    Cancel
+                </button>
+<button class="px-6 py-2.5 rounded-lg bg-primary hover:bg-blue-700 text-white text-sm font-medium shadow-lg shadow-primary/30 transition-all flex items-center gap-2">
+<span class="material-icons text-sm animate-pulse">auto_awesome</span>
+                    Generate Knowledge
+                </button>
+</div>
+</section>
+</main>
+<!-- Optional: Visualization of other tab content (Hidden in logic, but visually represented for context below layout as a 'design system preview' or similar if needed, but per instructions just single page. I will add hidden elements that could be swapped if this were a real app, just to show the UI design for them in a static way) -->
+<!-- Code for LINK TAB Preview (Visually hidden, just for structure) -->
+<!-- 
+    <div class="hidden">
+        <div class="flex-1 flex flex-col justify-center mb-8">
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">Source URL</label>
+            <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <span class="material-icons text-gray-400">link</span>
+                </div>
+                <input type="text" class="block w-full pl-10 pr-3 py-3 border border-gray-200 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-surface-dark focus:ring-primary focus:border-primary sm:text-sm" placeholder="https://youtube.com/watch?v=... or https://medium.com/...">
+            </div>
+            <p class="mt-2 text-xs text-gray-500">Supports YouTube videos, Medium articles, and public Notion pages.</p>
+        </div>
+    </div>
+    -->
+</body></html>

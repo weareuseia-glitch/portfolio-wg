@@ -1,0 +1,649 @@
+/* ═══════════════════════════════════════════════════════════════
+   DESIGN SYSTEM GLOBAL
+   Portfolio Premium — Welman GBAGUIDI
+   ═══════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+
+/* ─── CSS VARIABLES ─────────────────────────────────────────── */
+:root {
+  /* Couleurs principales */
+  --noir: #000000;
+  --noir-fond: #0A0A0A;
+  --noir-carte: #0F0F0F;
+  --gris-fonce: #141414;
+  --gris-bordure: #1A1A1A;
+  --gris-bordure-hover: #2A2A2A;
+  --gris-texte-sec: #666666;
+  --gris-moyen: #999999;
+  --blanc: #FFFFFF;
+  --blanc-attenue: #E5E5E5;
+  --blanc-transparent: rgba(255, 255, 255, 0.05);
+  --blanc-transparent-hover: rgba(255, 255, 255, 0.08);
+  --accent: #333333;
+
+  --glass-bg: rgba(10, 10, 10, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-blur: blur(20px);
+
+  /* Typographie */
+  /* ═══ DESIGN SYSTEM: ARCHITECTURAL / TECHNICAL 2025 ═══ */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+
+  --noir: #000000;
+  --noir-fond: #000000;
+  --blanc: #FFFFFF;
+  --gris-fonce: #0A0A0A;
+  --gris-moyen: #909090;
+  --gris-clair: #F5F5F5;
+  --gris-texte: #FFFFFF;
+  --gris-texte-sec: #808080;
+
+  --vert-accent: #22c55e;
+  --border-tech: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
+
+  --space-unit: 4px;
+  /* ENFORCED SHARP - 2025 SWISS STYLE */
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-full: 0px;
+  --radius: 0px;
+
+  --shadow-sm: none;
+  --shadow-md: none;
+
+  --grid-pattern: linear-gradient(to right, #111 1px, transparent 1px),
+    linear-gradient(to bottom, #111 1px, transparent 1px);
+
+  /* Tailles */
+  --text-xs: 0.7rem;
+  --text-sm: 0.8rem;
+  --text-base: 0.95rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.35rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: 3rem;
+  --text-5xl: 4rem;
+  --text-display: 5.5rem;
+
+  /* Espacement (8px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  /* Layout */
+  --max-width: 1280px;
+  --header-height: 72px;
+
+  /* Transitions Apple-like */
+  --ease-apple: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 200ms;
+  --duration-base: 400ms;
+  --duration-slow: 600ms;
+  --duration-slower: 800ms;
+
+  /* Ligne fine luxueuse */
+  --border-fine: 1px solid var(--border-tech);
+  --border-hover: 1px solid var(--border-strong);
+}
+
+/* ─── RESET & BASE ──────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: 0 !important;
+  /* NO MORE ROUNDED CORNERS */
+}
+
+/* Application globale des arrondis */
+.card,
+.mockup-container {
+  border-radius: var(--radius-md);
+}
+
+.badge {
+  border-radius: var(--radius-sm);
+}
+
+html,
+body {
+  overflow-x: hidden;
+  width: 100%;
+  position: relative;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--blanc);
+  background-color: var(--noir-fond);
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background: var(--blanc);
+  color: var(--noir);
+}
+
+/* ─── TYPOGRAPHIE ───────────────────────────────────────────── */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--blanc);
+}
+
+h1 {
+  font-size: var(--text-display);
+}
+
+h2 {
+  font-size: var(--text-4xl);
+}
+
+h3 {
+  font-size: var(--text-2xl);
+}
+
+h4 {
+  font-size: var(--text-xl);
+}
+
+h5 {
+  font-size: var(--text-lg);
+}
+
+h6 {
+  font-size: var(--text-base);
+}
+
+p {
+  color: var(--gris-moyen);
+  line-height: 1.8;
+}
+
+a {
+  color: var(--blanc);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-apple);
+}
+
+a:hover {
+  color: var(--blanc-attenue);
+}
+
+/* ─── LABEL MONO (Metadata style) ───────────────────────────── */
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--gris-texte-sec);
+}
+
+/* ─── CONTAINER ─────────────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+/* ─── SECTION ───────────────────────────────────────────────── */
+.section {
+  padding: var(--space-8) 0;
+  position: relative;
+}
+
+.section-bordered {
+  position: relative;
+}
+
+.section-bordered::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.06);
+  z-index: 10;
+}
+
+.section-header {
+  margin-bottom: var(--space-8);
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--gris-texte-sec);
+  margin-bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.section-label::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--blanc);
+  flex-shrink: 0;
+}
+
+.section-title {
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  color: var(--blanc);
+  margin-bottom: var(--space-4);
+}
+
+.section-description {
+  font-size: var(--text-lg);
+  color: var(--gris-moyen);
+  max-width: 640px;
+  line-height: 1.8;
+}
+
+/* ─── CARTES ────────────────────────────────────────────────── */
+.card {
+  background: var(--noir-carte);
+  border: var(--border-fine);
+  padding: var(--space-6);
+  transition: all var(--duration-base) var(--ease-apple);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gris-bordure-hover), transparent);
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-apple);
+}
+
+.card:hover {
+  border-color: var(--gris-bordure-hover);
+  background: var(--gris-fonce);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+/* ─── GLASSMORPHISM ─────────────────────────────────────────── */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+}
+
+/* ─── BOUTONS ───────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border: var(--border-fine);
+  background: transparent;
+  color: var(--blanc);
+  cursor: pointer;
+  transition: all var(--duration-base) var(--ease-apple);
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--blanc);
+  transition: width var(--duration-base) var(--ease-apple);
+}
+
+.btn:hover {
+  background: var(--blanc);
+  color: var(--noir);
+  border-color: var(--blanc);
+}
+
+.btn:hover::after {
+  width: 100%;
+}
+
+.btn-primary {
+  background: var(--blanc);
+  color: var(--noir);
+  border-color: var(--blanc);
+}
+
+.btn-primary:hover {
+  background: transparent;
+  color: var(--blanc);
+  border-color: var(--gris-bordure-hover);
+}
+
+/* ─── BADGES ────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  border: var(--border-fine);
+  color: var(--gris-moyen);
+  background: var(--blanc-transparent);
+}
+
+.badge-active {
+  border-color: var(--blanc);
+  color: var(--blanc);
+}
+
+.badge-active::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--blanc);
+  display: inline-block;
+  animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* ─── TRAIT LUXUEUX ─────────────────────────────────────────── */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: var(--gris-bordure);
+  position: relative;
+}
+
+.divider-gradient {
+  background: linear-gradient(90deg, transparent, var(--gris-bordure-hover), transparent);
+}
+
+.divider-accent {
+  background: linear-gradient(90deg, var(--blanc), transparent);
+  height: 1px;
+}
+
+/* ─── GRILLE ────────────────────────────────────────────────── */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-5);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-5);
+}
+
+/* ─── TRAIT VERTICAL NUMÉROTÉ ───────────────────────────────── */
+.numbered-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.numbered-line::before {
+  content: attr(data-number);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--gris-texte-sec);
+  width: 32px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.numbered-line::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--gris-bordure);
+}
+
+/* ─── SCROLLBAR CUSTOM ──────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--noir);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gris-bordure-hover);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gris-texte-sec);
+}
+
+/* ─── RESPONSIVE ────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  :root {
+    --text-display: 3.5rem;
+    --text-4xl: 2.25rem;
+    --text-3xl: 1.75rem;
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .container {
+    padding: 0 var(--space-5);
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --text-display: 2.5rem;
+    --text-4xl: 2rem;
+    --text-3xl: 1.5rem;
+    --text-2xl: 1.25rem;
+    --header-height: 56px;
+  }
+
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: var(--space-7) 0;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --text-display: 2rem;
+    --text-4xl: 1.75rem;
+  }
+
+  .container {
+    padding: 0 var(--space-4);
+  }
+}
+
+/* ─── CURSOR PERSONNALISÉ ───────────────────────────────────── */
+@media (hover: hover) {
+  * {
+    cursor: default;
+  }
+
+  a,
+  button,
+  [role="button"],
+  input[type="submit"],
+  [class*="btn"],
+  [class*="card"] {
+    cursor: pointer;
+  }
+}
+
+/* ─── ANIMATIONS UTILITAIRES ────────────────────────────────── */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes line-expand {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+
+  to {
+    background-position: 200% 0;
+  }
+}
+
+/* ─── MOCKUP CONTAINERS ────────────────────────────────────── */
+.mockup-container {
+  background: var(--gris-fonce);
+  border: var(--border-fine);
+  overflow: hidden;
+  position: relative;
+}
+
+.mockup-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--border-fine);
+  background: var(--noir-carte);
+}
+
+.mockup-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--gris-bordure-hover);
+  border: 1px solid var(--gris-texte-sec);
+}
+
+.mockup-body {
+  padding: var(--space-5);
+  min-height: 300px;
+}
+
+/* ─── UTILITAIRES ─────────────────────────────────────────────── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

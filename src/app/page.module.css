@@ -1,0 +1,521 @@
+/* ═══ PAGE MODULE — SWISS GRID SYSTEM HERO ═══ */
+
+/* ─── NOUVEAU HERO ARCHITECTURAL 2025 ──────────── */
+.hero {
+  min-height: calc(100vh - var(--header-height));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: var(--noir-fond);
+  overflow: hidden;
+  padding: 40px;
+  /* Space for the thick frame */
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  border: 1px solid;
+  border-image: linear-gradient(to right, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.2)) 1;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Subtle corner gradients (lens flare style) */
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(255, 255, 255, 0.03) 0%, transparent 40%),
+    radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.03) 0%, transparent 40%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 80px;
+  /* Precise gap */
+  align-items: center;
+  max-width: 1100px;
+  width: 100%;
+  padding: 0 40px;
+}
+
+/* ─── IMAGE SIDE (Left) ───── */
+.imageSide {
+  position: relative;
+  width: 100%;
+  height: 480px;
+}
+
+.imagePlaceholder {
+  width: 100%;
+  height: 100%;
+  background: #050505;
+  border: 1px solid #FFFFFF;
+  /* Fine and pure white */
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.02);
+  /* Internal gradient feel */
+}
+
+.imagePlaceholder::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+  pointer-events: none;
+}
+
+.heroImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) brightness(0.9) contrast(1.1);
+  transition: filter 0.5s ease;
+}
+
+.heroImage:hover {
+  filter: grayscale(0%) brightness(1);
+}
+
+/* ─── CONTENT SIDE (Right) ───────────── */
+.contentSide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  text-align: left;
+}
+
+.heroTitle {
+  font-size: 4.5rem;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  color: var(--blanc);
+  margin: 0;
+}
+
+.heroTitleAccent {
+  color: #333;
+  display: block;
+  margin-top: 4px;
+}
+
+.heroSubtitle {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--blanc);
+  line-height: 1.8;
+  max-width: 520px;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  padding-left: 24px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.heroActions {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.btnPrimary,
+.btnSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-radius: 0;
+  text-decoration: none;
+  transition: all 0.3s var(--ease-apple);
+}
+
+.btnPrimary {
+  background: var(--blanc);
+  color: var(--noir);
+  border: 1px solid var(--blanc);
+}
+
+.btnPrimary:hover {
+  background: transparent;
+  color: var(--blanc);
+}
+
+.btnSecondary {
+  background: transparent;
+  color: var(--blanc);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.btnSecondary:hover {
+  border-color: var(--blanc);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* ─── STATS LINE (Swiss Style) ────────── */
+.miniStats {
+  display: flex;
+  gap: 32px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  margin-top: auto;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.statValue {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--blanc);
+  letter-spacing: -0.05em;
+}
+
+.statLabel {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--blanc);
+  opacity: 0.6;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+
+/* ─── RESPONSIVE ──────────────────────── */
+@media (max-width: 1024px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 0 var(--space-4);
+  }
+
+  .imageSide {
+    height: 380px;
+    order: -1;
+  }
+
+  .hero {
+    padding: 100px 20px 60px;
+    min-height: auto;
+  }
+
+  .heroTitle {
+    font-size: 3rem;
+  }
+
+  .heroSubtitle {
+    padding-left: 16px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .heroTitle {
+    font-size: 2.2rem;
+  }
+
+  .imageSide {
+    height: 280px;
+  }
+
+  .heroActions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btnPrimary,
+  .btnSecondary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .miniStats {
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+}
+
+/* REST OF THE CSS FOR OTHER SECTIONS (KEPT COMPACT) */
+/* ─── SHARED SECTION STYLES ──────────────── */
+.section {
+  padding: 80px 0;
+  position: relative;
+}
+
+.sectionHead {
+  margin-bottom: 64px;
+}
+
+.sectionLine {
+  width: 40px;
+  height: 1px;
+  background: var(--blanc);
+  margin-bottom: 16px;
+}
+
+.sectionTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: #22c55e;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 16px;
+}
+
+.sectionTitle {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--blanc);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+}
+
+/* This is the general sectionTitle, the one in .projects will override it for that specific section */
+
+.sectionDesc {
+  font-size: 15px;
+  color: var(--gris-clair);
+  /* Brighter for "Well White" requirement */
+  line-height: 1.8;
+  max-width: 600px;
+  margin-bottom: 48px;
+}
+
+/* ─── SERVICES ───────────────────────────── */
+.services {
+  background: #080808;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  /* Grille fine */
+  background: rgba(255, 255, 255, 0.05);
+  /* Ligne de séparation */
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.serviceCard {
+  background: var(--noir-fond);
+  border: none;
+  border-radius: 0;
+  padding: 48px;
+  transition: background 0.3s;
+}
+
+.serviceCard:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.serviceIcon {
+  color: var(--blanc);
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.serviceTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--blanc);
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.serviceDesc {
+  font-size: 13px;
+  color: #E0E0E0;
+  /* Very bright */
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+.techTag {
+  font-size: 9px;
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 0;
+  color: var(--gris-texte-sec);
+  margin-right: 8px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}
+
+/* ─── PROJECTS ───────────────────────────── */
+.projects {
+  background: var(--noir-fond);
+  padding: 120px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.projectsHeader {
+  margin-bottom: 60px;
+}
+
+.sectionTitle {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--blanc);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  margin-bottom: 24px;
+}
+
+.viewAllContainer {
+  display: flex;
+  justify-content: center;
+  margin-top: 60px;
+}
+
+.viewAllLink {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--blanc);
+  text-decoration: none;
+  padding: 16px 40px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: all 0.3s var(--ease-apple);
+}
+
+.viewAllLink:hover {
+  background: var(--blanc);
+  color: var(--noir);
+  border-color: var(--blanc);
+}
+
+.projectGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ─── CTA ────────────────────────────────── */
+.cta {
+  padding: 80px 0;
+  /* More compact */
+  background: var(--noir-fond);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  position: relative;
+}
+
+.cta::before,
+.cta::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.3) 25%,
+      rgba(255, 255, 255, 1) 50%,
+      rgba(255, 255, 255, 0.3) 75%,
+      transparent 100%);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+  z-index: 10;
+}
+
+.cta::before {
+  top: -1px;
+}
+
+.cta::after {
+  bottom: -1px;
+}
+
+.ctaCard {
+  background: transparent;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.ctaTitle {
+  font-size: 3rem;
+  /* More compact */
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  color: var(--blanc);
+  line-height: 0.9;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+
+  .servicesGrid,
+  .projectGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .serviceCard {
+    padding: 32px 24px;
+  }
+
+  .sectionTitle {
+    font-size: 2.2rem;
+  }
+
+  .projectsHeader {
+    margin-bottom: 40px;
+  }
+
+  .ctaCard {
+    padding: 60px 24px;
+    text-align: center;
+  }
+
+  .ctaTitle {
+    font-size: 2.2rem;
+  }
+}

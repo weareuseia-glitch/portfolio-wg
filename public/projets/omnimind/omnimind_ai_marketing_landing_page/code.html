@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>OmniMind IA - Système de Savoir</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3d3df5",
+                        "primary-dark": "#2a2abf",
+                        "background-light": "#f5f5f8",
+                        "background-dark": "#101022",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1a1a2e",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "full": "9999px"
+                    },
+                    backgroundImage: {
+                        'hero-gradient': 'linear-gradient(135deg, #3d3df5 0%, #a855f7 100%)',
+                        'subtle-grid': 'radial-gradient(#3d3df5 0.5px, transparent 0.5px)',
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .text-gradient {
+            background: linear-gradient(90deg, #111827 0%, #3d3df5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .dark .text-gradient {
+            background: linear-gradient(90deg, #ffffff 0%, #818cf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-nav {
+            background: rgba(245, 245, 248, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .dark .glass-nav {
+            background: rgba(16, 16, 34, 0.7);
+        }
+
+        .bento-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -10px rgba(61, 61, 245, 0.15);
+        }
+
+        .bg-grid-pattern {
+            background-size: 20px 20px;
+            opacity: 0.05;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-200 transition-colors duration-300">
+    <!-- Subtle Grid Background -->
+    <div class="fixed inset-0 pointer-events-none z-0 bg-subtle-grid bg-grid-pattern"></div>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-nav border-b border-slate-200/50 dark:border-slate-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-2 cursor-pointer">
+                    <div
+                        class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white font-bold text-xl">
+                        O</div>
+                    <span class="font-bold text-xl tracking-tight text-slate-900 dark:text-white">OmniMind</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors"
+                        href="#">Fonctionnalités</a>
+                    <a class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors"
+                        href="#">Tarifs</a>
+                    <a class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors"
+                        href="#">Bibliothèque</a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <a class="hidden md:block text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary transition-colors"
+                        href="#">Connexion</a>
+                    <a class="bg-primary hover:bg-primary-dark text-white px-5 py-2.5 rounded-lg text-sm font-medium transition-all shadow-lg shadow-primary/25"
+                        href="#">
+                        Commencer
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
+            <!-- Abstract decorative elements -->
+            <div
+                class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[100px] -z-10">
+            </div>
+            <div
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 mb-8 backdrop-blur-sm">
+                <span class="flex h-2 w-2 relative">
+                    <span
+                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+                </span>
+                <span class="text-xs font-medium text-slate-600 dark:text-slate-300">Nouveau : Intégration GPT-4o
+                    disponible</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-6 leading-[1.1]">
+                Transformez tout contenu en <br class="hidden md:block" />
+                <span class="text-gradient">savoir actionnable.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-12 leading-relaxed">
+                Le Système de Savoir IA qui réfléchit avec vous. Transformez PDF, vidéos et textes bruts en cartes
+                mentales structurées et résumés instantanément.
+            </p>
+            <!-- Smart Input Component -->
+            <div class="max-w-2xl mx-auto relative group z-20">
+                <div
+                    class="absolute -inset-1 bg-gradient-to-r from-primary to-purple-600 rounded-2xl blur opacity-25 group-hover:opacity-40 transition duration-200">
+                </div>
+                <div
+                    class="relative flex items-center bg-white dark:bg-surface-dark rounded-xl shadow-xl border border-slate-100 dark:border-slate-700 p-2">
+                    <div class="pl-4 text-slate-400">
+                        <span class="material-icons">link</span>
+                    </div>
+                    <input
+                        class="w-full bg-transparent border-none focus:ring-0 text-slate-800 dark:text-slate-200 placeholder-slate-400 h-12 text-lg"
+                        placeholder="Collez une URL ou importez un fichier..." type="text" />
+                    <button
+                        class="bg-primary hover:bg-primary-dark text-white p-3 rounded-lg transition-colors flex items-center justify-center group-focus-within:shadow-lg shadow-primary/20">
+                        <span class="material-icons text-xl">arrow_forward</span>
+                    </button>
+                </div>
+                <div class="flex justify-center gap-6 mt-4 text-xs text-slate-500 font-medium">
+                    <span class="flex items-center gap-1"><span class="material-icons text-sm">picture_as_pdf</span>
+                        PDF</span>
+                    <span class="flex items-center gap-1"><span class="material-icons text-sm">smart_display</span>
+                        YouTube</span>
+                    <span class="flex items-center gap-1"><span class="material-icons text-sm">article</span> Articles
+                        Web</span>
+                    <span class="flex items-center gap-1"><span class="material-icons text-sm">mic</span> Audio</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Social Proof -->
+    <section
+        class="border-y border-slate-200/50 dark:border-slate-800/50 bg-white/30 dark:bg-slate-900/30 backdrop-blur-sm py-8 z-10 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-center text-sm font-medium text-slate-500 mb-6">APPROUVÉ PAR LES TRAVAILLEURS DU SAVOIR CHEZ
+            </p>
+            <div
+                class="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+                <!-- Simple Logo Placeholders using Text for Demo purposes, representing abstract tech companies -->
+                <div class="flex items-center gap-2 font-bold text-xl text-slate-800 dark:text-white">
+                    <span class="material-icons text-primary">hexagon</span> ACME
+                </div>
+                <div class="flex items-center gap-2 font-bold text-xl text-slate-800 dark:text-white">
+                    <span class="material-icons text-primary">bolt</span> Nexus
+                </div>
+                <div class="flex items-center gap-2 font-bold text-xl text-slate-800 dark:text-white">
+                    <span class="material-icons text-primary">waves</span> Flow
+                </div>
+                <div class="flex items-center gap-2 font-bold text-xl text-slate-800 dark:text-white">
+                    <span class="material-icons text-primary">blur_on</span> Vertex
+                </div>
+                <div class="flex items-center gap-2 font-bold text-xl text-slate-800 dark:text-white">
+                    <span class="material-icons text-primary">layers</span> Stack
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Bento Grid Features -->
+    <section class="py-24 z-10 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">Fonctionnalités
+                    Puissantes, <br /><span class="text-primary">Magnifiquement Organisées.</span></h2>
+                <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">Tout ce dont vous avez besoin pour
+                    capturer, traiter et retenir l'information dans un seul système cognitif.</p>
+            </div>
+            <!-- Grid Layout -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[300px]">
+                <!-- Feature 1: Large Card (Spans 2 columns) - PDF Analysis -->
+                <div
+                    class="md:col-span-2 relative group overflow-hidden rounded-2xl bg-white dark:bg-surface-dark border border-slate-200 dark:border-slate-700 shadow-sm bento-card transition-all duration-300">
+                    <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent dark:from-primary/10">
+                    </div>
+                    <div class="relative h-full flex flex-col justify-between p-8">
+                        <div>
+                            <div
+                                class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 text-primary">
+                                <span class="material-icons">manage_search</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-2">Analyse PDF Approfondie
+                            </h3>
+                            <p class="text-slate-600 dark:text-slate-400 max-w-md">Importez des documents de 100+ pages.
+                                OmniMind lit, comprend et vous permet de discuter avec votre bibliothèque entière
+                                instantanément. Extrayez citations et chiffres clés sans hallucination.</p>
+                        </div>
+                        <!-- Decorative Abstract UI representing PDF scanning -->
+                        <div
+                            class="absolute right-0 bottom-0 w-1/3 h-4/5 bg-slate-50 dark:bg-slate-800 rounded-tl-2xl border-t border-l border-slate-200 dark:border-slate-700 shadow-inner p-4 overflow-hidden translate-x-4 translate-y-4 group-hover:translate-x-2 group-hover:translate-y-2 transition-transform">
+                            <div class="space-y-3 opacity-60">
+                                <div class="h-2 w-3/4 bg-slate-300 dark:bg-slate-600 rounded"></div>
+                                <div class="h-2 w-full bg-slate-300 dark:bg-slate-600 rounded"></div>
+                                <div class="h-2 w-5/6 bg-slate-300 dark:bg-slate-600 rounded"></div>
+                                <div
+                                    class="h-20 w-full bg-primary/10 rounded border border-primary/20 mt-4 flex items-center justify-center">
+                                    <span class="text-primary text-xs font-mono">Analyse Terminée</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Feature 2: Standard Card - Video to Wisdom -->
+                <div
+                    class="col-span-1 relative group overflow-hidden rounded-2xl bg-white dark:bg-surface-dark border border-slate-200 dark:border-slate-700 shadow-sm bento-card transition-all duration-300">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-50 to-transparent dark:from-slate-800/50">
+                    </div>
+                    <div class="relative h-full flex flex-col p-8">
+                        <div class="flex items-center justify-between mb-6">
+                            <div
+                                class="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-900/20 flex items-center justify-center text-red-500">
+                                <span class="material-icons">play_circle</span>
+                            </div>
+                            <div
+                                class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-500">
+                                04:20</div>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Vidéo vers Savoir</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">Collez un lien YouTube. Obtenez un
+                            résumé structuré, des horodatages et des notes exploitables en secondes.</p>
+                        <!-- Visual representation of transcription -->
+                        <div class="mt-auto space-y-2">
+                            <div class="flex items-center gap-2">
+                                <div class="w-1 h-8 bg-red-500 rounded-full"></div>
+                                <div class="flex-1 space-y-1">
+                                    <div class="h-1.5 w-full bg-slate-200 dark:bg-slate-700 rounded"></div>
+                                    <div class="h-1.5 w-2/3 bg-slate-200 dark:bg-slate-700 rounded"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Feature 3: Standard Card - Visual Thinking -->
+                <div
+                    class="col-span-1 relative group overflow-hidden rounded-2xl bg-white dark:bg-surface-dark border border-slate-200 dark:border-slate-700 shadow-sm bento-card transition-all duration-300">
+                    <div class="relative h-full flex flex-col p-8">
+                        <div
+                            class="w-12 h-12 rounded-lg bg-purple-50 dark:bg-purple-900/20 flex items-center justify-center text-purple-600 mb-6">
+                            <span class="material-icons">hub</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Pensée Visuelle</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400">Générez automatiquement des cartes
+                            mentales interactives à partir de votre contenu pour voir les connexions invisibles.</p>
+                        <!-- Abstract Mind Map Visual -->
+                        <div
+                            class="absolute right-[-20px] bottom-[-20px] opacity-20 group-hover:opacity-40 transition-opacity">
+                            <svg fill="none" height="150" viewbox="0 0 100 100" width="150"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <circle class="text-primary" cx="50" cy="50" fill="currentColor" r="10"></circle>
+                                <circle class="text-purple-500" cx="80" cy="20" fill="currentColor" r="6"></circle>
+                                <circle class="text-blue-500" cx="20" cy="80" fill="currentColor" r="8"></circle>
+                                <line class="text-slate-400" stroke="currentColor" stroke-width="2" x1="50" x2="80"
+                                    y1="50" y2="20"></line>
+                                <line class="text-slate-400" stroke="currentColor" stroke-width="2" x1="50" x2="20"
+                                    y1="50" y2="80"></line>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <!-- Feature 4: Large Card (Spans 2 columns) - Integrations -->
+                <div
+                    class="md:col-span-2 relative group overflow-hidden rounded-2xl bg-slate-900 text-white shadow-sm bento-card transition-all duration-300">
+                    <img alt="Minimalist dark code editor interface"
+                        class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-overlay"
+                        data-alt="Dark abstract interface showing code and data flow"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6gPUQhp_lBq3PbmQLD5D1NTuNL-X1kifORyl_28viJdiL9Cy_zkRgSFbXt-cwSlpS-kK3IOI1Way4Z0OnZpPpiOOhDMCx6iecdf15-AtZ2osBTvqjw559A6trVboWypzEWWh6K51nDd5v2dMA1PdMIYByEPRIDLqu-efxU4lq86kAQ1xMb6Bn64nRd24pFa47VWERKgztSfzVU9jnhWcCp0Xg4wydaqOHD7cuMs5u5xkHSG1dKQExdtGpKSrgMPb7DfwYRE5t6GZB" />
+                    <div class="relative h-full flex flex-row items-center justify-between p-8">
+                        <div class="max-w-md z-10">
+                            <div class="flex items-center gap-2 mb-4">
+                                <span
+                                    class="px-2 py-0.5 rounded text-[10px] uppercase font-bold tracking-wider bg-white/10 text-white border border-white/20">Sync</span>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2">Export Fluide</h3>
+                            <p class="text-slate-300 mb-6">Votre savoir ne doit pas être prisonnier. Exportez vos notes
+                                formatées directement vers Notion, Obsidian ou Tana en un clic.</p>
+                            <div class="flex gap-4">
+                                <button
+                                    class="px-4 py-2 bg-white/10 hover:bg-white/20 border border-white/10 rounded-lg text-sm font-medium transition-colors">Connecter
+                                    Notion</button>
+                                <button
+                                    class="px-4 py-2 bg-white/10 hover:bg-white/20 border border-white/10 rounded-lg text-sm font-medium transition-colors">Connecter
+                                    Obsidian</button>
+                            </div>
+                        </div>
+                        <!-- Abstract "Sync" icon -->
+                        <div
+                            class="hidden md:flex items-center justify-center w-32 h-32 rounded-full bg-primary/20 blur-xl absolute right-10">
+                        </div>
+                        <span class="material-icons text-6xl text-white/10 absolute right-10 rotate-12">sync_alt</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Quick CTA Strip -->
+    <section class="py-20 bg-white dark:bg-surface-dark border-t border-slate-200 dark:border-slate-800">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-6 text-slate-900 dark:text-white">Prêt à augmenter votre intelligence ?
+            </h2>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button
+                    class="bg-primary hover:bg-primary-dark text-white px-8 py-4 rounded-xl text-lg font-medium shadow-lg shadow-primary/30 transition-all hover:-translate-y-1">
+                    Essai Gratuit
+                </button>
+                <button
+                    class="bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 px-8 py-4 rounded-xl text-lg font-medium transition-all">
+                    Voir les Tarifs
+                </button>
+            </div>
+            <p class="mt-4 text-sm text-slate-500">Sans carte bancaire • Essai gratuit de 14 jours</p>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="bg-background-light dark:bg-background-dark py-12 border-t border-slate-200 dark:border-slate-800">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded bg-primary flex items-center justify-center text-white font-bold text-xs">O
+                </div>
+                <span class="font-bold text-slate-900 dark:text-white">OmniMind</span>
+            </div>
+            <div class="flex gap-8 text-sm text-slate-500">
+                <a class="hover:text-primary transition-colors" href="#">Confidentialité</a>
+                <a class="hover:text-primary transition-colors" href="#">Conditions</a>
+                <a class="hover:text-primary transition-colors" href="#">Twitter</a>
+            </div>
+            <div class="text-sm text-slate-400">
+                © 2025 OmniMind IA Inc.
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
