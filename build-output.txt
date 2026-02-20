@@ -1,0 +1,86 @@
+﻿
+> portfolio-wg@0.1.0 build
+> next build
+
+node.exe : ÔÜá Warning: 
+Next.js inferred your 
+workspace root, but it may 
+not be correct.
+Au caractère Ligne:1 : 1
++ & "C:\Program 
+Files\nodejs/node.exe" 
+"C:\Program 
+Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~
+    + CategoryInfo          
+    : NotSpecified: (ÔÜá W  
+  arning: Ne...not be cor   
+ rect.:String) [], Remot    
+eException
+    + FullyQualifiedErrorId 
+    : NativeCommandError
+ 
+ We detected multiple 
+lockfiles and selected the 
+directory of C:\Users\USER\p
+ackage-lock.json as the 
+root directory.
+ To silence this warning, 
+set `turbopack.root` in 
+your Next.js config, or 
+consider removing one of 
+the lockfiles if it's not 
+needed.
+   See https://nextjs.org/do
+cs/app/api-reference/config/
+next-config-js/turbopack#roo
+t-directory for more 
+information.
+ Detected additional 
+lockfiles: 
+   * C:\Users\USER\OneDrive\
+Desktop\PORTFOLIO\PORTFOLIO\
+portfolio-wg\package-lock.js
+on
+
+Ôû▓ Next.js 16.1.6 (Turbopack)
+
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 5.5s
+  Running TypeScript ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/34) ...
+  Generating static pages using 7 workers (8/34) 
+  Generating static pages using 7 workers (16/34) 
+  Generating static pages using 7 workers (25/34) 
+Ô£ô Generating static pages using 7 workers (34/34) in 1216.5ms
+  Finalizing page optimization ...
+
+Route (app)
+Ôöî Ôùï /
+Ôö£ Ôùï /_not-found
+Ôö£ Ôùï /a-propos
+Ôö£ Ôùï /blog
+Ôö£ ÔùÅ /blog/[slug]
+Ôöé Ôö£ /blog/n8n-best-practices-2025
+Ôöé Ôö£ /blog/marketing-automation-guide-2025
+Ôöé Ôö£ /blog/enterprise-automation-scalability
+Ôöé Ôöö [+9 more paths]
+Ôö£ Ôùï /cgu
+Ôö£ Ôùï /confidentialite
+Ôö£ Ôùï /contact
+Ôö£ Ôùï /mentions-legales
+Ôö£ Ôùï /politique-cookies
+Ôö£ Ôùï /projets
+Ôöö ÔùÅ /projets/[slug]
+  Ôö£ /projets/lockpass
+  Ôö£ /projets/whatspub
+  Ôö£ /projets/ecomafrica
+  Ôöö [+8 more paths]
+
+
+Ôùï  (Static)  prerendered as static content
+ÔùÅ  (SSG)     prerendered as static HTML (uses generateStaticParams)
+

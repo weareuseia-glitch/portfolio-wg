@@ -1,0 +1,26 @@
+﻿gh : 
+Au caractère Ligne:1 : 145
++ ... h","User"); gh auth 
+login --hostname github.com 
+--web --git-protocol  ...
++                 ~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          
+    : NotSpecified: (:Stri  
+  ng) [], RemoteException
+    + FullyQualifiedErrorId 
+    : NativeCommandError
+ 
+! First copy your one-time 
+code: 1EB4-57B6
+Open this URL to continue 
+in your web browser: https:/
+/github.com/login/device
+Ô£ô Authentication complete.
+- gh config set -h 
+github.com git_protocol 
+https
+Ô£ô Configured git protocol
+Ô£ô Logged in as 
+weareuseia-glitch
