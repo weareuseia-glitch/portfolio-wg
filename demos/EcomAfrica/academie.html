@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html class="dark" lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>EcomAfrica - Académie E-commerce</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+    <script>
+        tailwind.config = { darkMode: "class", theme: { extend: { colors: { "primary": "#19e65e", "primary-dark": "#14b84b", "background-dark": "#112116", "surface-dark": "#1a2e22" }, fontFamily: { "display": ["Manrope", "sans-serif"] } } } }
+    </script>
+    <style>
+        .glass-effect {
+            background: rgba(17, 33, 22, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(25, 230, 94, 0.1);
+        }
+    </style>
+</head>
+
+<body class="bg-background-dark text-white font-display overflow-x-hidden">
+
+    <nav class="fixed w-full z-50 glass-effect top-0 border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <a href="index.html" class="flex items-center gap-2">
+                    <div
+                        class="w-8 h-8 rounded bg-primary flex items-center justify-center text-background-dark font-bold text-xl">
+                        E</div><span class="font-bold text-xl">Ecom<span class="text-primary">Africa</span></span>
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a class="text-sm font-medium text-slate-400 hover:text-primary"
+                        href="marketplace.html">Marketplace</a>
+                    <a class="text-sm font-medium text-slate-400 hover:text-primary"
+                        href="logistique.html">Logistique</a>
+                    <a class="text-sm font-medium text-slate-400 hover:text-primary"
+                        href="simulateur.html">Simulateur</a>
+                    <a class="text-sm font-medium text-primary" href="academie.html">Académie</a>
+                </div>
+                <a class="px-5 py-2.5 text-sm font-bold bg-primary text-background-dark rounded-lg"
+                    href="inscription.html">Commencer</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="pt-28 pb-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase mb-6">
+                <span class="material-icons-round text-sm">school</span> Formation Gratuite
+            </div>
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4">L'Académie <span class="text-primary">EcomAfrica</span>
+            </h1>
+            <p class="text-slate-400 text-lg max-w-2xl mx-auto">Maîtrisez l'import-export Chine-Afrique avec nos cours
+                gratuits créés par des experts du terrain.</p>
+        </div>
+    </section>
+
+    <!-- Course Grid -->
+    <section class="pb-24">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Course 1 -->
+                <div
+                    class="bg-surface-dark border border-white/10 rounded-2xl overflow-hidden hover:border-primary/30 transition-all group">
+                    <div
+                        class="relative aspect-video overflow-hidden bg-gradient-to-br from-primary/30 to-background-dark flex items-center justify-center">
+                        <span class="material-icons-round text-6xl text-primary/40">play_circle</span>
+                        <div
+                            class="absolute top-3 left-3 px-2 py-1 bg-primary text-background-dark text-xs font-bold rounded">
+                            GRATUIT</div>
+                        <div
+                            class="absolute bottom-3 right-3 px-2 py-1 bg-black/60 text-white text-xs font-bold rounded">
+                            12 leçons</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 text-xs text-slate-500 mb-3">
+                            <span class="material-icons-round text-sm text-primary">trending_up</span> Niveau Débutant •
+                            3h30
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Les Bases de l'Import Chine-Afrique</h3>
+                        <p class="text-sm text-slate-400 mb-4">Apprenez les fondamentaux : sourcing, négociation
+                            fournisseurs, calculs de coûts et réglementations douanières.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-1">
+                                <span class="material-icons-round text-yellow-400 text-sm">star</span>
+                                <span class="text-sm font-bold">4.9</span>
+                                <span class="text-xs text-slate-500">(2,341 élèves)</span>
+                            </div>
+                            <button
+                                class="px-4 py-2 bg-primary/10 text-primary font-bold text-sm rounded-lg hover:bg-primary hover:text-background-dark transition-colors">Commencer</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 2 -->
+                <div
+                    class="bg-surface-dark border border-white/10 rounded-2xl overflow-hidden hover:border-primary/30 transition-all group">
+                    <div
+                        class="relative aspect-video overflow-hidden bg-gradient-to-br from-orange-500/20 to-background-dark flex items-center justify-center">
+                        <span class="material-icons-round text-6xl text-orange-500/40">play_circle</span>
+                        <div
+                            class="absolute top-3 left-3 px-2 py-1 bg-primary text-background-dark text-xs font-bold rounded">
+                            GRATUIT</div>
+                        <div
+                            class="absolute bottom-3 right-3 px-2 py-1 bg-black/60 text-white text-xs font-bold rounded">
+                            8 leçons</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 text-xs text-slate-500 mb-3">
+                            <span class="material-icons-round text-sm text-orange-500">local_fire_department</span>
+                            Niveau Intermédiaire • 2h45
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Maîtriser les Douanes Africaines</h3>
+                        <p class="text-sm text-slate-400 mb-4">Comprendre les tarifs douaniers, les documents
+                            nécessaires et les stratégies pour optimiser vos coûts.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-1">
+                                <span class="material-icons-round text-yellow-400 text-sm">star</span>
+                                <span class="text-sm font-bold">4.8</span>
+                                <span class="text-xs text-slate-500">(1,567 élèves)</span>
+                            </div>
+                            <button
+                                class="px-4 py-2 bg-primary/10 text-primary font-bold text-sm rounded-lg hover:bg-primary hover:text-background-dark transition-colors">Commencer</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 3 -->
+                <div
+                    class="bg-surface-dark border border-white/10 rounded-2xl overflow-hidden hover:border-primary/30 transition-all group">
+                    <div
+                        class="relative aspect-video overflow-hidden bg-gradient-to-br from-blue-500/20 to-background-dark flex items-center justify-center">
+                        <span class="material-icons-round text-6xl text-blue-500/40">play_circle</span>
+                        <div
+                            class="absolute top-3 left-3 px-2 py-1 bg-primary text-background-dark text-xs font-bold rounded">
+                            GRATUIT</div>
+                        <div
+                            class="absolute bottom-3 right-3 px-2 py-1 bg-black/60 text-white text-xs font-bold rounded">
+                            10 leçons</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 text-xs text-slate-500 mb-3">
+                            <span class="material-icons-round text-sm text-blue-500">rocket_launch</span> Niveau Avancé
+                            • 4h00
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Scaler votre Business Import</h3>
+                        <p class="text-sm text-slate-400 mb-4">Automatisez vos processus, gérez des volumes importants
+                            et bâtissez un réseau de distribution solide.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-1">
+                                <span class="material-icons-round text-yellow-400 text-sm">star</span>
+                                <span class="text-sm font-bold">4.9</span>
+                                <span class="text-xs text-slate-500">(987 élèves)</span>
+                            </div>
+                            <button
+                                class="px-4 py-2 bg-primary/10 text-primary font-bold text-sm rounded-lg hover:bg-primary hover:text-background-dark transition-colors">Commencer</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 4 -->
+                <div
+                    class="bg-surface-dark border border-white/10 rounded-2xl overflow-hidden hover:border-primary/30 transition-all group">
+                    <div
+                        class="relative aspect-video overflow-hidden bg-gradient-to-br from-purple-500/20 to-background-dark flex items-center justify-center">
+                        <span class="material-icons-round text-6xl text-purple-500/40">play_circle</span>
+                        <div
+                            class="absolute top-3 left-3 px-2 py-1 bg-primary text-background-dark text-xs font-bold rounded">
+                            GRATUIT</div>
+                        <div
+                            class="absolute bottom-3 right-3 px-2 py-1 bg-black/60 text-white text-xs font-bold rounded">
+                            6 leçons</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 text-xs text-slate-500 mb-3">
+                            <span class="material-icons-round text-sm text-purple-500">storefront</span> Marketing •
+                            2h00
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Vendre sur les Réseaux Sociaux</h3>
+                        <p class="text-sm text-slate-400 mb-4">Instagram, WhatsApp, TikTok : les stratégies qui
+                            fonctionnent pour vendre vos produits importés en Afrique.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-1">
+                                <span class="material-icons-round text-yellow-400 text-sm">star</span>
+                                <span class="text-sm font-bold">4.7</span>
+                                <span class="text-xs text-slate-500">(2,108 élèves)</span>
+                            </div>
+                            <button
+                                class="px-4 py-2 bg-primary/10 text-primary font-bold text-sm rounded-lg hover:bg-primary hover:text-background-dark transition-colors">Commencer</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 5 -->
+                <div
+                    class="bg-surface-dark border border-white/10 rounded-2xl overflow-hidden hover:border-primary/30 transition-all group">
+                    <div
+                        class="relative aspect-video overflow-hidden bg-gradient-to-br from-red-500/20 to-background-dark flex items-center justify-center">
+                        <span class="material-icons-round text-6xl text-red-500/40">play_circle</span>
+                        <div class="absolute top-3 left-3 px-2 py-1 bg-red-500 text-white text-xs font-bold rounded">
+                            LIVE</div>
+                        <div
+                            class="absolute bottom-3 right-3 px-2 py-1 bg-black/60 text-white text-xs font-bold rounded">
+                            Webinaire</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 text-xs text-slate-500 mb-3">
+                            <span class="material-icons-round text-sm text-red-500">live_tv</span> En direct • 15 Mars
+                            2025
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Webinaire : Groupage Maritime 2025</h3>
+                        <p class="text-sm text-slate-400 mb-4">Session live avec nos experts logistique pour comprendre
+                            les nouvelles routes de groupage maritime.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-1">
+                                <span class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>
+                                <span class="text-xs text-red-400">345 inscrits</span>
+                            </div>
+                            <button
+                                class="px-4 py-2 bg-red-500/10 text-red-400 font-bold text-sm rounded-lg hover:bg-red-500 hover:text-white transition-colors">S'inscrire</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 6 -->
+                <div
+                    class="bg-surface-dark border border-white/10 rounded-2xl overflow-hidden hover:border-primary/30 transition-all group">
+                    <div
+                        class="relative aspect-video overflow-hidden bg-gradient-to-br from-primary/20 to-background-dark flex items-center justify-center">
+                        <span class="material-icons-round text-6xl text-primary/40">play_circle</span>
+                        <div
+                            class="absolute top-3 left-3 px-2 py-1 bg-primary text-background-dark text-xs font-bold rounded">
+                            GRATUIT</div>
+                        <div
+                            class="absolute bottom-3 right-3 px-2 py-1 bg-black/60 text-white text-xs font-bold rounded">
+                            5 leçons</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 text-xs text-slate-500 mb-3">
+                            <span class="material-icons-round text-sm text-primary">account_balance</span> Finance •
+                            1h30
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Paiements Mobile Money & International</h3>
+                        <p class="text-sm text-slate-400 mb-4">Tout savoir sur les paiements sécurisés, taux de change,
+                            et solutions de financement pour les importateurs.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-1">
+                                <span class="material-icons-round text-yellow-400 text-sm">star</span>
+                                <span class="text-sm font-bold">4.8</span>
+                                <span class="text-xs text-slate-500">(756 élèves)</span>
+                            </div>
+                            <button
+                                class="px-4 py-2 bg-primary/10 text-primary font-bold text-sm rounded-lg hover:bg-primary hover:text-background-dark transition-colors">Commencer</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-white/5 bg-background-dark pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 text-center text-sm text-slate-500">
+            <p>© 2025 EcomAfrica Inc. Tous droits réservés.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

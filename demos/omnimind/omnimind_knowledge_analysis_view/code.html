@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OmniMind Knowledge Analysis View</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3d3df5",
+                        "background-light": "#f5f5f8",
+                        "background-dark": "#101022",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for minimalist feel */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(156, 163, 175, 0.3);
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(156, 163, 175, 0.5);
+        }
+        
+        /* Hide scrollbar for cleaner look in chat/notes but keep functionality */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-200 font-display h-screen flex flex-col overflow-hidden selection:bg-primary/20 selection:text-primary">
+<!-- Top Navigation Bar -->
+<header class="h-16 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#15152a] flex items-center justify-between px-6 shrink-0 z-20">
+<!-- Left: Branding & Breadcrumbs -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-white font-bold">
+<span class="material-icons text-lg">psychology</span>
+</div>
+<span class="font-semibold text-lg tracking-tight hidden md:block">OmniMind</span>
+</div>
+<div class="h-6 w-px bg-slate-300 dark:bg-slate-700 mx-2 hidden md:block"></div>
+<nav class="flex items-center text-sm text-slate-500 dark:text-slate-400 gap-2">
+<span class="hover:text-primary cursor-pointer transition-colors">Projects</span>
+<span class="material-icons text-base">chevron_right</span>
+<span class="hover:text-primary cursor-pointer transition-colors">Q3 Strategy</span>
+<span class="material-icons text-base">chevron_right</span>
+<span class="font-medium text-slate-900 dark:text-white truncate max-w-[150px] lg:max-w-xs">Cognitive Architecture Research</span>
+<span class="px-2 py-0.5 rounded-full bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-medium ml-2">Processed</span>
+</nav>
+</div>
+<!-- Center: View Tabs -->
+<div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 hidden lg:flex bg-slate-100 dark:bg-slate-800/50 p-1 rounded-lg">
+<button class="px-6 py-1.5 rounded bg-white dark:bg-slate-700 shadow-sm text-primary font-medium text-sm transition-all">Notes</button>
+<button class="px-6 py-1.5 rounded hover:bg-white/50 dark:hover:bg-slate-700/50 text-slate-500 dark:text-slate-400 font-medium text-sm transition-all">Mindmap</button>
+<button class="px-6 py-1.5 rounded hover:bg-white/50 dark:hover:bg-slate-700/50 text-slate-500 dark:text-slate-400 font-medium text-sm transition-all">Flashcards</button>
+</div>
+<!-- Right: Actions -->
+<div class="flex items-center gap-3">
+<button class="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 transition-colors" title="Export">
+<span class="material-icons text-xl">download</span>
+</button>
+<button class="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 transition-colors" title="Share">
+<span class="material-icons text-xl">ios_share</span>
+</button>
+<div class="w-9 h-9 rounded-full bg-gradient-to-tr from-primary to-purple-500 p-[2px] cursor-pointer">
+<img alt="User Profile" class="w-full h-full rounded-full object-cover" data-alt="User avatar placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBf29vuaF06l_yuhfH_AW-j3nzpXyDMWu7g0PwAp2BVfey02WybLPnHFKGpbHA8ciNu4AuqHIx3PSaDKjuY2tpFz0qhrXubCSrjbqtW7kiQzLKS9ORRc1_E5m9DDXKNb2J3ssUR81ssB3mKYQkggrp9ThkN-_7dHyM3jvlGQsCGZ-lxiISUvxRPOhxJbT10SJLQ7wgN4hQm6-DBi8HnhdvOcV650nfMBA0qzzuCFsSrGppAtrT1jpqyMwCUINGSqTQlU8XJ6fDoJzId"/>
+</div>
+</div>
+</header>
+<!-- Main Workspace Area -->
+<main class="flex-1 flex overflow-hidden">
+<!-- Left Pane: Structured Notes -->
+<section class="flex-1 min-w-0 flex flex-col bg-white dark:bg-[#15152a] relative border-r border-slate-200 dark:border-slate-800">
+<!-- Toolbar for Notes -->
+<div class="h-12 border-b border-slate-100 dark:border-slate-800/50 flex items-center justify-between px-8 bg-white/50 dark:bg-[#15152a]/50 backdrop-blur-sm sticky top-0 z-10">
+<div class="flex items-center gap-1 text-slate-400 dark:text-slate-500">
+<button class="p-1 hover:text-primary transition-colors"><span class="material-icons text-[20px]">format_size</span></button>
+<button class="p-1 hover:text-primary transition-colors"><span class="material-icons text-[20px]">format_bold</span></button>
+<button class="p-1 hover:text-primary transition-colors"><span class="material-icons text-[20px]">format_list_bulleted</span></button>
+<div class="h-4 w-px bg-slate-200 dark:bg-slate-700 mx-1"></div>
+<button class="p-1 hover:text-primary transition-colors"><span class="material-icons text-[20px]">bookmark_border</span></button>
+</div>
+<div class="text-xs text-slate-400 font-medium">Last synced 2m ago</div>
+</div>
+<!-- Notes Content Scrollable -->
+<div class="flex-1 overflow-y-auto px-8 py-8 md:px-16 lg:px-24">
+<article class="max-w-3xl mx-auto pb-20">
+<h1 class="text-4xl font-bold text-slate-900 dark:text-white mb-6 tracking-tight">Cognitive Architecture in Modern AI Systems</h1>
+<!-- AI Summary Block -->
+<div class="bg-primary/5 dark:bg-primary/10 border border-primary/10 rounded-xl p-6 mb-10 relative group">
+<div class="absolute -left-3 top-6 w-1 h-12 bg-primary rounded-r"></div>
+<div class="flex items-center gap-2 mb-3 text-primary font-semibold text-sm uppercase tracking-wider">
+<span class="material-icons text-sm">auto_awesome</span> Executive Summary
+                        </div>
+<p class="text-slate-700 dark:text-slate-300 leading-relaxed text-sm">
+                            This document explores the shift from monolithic models to modular cognitive architectures. Key findings suggest that separating memory, reasoning, and perception modules significantly reduces hallucination rates and improves adaptability in enterprise environments.
+                        </p>
+</div>
+<!-- Collapsible Section: Key Concepts -->
+<div class="mb-8">
+<details class="group open:bg-slate-50 dark:open:bg-slate-900/30 rounded-lg transition-all" open="">
+<summary class="flex items-center justify-between cursor-pointer p-2 list-none text-slate-900 dark:text-white font-semibold select-none group-hover:text-primary transition-colors">
+<div class="flex items-center gap-2">
+<span class="material-icons text-slate-400 group-open:rotate-90 transition-transform">chevron_right</span>
+                                    Key Concepts
+                                </div>
+<span class="text-xs bg-slate-100 dark:bg-slate-800 text-slate-500 px-2 py-0.5 rounded-full">3 items</span>
+</summary>
+<div class="p-4 pl-10 pt-0 text-slate-600 dark:text-slate-400 space-y-3">
+<div class="flex gap-3 items-start">
+<div class="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary shrink-0"></div>
+<div>
+<strong class="text-slate-800 dark:text-slate-200">Modular Retrieval:</strong> Instead of embedding all knowledge, systems query external databases dynamically.
+                                    </div>
+</div>
+<div class="flex gap-3 items-start">
+<div class="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary shrink-0"></div>
+<div>
+<strong class="text-slate-800 dark:text-slate-200">Episodic Memory:</strong> The ability for the AI to retain context across disparate sessions, mimicking human long-term recall.
+                                    </div>
+</div>
+<div class="flex gap-3 items-start">
+<div class="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary shrink-0"></div>
+<div>
+<strong class="text-slate-800 dark:text-slate-200">System 2 Thinking:</strong> Implementing a "pause and reflect" loop before generating final outputs to increase accuracy.
+                                    </div>
+</div>
+</div>
+</details>
+</div>
+<!-- Main Body Text -->
+<div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-slate-300 leading-8">
+<h2 class="text-xl font-semibold text-slate-800 dark:text-slate-100 mt-8 mb-4">The Necessity of Separation</h2>
+<p class="mb-6">
+                            Traditional Large Language Models (LLMs) function as improved autocomplete engines. While powerful, they lack a distinct separation between "knowledge" and "processing." When an LLM is trained, its knowledge is frozen in time.
+                            <span class="bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-200 px-1 py-0.5 rounded cursor-pointer hover:bg-yellow-200 transition-colors" title="AI Note: This is a critical limitation called 'Knowledge Cutoff'">Updating this knowledge requires expensive retraining.</span>
+</p>
+<p class="mb-6">
+                            Cognitive architectures solve this by treating the LLM as a reasoning engine (CPU) rather than a hard drive. The "hard drive" becomes a vector database or a knowledge graph. This separation of concerns allows for:
+                        </p>
+<ul class="list-disc pl-5 space-y-2 mb-6 marker:text-primary">
+<li>Real-time knowledge updates without retraining.</li>
+<li>Transparent citation of sources (grounding).</li>
+<li>Role-based access control to information.</li>
+</ul>
+<h2 class="text-xl font-semibold text-slate-800 dark:text-slate-100 mt-8 mb-4">Implementation Strategies</h2>
+<p>
+                            Moving forward, the architecture should prioritize an agentic workflow. Agents are specialized instances of the model prompted to handle specific tasks like "Critique," "Plan," or "Code." Orchestrating these agents requires a robust control layer.
+                        </p>
+</div>
+<!-- Collapsible Section: Action Items -->
+<div class="mt-10">
+<details class="group open:bg-slate-50 dark:open:bg-slate-900/30 rounded-lg transition-all">
+<summary class="flex items-center justify-between cursor-pointer p-2 list-none text-slate-900 dark:text-white font-semibold select-none group-hover:text-primary transition-colors">
+<div class="flex items-center gap-2">
+<span class="material-icons text-slate-400 group-open:rotate-90 transition-transform">chevron_right</span>
+                                    Action Items
+                                </div>
+<span class="text-xs bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 px-2 py-0.5 rounded-full">2 Pending</span>
+</summary>
+<div class="p-4 pl-10 pt-0 text-slate-600 dark:text-slate-400 space-y-3">
+<label class="flex items-center gap-3 cursor-pointer group/item">
+<input class="w-5 h-5 rounded border-slate-300 text-primary focus:ring-primary dark:bg-slate-800 dark:border-slate-600" type="checkbox"/>
+<span class="group-hover/item:text-slate-900 dark:group-hover/item:text-slate-200 transition-colors">Review vector database vendors for Q4 pilot.</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group/item">
+<input class="w-5 h-5 rounded border-slate-300 text-primary focus:ring-primary dark:bg-slate-800 dark:border-slate-600" type="checkbox"/>
+<span class="group-hover/item:text-slate-900 dark:group-hover/item:text-slate-200 transition-colors">Draft architectural diagram for the 'Memory' module.</span>
+</label>
+</div>
+</details>
+</div>
+</article>
+</div>
+<!-- Draggable Handle Overlay (Visual) -->
+<div class="absolute right-0 top-0 bottom-0 w-1 bg-transparent hover:bg-primary/50 cursor-col-resize z-20 transition-colors"></div>
+</section>
+<!-- Right Pane: AI Assistant -->
+<aside class="w-[400px] xl:w-[480px] bg-slate-50 dark:bg-[#101022] flex flex-col border-l border-slate-200 dark:border-slate-800 shrink-0 shadow-xl z-10">
+<!-- Chat Header -->
+<div class="h-12 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-4 bg-white/50 dark:bg-slate-900/50 backdrop-blur-md">
+<div class="flex items-center gap-2">
+<span class="flex h-2 w-2 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+<span class="font-medium text-sm text-slate-700 dark:text-slate-200">OmniMind Assistant</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-400 transition-colors" title="Clear History">
+<span class="material-icons text-lg">restart_alt</span>
+</button>
+<button class="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-400 transition-colors" title="Close Panel">
+<span class="material-icons text-lg">close_fullscreen</span>
+</button>
+</div>
+</div>
+<!-- Chat History -->
+<div class="flex-1 overflow-y-auto p-4 space-y-6 bg-slate-50 dark:bg-[#101022]">
+<!-- System Greeting -->
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-indigo-600 flex items-center justify-center shrink-0 shadow-lg shadow-primary/20">
+<span class="material-icons text-white text-sm">smart_toy</span>
+</div>
+<div class="flex flex-col gap-1 max-w-[85%]">
+<span class="text-xs text-slate-400 font-medium ml-1">AI Assistant</span>
+<div class="bg-white dark:bg-slate-800 p-3.5 rounded-2xl rounded-tl-none shadow-sm border border-slate-100 dark:border-slate-700/50 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+<p>I've analyzed the <span class="font-semibold text-primary">Cognitive Architecture Research</span> document. I can help you find connections, quiz you on concepts, or expand on specific topics.</p>
+</div>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex gap-4 flex-row-reverse">
+<div class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center shrink-0">
+<span class="text-xs font-bold text-slate-600 dark:text-slate-300">ME</span>
+</div>
+<div class="flex flex-col gap-1 items-end max-w-[85%]">
+<div class="bg-primary text-white p-3.5 rounded-2xl rounded-tr-none shadow-md shadow-primary/10 text-sm leading-relaxed">
+<p>What are the main risks mentioned regarding "Knowledge Cutoff"?</p>
+</div>
+</div>
+</div>
+<!-- AI Response -->
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-indigo-600 flex items-center justify-center shrink-0 shadow-lg shadow-primary/20">
+<span class="material-icons text-white text-sm">smart_toy</span>
+</div>
+<div class="flex flex-col gap-1 max-w-[85%]">
+<span class="text-xs text-slate-400 font-medium ml-1">AI Assistant</span>
+<div class="bg-white dark:bg-slate-800 p-3.5 rounded-2xl rounded-tl-none shadow-sm border border-slate-100 dark:border-slate-700/50 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+<p>According to the notes, the main risk of "Knowledge Cutoff" in traditional LLMs is that the model's knowledge is frozen at the time of training.</p>
+<div class="mt-3 bg-slate-50 dark:bg-slate-900/50 rounded-lg p-3 border border-slate-100 dark:border-slate-700/50">
+<div class="flex items-center gap-2 mb-2">
+<span class="w-1 h-4 bg-yellow-400 rounded-full"></span>
+<span class="font-semibold text-xs text-slate-500 uppercase">Key Consequence</span>
+</div>
+<p class="italic text-slate-600 dark:text-slate-400">"Updating this knowledge requires expensive retraining."</p>
+</div>
+<p class="mt-2">This makes them unsuitable for dynamic environments where information changes rapidly.</p>
+</div>
+<!-- AI Suggestion Chips -->
+<div class="flex flex-wrap gap-2 mt-1 ml-1">
+<button class="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-primary hover:border-primary/30 transition-colors text-left">
+                                How does "Modular Retrieval" fix this?
+                            </button>
+<button class="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-primary hover:border-primary/30 transition-colors text-left">
+                                Explain "System 2 Thinking"
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Input Area -->
+<div class="p-4 bg-white dark:bg-[#15152a] border-t border-slate-200 dark:border-slate-800">
+<div class="relative">
+<textarea class="w-full pl-4 pr-12 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border-none focus:ring-2 focus:ring-primary/20 text-sm text-slate-800 dark:text-white resize-none shadow-inner placeholder:text-slate-400" placeholder="Ask anything about this document..." rows="1"></textarea>
+<div class="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors rounded-full hover:bg-slate-200 dark:hover:bg-slate-800">
+<span class="material-icons text-xl transform rotate-45">attach_file</span>
+</button>
+<button class="p-1.5 bg-primary text-white rounded-lg shadow-md shadow-primary/30 hover:bg-primary/90 transition-transform active:scale-95">
+<span class="material-icons text-sm">arrow_upward</span>
+</button>
+</div>
+</div>
+<div class="flex justify-between items-center mt-2 px-1">
+<span class="text-[10px] text-slate-400">OmniMind v2.4 • Context window: 12k tokens</span>
+<button class="text-[10px] text-slate-400 hover:text-primary flex items-center gap-1">
+<span class="material-icons text-[12px]">settings</span> Configure
+                    </button>
+</div>
+</div>
+</aside>
+</main>
+</body></html>

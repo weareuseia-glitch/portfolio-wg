@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Lien généré avec succès - LockPass</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Theme Config -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1152d4",
+                        "secondary": "#10b981",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased overflow-x-hidden min-h-screen flex flex-col transition-colors duration-200">
+    <div class="layout-container flex h-full grow flex-col">
+        <!-- Top Navigation -->
+        <header
+            class="sticky top-0 z-50 w-full bg-white dark:bg-[#1a2332] border-b border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="px-4 md:px-10 py-3 flex items-center justify-between">
+                <!-- Logo -->
+                <a href="dashboard.html"
+                    class="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity">
+                    <div class="flex items-center justify-center size-8 rounded bg-primary/10 text-primary">
+                        <span class="material-symbols-outlined text-xl">lock</span>
+                    </div>
+                    <h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">
+                        LockPass</h2>
+                </a>
+                <div class="flex items-center gap-4">
+                    <button onclick="window.location.href='create-lockpass.html'"
+                        class="hidden md:flex h-9 px-4 rounded-lg bg-primary hover:bg-blue-700 text-white text-sm font-bold transition-all">
+                        Créer un nouveau
+                    </button>
+                    <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-9 border border-slate-200 dark:border-slate-700"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAQ-o0tr6itrWCbDzti6pxDEPP9cHv08K4CjhecA1RIpUX2QzSctH3WeUWoMC-xc2OBa3mSsmL1niQzFdy1_HlankgkQIYwLPwTV4QmWn3UIr3fI55cpZWKwFEEA-kTiyYkEF1xM7W-elkqL02G7nZYJhfYg8dwlZgyDQ6t_nkWWeGypdeWUWD9V0I0SgqAJRysXE1D-YkwuONTNONL9DnQgH5o6QEren5rsAJHSXaHzBTJfzpj51Fz1gq1mechHOyjTBHu1LdGr4I");'>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col items-center justify-center p-4 lg:p-10">
+            <div class="w-full max-w-5xl flex flex-col lg:flex-row gap-8 lg:gap-12 items-center justify-center">
+                <!-- Left Column: Visual Card -->
+                <div class="w-full lg:w-5/12 flex flex-col gap-4">
+                    <div
+                        class="bg-white dark:bg-[#1a2332] p-4 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-800">
+                        <div
+                            class="relative w-full aspect-[4/5] rounded-xl overflow-hidden flex flex-col justify-end bg-slate-900">
+                            <div class="absolute inset-0 bg-cover bg-center opacity-60"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA9J9vIW7j1ibW-m-j91plNqyTnldVdexGeAQmT5JrKdhTQ16WpbgOE7gaVzRlyqv3CGWeCVkMnCPiqMJoVKc1psAr0qcMAu1lMhUwlVNKntKdCk3zQK79Nb0GBJX1cWTrd-IK0nO939KECEx5KXx5AGUJboouP4vunAfUT2eOrvb2sYpgE9TB6ES1cXapo1YH3YzbQdQCIenwwUoqyAm_ulfs9FLy47s0SoaA6_yk_H0hDhbXoXv7EJdfK3YhP0x95ITZx8FdSm3Q");'>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+                            <div class="relative z-10 p-6 flex flex-col gap-4">
+                                <div class="bg-white p-3 rounded-xl w-fit">
+                                    <span class="material-symbols-outlined text-4xl text-black">qr_code_2</span>
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <p class="text-white text-2xl font-black tracking-tight">lockpass.co/p/xyz123</p>
+                                    <p class="text-slate-300 text-sm font-medium">Scannez pour payer instantanément</p>
+                                </div>
+                            </div>
+                            <div
+                                class="absolute top-4 right-4 z-10 bg-secondary text-white text-[10px] font-black px-3 py-1.5 rounded-full flex items-center gap-1 uppercase tracking-widest">
+                                <span class="material-symbols-outlined !text-sm">check_circle</span>
+                                ACtif
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-center gap-6">
+                        <button
+                            class="text-slate-500 hover:text-primary transition-colors text-sm font-bold flex items-center gap-2">
+                            <span class="material-symbols-outlined text-xl">download</span> Télécharger QR
+                        </button>
+                        <button
+                            class="text-slate-500 hover:text-primary transition-colors text-sm font-bold flex items-center gap-2">
+                            <span class="material-symbols-outlined text-xl">share</span> Partager
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Text & Actions -->
+                <div class="w-full lg:w-7/12 flex flex-col justify-center">
+                    <div class="flex flex-col gap-8">
+                        <div>
+                            <div class="flex items-center gap-2 mb-4">
+                                <div
+                                    class="size-8 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+                                    <span class="material-symbols-outlined text-xl">check</span>
+                                </div>
+                                <span class="text-secondary font-black text-xs uppercase tracking-widest">Succès</span>
+                            </div>
+                            <h1
+                                class="text-slate-900 dark:text-white text-4xl lg:text-5xl font-black leading-tight tracking-tight mb-4">
+                                Lien généré <br /><span class="text-primary">avec succès !</span>
+                            </h1>
+                            <p class="text-slate-500 dark:text-slate-400 text-lg font-medium leading-relaxed max-w-lg">
+                                Votre lien de paiement sécurisé est prêt. Partagez-le pour commencer à encaisser vos
+                                ventes automatiquement.
+                            </p>
+                        </div>
+
+                        <div class="h-px w-full bg-slate-200 dark:bg-slate-800"></div>
+
+                        <div class="flex flex-col gap-4">
+                            <label
+                                class="text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">Votre
+                                lien court</label>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <div
+                                    class="flex-1 flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                                    <span class="material-symbols-outlined text-slate-400">link</span>
+                                    <input readonly value="https://lockpass.co/p/xyz123"
+                                        class="bg-transparent border-none p-0 text-slate-900 dark:text-white font-bold focus:ring-0 w-full">
+                                </div>
+                                <button onclick="copyToClipboard()"
+                                    class="px-8 py-3 bg-primary hover:bg-blue-700 text-white font-black rounded-xl transition-all shadow-lg shadow-blue-500/20 flex items-center justify-center gap-2">
+                                    <span id="copyText">Copier</span>
+                                    <span class="material-symbols-outlined text-xl">content_copy</span>
+                                </button>
+                            </div>
+                            <p class="text-slate-400 text-xs flex items-center gap-1.5 font-medium">
+                                <span class="material-symbols-outlined !text-sm">info</span>
+                                Le lien expire par défaut dans 7 jours.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-col gap-4">
+                            <p class="text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                                Partage rapide</p>
+                            <div class="flex gap-3">
+                                <button
+                                    class="size-12 rounded-xl bg-[#25D366]/10 hover:bg-[#25D366]/20 text-[#25D366] flex items-center justify-center transition-colors">
+                                    <span class="material-symbols-outlined text-2xl">chat</span>
+                                </button>
+                                <button
+                                    class="size-12 rounded-xl bg-primary/10 hover:bg-primary/20 text-primary flex items-center justify-center transition-colors">
+                                    <span class="material-symbols-outlined text-2xl">public</span>
+                                </button>
+                                <button onclick="window.location.href='dashboard.html'"
+                                    class="flex-1 px-6 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                                    Retour au tableau de bord
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function copyToClipboard() {
+            const linkInput = document.querySelector('input[readonly]');
+            linkInput.select();
+            navigator.clipboard.writeText(linkInput.value);
+
+            const copyText = document.getElementById('copyText');
+            const originalText = copyText.textContent;
+            copyText.textContent = 'Copié !';
+            setTimeout(() => {
+                copyText.textContent = originalText;
+            }, 2000);
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Paramètres - LockPass</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Theme Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1152d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased min-h-screen flex flex-col">
+    <div class="layout-container flex h-full grow flex-col">
+        <!-- TopNavBar -->
+        <header
+            class="sticky top-0 z-50 w-full bg-white dark:bg-[#1a2332] border-b border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="px-4 md:px-10 py-3 flex items-center justify-between">
+                <!-- Logo -->
+                <a href="dashboard.html"
+                    class="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity">
+                    <div class="flex items-center justify-center size-8 rounded bg-primary/10 text-primary">
+                        <span class="material-symbols-outlined text-xl">lock</span>
+                    </div>
+                    <h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">
+                        LockPass</h2>
+                </a>
+                <!-- Navigation & User Actions -->
+                <div class="flex flex-1 justify-end gap-8 items-center">
+                    <!-- Desktop Menu -->
+                    <nav class="hidden md:flex items-center gap-8">
+                        <a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-sm font-medium leading-normal transition-colors"
+                            href="dashboard.html">Tableau de bord</a>
+                        <a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-sm font-medium leading-normal transition-colors"
+                            href="my-lockpass.html">Mes liens</a>
+                        <a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-sm font-medium leading-normal transition-colors"
+                            href="transactions.html">Paiements</a>
+                        <a class="text-primary font-bold text-sm leading-normal" href="settings.html">Paramètres</a>
+                    </nav>
+                    <div class="flex items-center gap-4">
+                        <button class="hidden md:flex text-slate-500 hover:text-primary transition-colors">
+                            <span class="material-symbols-outlined">notifications</span>
+                        </button>
+                        <div class="h-6 w-px bg-slate-200 dark:bg-slate-700 hidden md:block"></div>
+                        <!-- User Profile -->
+                        <div class="flex items-center gap-3 cursor-pointer group">
+                            <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-9 border-2 border-slate-200 dark:border-slate-700"
+                                data-alt="Portrait of a smiling user"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAQ-o0tr6itrWCbDzti6pxDEPP9cHv08K4CjhecA1RIpUX2QzSctH3WeUWoMC-xc2OBa3mSsmL1niQzFdy1_HlankgkQIYwLPwTV4QmWn3UIr3fI55cpZWKwFEEA-kTiyYkEF1xM7W-elkqL02G7nZYJhfYg8dwlZgyDQ6t_nkWWeGypdeWUWD9V0I0SgqAJRysXE1D-YkwuONTNONL9DnQgH5o6QEren5rsAJHSXaHzBTJfzpj51Fz1gq1mechHOyjTBHu1LdGr4I");'>
+                            </div>
+                            <span
+                                class="material-symbols-outlined text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200">expand_more</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Main Content Wrapper -->
+        <div class="flex-1 flex justify-center py-8 px-4 md:px-10">
+            <div class="layout-content-container flex flex-col max-w-[900px] w-full gap-6">
+                <!-- PageHeading -->
+                <div class="flex flex-col gap-2 pb-2">
+                    <h1
+                        class="text-slate-900 dark:text-white text-3xl md:text-4xl font-black leading-tight tracking-[-0.033em]">
+                        Paramètres du compte
+                    </h1>
+                    <p class="text-slate-500 dark:text-slate-400 text-base font-normal">Gérez vos informations
+                        personnelles et préférences</p>
+                </div>
+
+                <!-- Settings Sections -->
+                <div class="flex flex-col gap-6">
+                    <!-- Profile Section -->
+                    <div
+                        class="bg-white dark:bg-[#1a2332] rounded-xl border border-slate-200 dark:border-slate-800 p-6">
+                        <h2 class="text-slate-900 dark:text-white text-xl font-bold mb-4">Profil</h2>
+                        <div class="flex flex-col gap-4">
+                            <!-- Avatar -->
+                            <div class="flex items-center gap-4">
+                                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-20 border-2 border-slate-200 dark:border-slate-700"
+                                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAQ-o0tr6itrWCbDzti6pxDEPP9cHv08K4CjhecA1RIpUX2QzSctH3WeUWoMC-xc2OBa3mSsmL1niQzFdy1_HlankgkQIYwLPwTV4QmWn3UIr3fI55cpZWKwFEEA-kTiyYkEF1xM7W-elkqL02G7nZYJhfYg8dwlZgyDQ6t_nkWWeGypdeWUWD9V0I0SgqAJRysXE1D-YkwuONTNONL9DnQgH5o6QEren5rsAJHSXaHzBTJfzpj51Fz1gq1mechHOyjTBHu1LdGr4I");'>
+                                </div>
+                                <div class="flex flex-col gap-2">
+                                    <button
+                                        class="h-9 px-4 rounded-lg bg-primary hover:bg-blue-700 text-white text-sm font-medium transition-colors">
+                                        Changer la photo
+                                    </button>
+                                    <p class="text-xs text-slate-500">JPG, PNG ou GIF. Max 2MB.</p>
+                                </div>
+                            </div>
+
+                            <!-- Name -->
+                            <div class="flex flex-col gap-2">
+                                <label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Nom
+                                    complet</label>
+                                <input
+                                    class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#151c2a] px-4 py-3 text-slate-900 dark:text-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                                    type="text" value="Amadou Diallo" />
+                            </div>
+
+                            <!-- Email -->
+                            <div class="flex flex-col gap-2">
+                                <label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Email</label>
+                                <input
+                                    class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#151c2a] px-4 py-3 text-slate-900 dark:text-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                                    type="email" value="amadou.diallo@example.com" />
+                            </div>
+
+                            <!-- Phone -->
+                            <div class="flex flex-col gap-2">
+                                <label
+                                    class="text-sm font-semibold text-slate-700 dark:text-slate-300">Téléphone</label>
+                                <input
+                                    class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#151c2a] px-4 py-3 text-slate-900 dark:text-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                                    type="tel" value="+234 800 000 0000" />
+                            </div>
+
+                            <button
+                                class="w-full md:w-auto h-11 px-6 rounded-lg bg-primary hover:bg-blue-700 text-white text-sm font-bold transition-all shadow-lg shadow-blue-500/20">
+                                Enregistrer les modifications
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Payment Methods Section -->
+                    <div
+                        class="bg-white dark:bg-[#1a2332] rounded-xl border border-slate-200 dark:border-slate-800 p-6">
+                        <h2 class="text-slate-900 dark:text-white text-xl font-bold mb-4">Méthodes de paiement</h2>
+                        <div class="flex flex-col gap-4">
+                            <!-- Mobile Money -->
+                            <div
+                                class="flex items-center justify-between p-4 rounded-lg border border-slate-200 dark:border-slate-700">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="size-10 rounded-lg bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center">
+                                        <span class="material-symbols-outlined text-amber-600">phone_android</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-slate-900 dark:text-white text-sm">MTN Mobile Money</p>
+                                        <p class="text-xs text-slate-500">+234 800 *** ***0</p>
+                                    </div>
+                                </div>
+                                <span class="text-emerald-600 text-sm font-medium">Vérifié</span>
+                            </div>
+
+                            <!-- Bank Account -->
+                            <div
+                                class="flex items-center justify-between p-4 rounded-lg border border-slate-200 dark:border-slate-700">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="size-10 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
+                                        <span class="material-symbols-outlined text-primary">account_balance</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-slate-900 dark:text-white text-sm">Compte Bancaire</p>
+                                        <p class="text-xs text-slate-500">**** **** **** 1234</p>
+                                    </div>
+                                </div>
+                                <span class="text-emerald-600 text-sm font-medium">Vérifié</span>
+                            </div>
+
+                            <button
+                                class="w-full md:w-auto h-10 px-4 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white text-sm font-medium transition-colors flex items-center justify-center gap-2">
+                                <span class="material-symbols-outlined text-[18px]">add</span>
+                                Ajouter une méthode
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Notifications Section -->
+                    <div
+                        class="bg-white dark:bg-[#1a2332] rounded-xl border border-slate-200 dark:border-slate-800 p-6">
+                        <h2 class="text-slate-900 dark:text-white text-xl font-bold mb-4">Notifications</h2>
+                        <div class="flex flex-col gap-4">
+                            <!-- Notification Toggle 1 -->
+                            <div class="flex items-center justify-between">
+                                <div class="flex flex-col gap-1">
+                                    <p class="font-medium text-slate-900 dark:text-white text-sm">Nouvelles ventes</p>
+                                    <p class="text-xs text-slate-500">Recevoir une notification pour chaque vente</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" checked class="sr-only peer" />
+                                    <div
+                                        class="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary/20 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-slate-600 peer-checked:bg-primary">
+                                    </div>
+                                </label>
+                            </div>
+
+                            <!-- Notification Toggle 2 -->
+                            <div class="flex items-center justify-between">
+                                <div class="flex flex-col gap-1">
+                                    <p class="font-medium text-slate-900 dark:text-white text-sm">Retraits</p>
+                                    <p class="text-xs text-slate-500">Notifications sur l'état des retraits</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" checked class="sr-only peer" />
+                                    <div
+                                        class="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary/20 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-slate-600 peer-checked:bg-primary">
+                                    </div>
+                                </label>
+                            </div>
+
+                            <!-- Notification Toggle 3 -->
+                            <div class="flex items-center justify-between">
+                                <div class="flex flex-col gap-1">
+                                    <p class="font-medium text-slate-900 dark:text-white text-sm">Newsletters</p>
+                                    <p class="text-xs text-slate-500">Conseils et actualités LockPass</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" class="sr-only peer" />
+                                    <div
+                                        class="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary/20 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-slate-600 peer-checked:bg-primary">
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Security Section -->
+                    <div
+                        class="bg-white dark:bg-[#1a2332] rounded-xl border border-slate-200 dark:border-slate-800 p-6">
+                        <h2 class="text-slate-900 dark:text-white text-xl font-bold mb-4">Sécurité</h2>
+                        <div class="flex flex-col gap-4">
+                            <!-- Change Password -->
+                            <button
+                                class="flex items-center justify-between p-4 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <span
+                                        class="material-symbols-outlined text-slate-600 dark:text-slate-400">lock</span>
+                                    <div class="text-left">
+                                        <p class="font-medium text-slate-900 dark:text-white text-sm">Changer le mot de
+                                            passe</p>
+                                        <p class="text-xs text-slate-500">Dernière modification il y a 3 mois</p>
+                                    </div>
+                                </div>
+                                <span class="material-symbols-outlined text-slate-400">chevron_right</span>
+                            </button>
+
+                            <!-- Two-Factor Auth -->
+                            <button
+                                class="flex items-center justify-between p-4 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <span
+                                        class="material-symbols-outlined text-slate-600 dark:text-slate-400">shield</span>
+                                    <div class="text-left">
+                                        <p class="font-medium text-slate-900 dark:text-white text-sm">Authentification à
+                                            deux facteurs</p>
+                                        <p class="text-xs text-emerald-600">Activée</p>
+                                    </div>
+                                </div>
+                                <span class="material-symbols-outlined text-slate-400">chevron_right</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Danger Zone -->
+                    <div
+                        class="bg-red-50 dark:bg-red-900/10 rounded-xl border border-red-200 dark:border-red-900/30 p-6">
+                        <h2 class="text-red-900 dark:text-red-400 text-xl font-bold mb-4">Zone dangereuse</h2>
+                        <div class="flex flex-col gap-3">
+                            <p class="text-sm text-red-700 dark:text-red-300">La suppression de votre compte est
+                                irréversible. Toutes vos données seront définitivement supprimées.</p>
+                            <button
+                                class="w-full md:w-auto h-10 px-4 rounded-lg bg-red-600 hover:bg-red-700 text-white text-sm font-bold transition-colors">
+                                Supprimer mon compte
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

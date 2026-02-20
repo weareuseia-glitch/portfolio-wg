@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Mes LockPass - LockPass</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Theme Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1152d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased min-h-screen flex flex-col">
+    <div class="layout-container flex h-full grow flex-col">
+        <!-- TopNavBar -->
+        <header
+            class="sticky top-0 z-50 w-full bg-white dark:bg-[#1a2332] border-b border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="px-4 md:px-10 py-3 flex items-center justify-between">
+                <!-- Logo -->
+                <a href="dashboard.html"
+                    class="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity">
+                    <div class="flex items-center justify-center size-8 rounded bg-primary/10 text-primary">
+                        <span class="material-symbols-outlined text-xl">lock</span>
+                    </div>
+                    <h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">
+                        LockPass</h2>
+                </a>
+                <!-- Navigation & User Actions -->
+                <div class="flex flex-1 justify-end gap-8 items-center">
+                    <!-- Desktop Menu -->
+                    <nav class="hidden md:flex items-center gap-8">
+                        <a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-sm font-medium leading-normal transition-colors"
+                            href="dashboard.html">Tableau de bord</a>
+                        <a class="text-primary font-bold text-sm leading-normal" href="my-lockpass.html">Mes liens</a>
+                        <a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-sm font-medium leading-normal transition-colors"
+                            href="transactions.html">Paiements</a>
+                        <a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-sm font-medium leading-normal transition-colors"
+                            href="settings.html">Paramètres</a>
+                    </nav>
+                    <div class="flex items-center gap-4">
+                        <button class="hidden md:flex text-slate-500 hover:text-primary transition-colors">
+                            <span class="material-symbols-outlined">notifications</span>
+                        </button>
+                        <div class="h-6 w-px bg-slate-200 dark:bg-slate-700 hidden md:block"></div>
+                        <!-- User Profile -->
+                        <div class="flex items-center gap-3 cursor-pointer group">
+                            <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-9 border-2 border-slate-200 dark:border-slate-700"
+                                data-alt="Portrait of a smiling user"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAQ-o0tr6itrWCbDzti6pxDEPP9cHv08K4CjhecA1RIpUX2QzSctH3WeUWoMC-xc2OBa3mSsmL1niQzFdy1_HlankgkQIYwLPwTV4QmWn3UIr3fI55cpZWKwFEEA-kTiyYkEF1xM7W-elkqL02G7nZYJhfYg8dwlZgyDQ6t_nkWWeGypdeWUWD9V0I0SgqAJRysXE1D-YkwuONTNONL9DnQgH5o6QEren5rsAJHSXaHzBTJfzpj51Fz1gq1mechHOyjTBHu1LdGr4I");'>
+                            </div>
+                            <span
+                                class="material-symbols-outlined text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200">expand_more</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Main Content Wrapper -->
+        <div class="flex-1 flex justify-center py-8 px-4 md:px-10">
+            <div class="layout-content-container flex flex-col max-w-[1200px] w-full gap-6">
+                <!-- PageHeading & Actions -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-2">
+                    <div class="flex flex-col gap-2">
+                        <h1
+                            class="text-slate-900 dark:text-white text-3xl md:text-4xl font-black leading-tight tracking-[-0.033em]">
+                            Mes LockPass
+                        </h1>
+                        <p class="text-slate-500 dark:text-slate-400 text-base font-normal">Gérez tous vos liens
+                            sécurisés en un seul endroit</p>
+                    </div>
+                    <button onclick="window.location.href='create-lockpass.html'"
+                        class="h-11 px-6 rounded-lg bg-primary hover:bg-blue-700 text-white text-sm font-bold transition-all shadow-lg shadow-blue-500/20 flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined text-[20px]">add_link</span>
+                        Nouveau LockPass
+                    </button>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="flex gap-2 border-b border-slate-200 dark:border-slate-800 pb-0">
+                    <button class="px-4 py-2 text-sm font-bold text-primary border-b-2 border-primary">Tous
+                        (12)</button>
+                    <button
+                        class="px-4 py-2 text-sm font-medium text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">Actifs
+                        (10)</button>
+                    <button
+                        class="px-4 py-2 text-sm font-medium text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">Expirés
+                        (2)</button>
+                </div>
+
+                <!-- LockPass Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- LockPass Card 1 -->
+                    <div
+                        class="bg-white dark:bg-[#1a2332] rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-lg transition-shadow">
+                        <div
+                            class="relative h-40 bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-white text-6xl">group</span>
+                            <div
+                                class="absolute top-3 right-3 bg-emerald-500 text-white text-xs font-bold px-2 py-1 rounded-full">
+                                Actif</div>
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <h3 class="text-slate-900 dark:text-white font-bold text-lg">Groupe VIP Trading</h3>
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-slate-500">Prix:</span>
+                                <span class="text-slate-900 dark:text-white font-bold">5,000 FCFA</span>
+                            </div>
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-slate-500">Ventes:</span>
+                                <span class="text-emerald-600 font-bold">124</span>
+                            </div>
+                            <div class="flex gap-2 mt-2">
+                                <button
+                                    class="flex-1 h-9 px-3 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white text-sm font-medium transition-colors">
+                                    Modifier
+                                </button>
+                                <button
+                                    class="flex-1 h-9 px-3 rounded-lg bg-primary hover:bg-blue-700 text-white text-sm font-medium transition-colors">
+                                    Partager
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LockPass Card 2 -->
+                    <div
+                        class="bg-white dark:bg-[#1a2332] rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-lg transition-shadow">
+                        <div
+                            class="relative h-40 bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-white text-6xl">description</span>
+                            <div
+                                class="absolute top-3 right-3 bg-emerald-500 text-white text-xs font-bold px-2 py-1 rounded-full">
+                                Actif</div>
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <h3 class="text-slate-900 dark:text-white font-bold text-lg">Guide Freelance Afrique</h3>
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-slate-500">Prix:</span>
+                                <span class="text-slate-900 dark:text-white font-bold">3,500 FCFA</span>
+                            </div>
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-slate-500">Ventes:</span>
+                                <span class="text-emerald-600 font-bold">89</span>
+                            </div>
+                            <div class="flex gap-2 mt-2">
+                                <button
+                                    class="flex-1 h-9 px-3 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white text-sm font-medium transition-colors">
+                                    Modifier
+                                </button>
+                                <button
+                                    class="flex-1 h-9 px-3 rounded-lg bg-primary hover:bg-blue-700 text-white text-sm font-medium transition-colors">
+                                    Partager
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LockPass Card 3 -->
+                    <div
+                        class="bg-white dark:bg-[#1a2332] rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-lg transition-shadow">
+                        <div
+                            class="relative h-40 bg-gradient-to-br from-green-500 to-teal-600 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-white text-6xl">movie</span>
+                            <div
+                                class="absolute top-3 right-3 bg-emerald-500 text-white text-xs font-bold px-2 py-1 rounded-full">
+                                Actif</div>
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <h3 class="text-slate-900 dark:text-white font-bold text-lg">Formation Crypto 101</h3>
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-slate-500">Prix:</span>
+                                <span class="text-slate-900 dark:text-white font-bold">15,000 FCFA</span>
+                            </div>
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-slate-500">Ventes:</span>
+                                <span class="text-emerald-600 font-bold">67</span>
+                            </div>
+                            <div class="flex gap-2 mt-2">
+                                <button
+                                    class="flex-1 h-9 px-3 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white text-sm font-medium transition-colors">
+                                    Modifier
+                                </button>
+                                <button
+                                    class="flex-1 h-9 px-3 rounded-lg bg-primary hover:bg-blue-700 text-white text-sm font-medium transition-colors">
+                                    Partager
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LockPass Card 4 -->
+                    <div
+                        class="bg-white dark:bg-[#1a2332] rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-lg transition-shadow opacity-60">
+                        <div
+                            class="relative h-40 bg-gradient-to-br from-slate-400 to-slate-600 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-white text-6xl">lock</span>
+                            <div
+                                class="absolute top-3 right-3 bg-slate-500 text-white text-xs font-bold px-2 py-1 rounded-full">
+                                Expiré</div>
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <h3 class="text-slate-900 dark:text-white font-bold text-lg">Promo Octobre</h3>
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-slate-500">Prix:</span>
+                                <span class="text-slate-900 dark:text-white font-bold">2,000 FCFA</span>
+                            </div>
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-slate-500">Ventes:</span>
+                                <span class="text-slate-600 font-bold">45</span>
+                            </div>
+                            <div class="flex gap-2 mt-2">
+                                <button
+                                    class="flex-1 h-9 px-3 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white text-sm font-medium transition-colors">
+                                    Renouveler
+                                </button>
+                                <button
+                                    class="flex-1 h-9 px-3 rounded-lg bg-slate-200 dark:bg-slate-700 text-slate-500 text-sm font-medium cursor-not-allowed">
+                                    Partager
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

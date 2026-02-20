@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OmniMind Account &amp; Billing</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3d3df5",
+                        "primary-hover": "#2d2dd5",
+                        "background-light": "#f5f5f8",
+                        "background-dark": "#101022",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1a1a2e",
+                        "neutral-light": "#e2e2e8",
+                        "neutral-dark": "#2a2a3e",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-800 dark:text-slate-200 antialiased h-screen flex overflow-hidden">
+<!-- Sidebar -->
+<aside class="w-64 bg-surface-light dark:bg-surface-dark border-r border-neutral-light dark:border-neutral-dark flex flex-col h-full flex-shrink-0 z-20">
+<div class="p-6 flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-white font-bold text-lg">O</div>
+<span class="font-semibold text-lg tracking-tight text-slate-900 dark:text-white">OmniMind</span>
+</div>
+<nav class="flex-1 px-4 py-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-400 rounded hover:bg-slate-50 dark:hover:bg-neutral-dark hover:text-primary transition-colors" href="#">
+<span class="material-icons text-[20px]">person</span>
+                Profile
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-400 rounded hover:bg-slate-50 dark:hover:bg-neutral-dark hover:text-primary transition-colors" href="#">
+<span class="material-icons text-[20px]">settings</span>
+                General
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-primary bg-primary/10 rounded" href="#">
+<span class="material-icons text-[20px]">credit_card</span>
+                Billing &amp; Usage
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-400 rounded hover:bg-slate-50 dark:hover:bg-neutral-dark hover:text-primary transition-colors" href="#">
+<span class="material-icons text-[20px]">group</span>
+                Team Members
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-400 rounded hover:bg-slate-50 dark:hover:bg-neutral-dark hover:text-primary transition-colors" href="#">
+<span class="material-icons text-[20px]">vpn_key</span>
+                API Keys
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-400 rounded hover:bg-slate-50 dark:hover:bg-neutral-dark hover:text-primary transition-colors" href="#">
+<span class="material-icons text-[20px]">notifications</span>
+                Notifications
+            </a>
+</nav>
+<div class="p-4 border-t border-neutral-light dark:border-neutral-dark">
+<div class="flex items-center gap-3">
+<img alt="User Profile Picture" class="w-9 h-9 rounded-full object-cover" data-alt="Portrait of a young man with glasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD87jSi3aLFlfixJQr2lW1hzxJF0KXAR1u7gzSZ9BCJ_3OF7TVD100HoG_rkTGKVOGizwjF1nUh-HBfK5dNabeJbygYleaPLWRSvucqOaL1pJwm2G2plPw9c92XJH6y6clSw7cSu6zpOHkCnGjXwoagVWt_3lllj1AfsFbHHIUyCl8BFcDHYN406KKFXgCyKtv9mfY4yqhZjzQ8D0QHH9rIvHd2V5nUHbdgdDuwhee5F69ET51-xfEIetE4DGq25kC0M75B6mqY4pEl"/>
+<div class="flex flex-col">
+<span class="text-sm font-medium text-slate-900 dark:text-white">Alex Morgan</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">alex@omnimind.ai</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto h-full">
+<div class="max-w-6xl mx-auto px-8 py-10 space-y-10">
+<!-- Header -->
+<header>
+<h1 class="text-2xl font-semibold text-slate-900 dark:text-white tracking-tight">Billing &amp; Subscription</h1>
+<p class="mt-1 text-slate-500 dark:text-slate-400">Manage your subscription plan, usage limits, and billing history.</p>
+</header>
+<!-- Usage Section -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- AI Tokens Card -->
+<div class="bg-surface-light dark:bg-surface-dark p-6 rounded-lg border border-neutral-light dark:border-neutral-dark shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-sm font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">AI Tokens Remaining</h3>
+<div class="mt-1 flex items-baseline gap-2">
+<span class="text-3xl font-semibold text-slate-900 dark:text-white">450,281</span>
+<span class="text-sm text-slate-500 dark:text-slate-400">/ 1,000,000</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-icons text-xl">psychology</span>
+</div>
+</div>
+<!-- Linear Progress -->
+<div class="w-full bg-slate-100 dark:bg-neutral-dark rounded-full h-2.5 mb-2 overflow-hidden">
+<div class="bg-primary h-2.5 rounded-full" style="width: 45%"></div>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 text-right">Resets in 12 days</p>
+</div>
+<!-- Storage Card -->
+<div class="bg-surface-light dark:bg-surface-dark p-6 rounded-lg border border-neutral-light dark:border-neutral-dark shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-sm font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Knowledge Storage</h3>
+<div class="mt-1 flex items-baseline gap-2">
+<span class="text-3xl font-semibold text-slate-900 dark:text-white">2.1 GB</span>
+<span class="text-sm text-slate-500 dark:text-slate-400">/ 10 GB</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-icons text-xl">folder</span>
+</div>
+</div>
+<!-- Linear Progress -->
+<div class="w-full bg-slate-100 dark:bg-neutral-dark rounded-full h-2.5 mb-2 overflow-hidden">
+<div class="bg-primary h-2.5 rounded-full" style="width: 21%"></div>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 text-right">21% Used</p>
+</div>
+</section>
+<!-- Current Plan & Upgrade -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Current Plan -->
+<div class="lg:col-span-1 bg-surface-light dark:bg-surface-dark rounded-lg border border-neutral-light dark:border-neutral-dark shadow-sm flex flex-col overflow-hidden">
+<div class="bg-primary/5 p-6 border-b border-primary/10">
+<div class="flex justify-between items-center mb-2">
+<span class="bg-primary text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wide">Current Plan</span>
+<span class="text-sm font-medium text-slate-500 dark:text-slate-400">Monthly</span>
+</div>
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white">OmniMind Pro</h2>
+<div class="mt-2 flex items-baseline text-slate-900 dark:text-white">
+<span class="text-3xl font-bold">$29</span>
+<span class="text-slate-500 ml-1">/mo</span>
+</div>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between">
+<div class="space-y-3">
+<div class="flex items-center text-sm text-slate-600 dark:text-slate-300">
+<span class="material-icons text-green-500 text-lg mr-2">check_circle</span>
+                                1M AI Tokens
+                            </div>
+<div class="flex items-center text-sm text-slate-600 dark:text-slate-300">
+<span class="material-icons text-green-500 text-lg mr-2">check_circle</span>
+                                10GB Storage
+                            </div>
+<div class="flex items-center text-sm text-slate-600 dark:text-slate-300">
+<span class="material-icons text-green-500 text-lg mr-2">check_circle</span>
+                                Advanced Reasoning
+                            </div>
+</div>
+<div class="mt-8 pt-6 border-t border-neutral-light dark:border-neutral-dark">
+<div class="flex justify-between text-sm text-slate-500 mb-4">
+<span>Next billing date</span>
+<span class="font-medium text-slate-900 dark:text-white">Oct 24, 2023</span>
+</div>
+<button class="w-full py-2.5 px-4 bg-white dark:bg-neutral-dark border border-neutral-light dark:border-neutral-700 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                                Manage Payment Method
+                            </button>
+</div>
+</div>
+</div>
+<!-- Comparison / Upgrade Promo -->
+<div class="lg:col-span-2 bg-surface-light dark:bg-surface-dark rounded-lg border border-neutral-light dark:border-neutral-dark shadow-sm p-6">
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6">
+<div>
+<h2 class="text-lg font-semibold text-slate-900 dark:text-white">Upgrade to Team Plan</h2>
+<p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Collaborate on knowledge bases with shared context.</p>
+</div>
+<button class="mt-4 sm:mt-0 py-2.5 px-6 bg-primary hover:bg-primary-hover text-white rounded-lg text-sm font-medium transition-colors shadow-lg shadow-primary/25">
+                            Upgrade Plan
+                        </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-sm text-left">
+<thead class="text-xs text-slate-500 dark:text-slate-400 uppercase bg-slate-50 dark:bg-neutral-dark/50">
+<tr>
+<th class="px-6 py-3 rounded-l-lg" scope="col">Feature</th>
+<th class="px-6 py-3 font-semibold text-primary" scope="col">Individual (Current)</th>
+<th class="px-6 py-3 rounded-r-lg" scope="col">Team Plan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-neutral-light/50 dark:border-neutral-dark">
+<th class="px-6 py-4 font-medium text-slate-900 dark:text-white" scope="row">Seats</th>
+<td class="px-6 py-4">1 User</td>
+<td class="px-6 py-4 text-slate-900 dark:text-white font-medium">Up to 10 Users</td>
+</tr>
+<tr class="border-b border-neutral-light/50 dark:border-neutral-dark">
+<th class="px-6 py-4 font-medium text-slate-900 dark:text-white" scope="row">Knowledge Storage</th>
+<td class="px-6 py-4">10 GB</td>
+<td class="px-6 py-4 text-slate-900 dark:text-white font-medium">100 GB Shared</td>
+</tr>
+<tr class="border-b border-neutral-light/50 dark:border-neutral-dark">
+<th class="px-6 py-4 font-medium text-slate-900 dark:text-white" scope="row">Fine-tuning</th>
+<td class="px-6 py-4 text-slate-400"><span class="material-icons text-sm">remove</span></td>
+<td class="px-6 py-4 text-primary"><span class="material-icons text-sm">check</span></td>
+</tr>
+<tr>
+<th class="px-6 py-4 font-medium text-slate-900 dark:text-white" scope="row">API Access</th>
+<td class="px-6 py-4 text-slate-400">Standard Rate</td>
+<td class="px-6 py-4 text-slate-900 dark:text-white font-medium">High Throughput</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Billing History -->
+<section class="bg-surface-light dark:bg-surface-dark rounded-lg border border-neutral-light dark:border-neutral-dark shadow-sm">
+<div class="px-6 py-5 border-b border-neutral-light dark:border-neutral-dark flex justify-between items-center">
+<h2 class="text-lg font-semibold text-slate-900 dark:text-white">Billing History</h2>
+<button class="text-sm text-primary hover:text-primary-hover font-medium">Download All</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-sm text-left">
+<thead class="text-xs text-slate-500 dark:text-slate-400 uppercase bg-slate-50 dark:bg-neutral-dark/50">
+<tr>
+<th class="px-6 py-3" scope="col">Invoice</th>
+<th class="px-6 py-3" scope="col">Date</th>
+<th class="px-6 py-3" scope="col">Amount</th>
+<th class="px-6 py-3" scope="col">Status</th>
+<th class="px-6 py-3 text-right" scope="col">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-neutral-light dark:divide-neutral-dark">
+<tr class="hover:bg-slate-50 dark:hover:bg-neutral-dark/30 transition-colors">
+<td class="px-6 py-4 font-medium text-slate-900 dark:text-white">INV-2023-009</td>
+<td class="px-6 py-4 text-slate-600 dark:text-slate-300">Sep 24, 2023</td>
+<td class="px-6 py-4 text-slate-600 dark:text-slate-300">$29.00</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
+                                        Paid
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-icons text-[20px]">download</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-neutral-dark/30 transition-colors">
+<td class="px-6 py-4 font-medium text-slate-900 dark:text-white">INV-2023-008</td>
+<td class="px-6 py-4 text-slate-600 dark:text-slate-300">Aug 24, 2023</td>
+<td class="px-6 py-4 text-slate-600 dark:text-slate-300">$29.00</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
+                                        Paid
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-icons text-[20px]">download</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-neutral-dark/30 transition-colors">
+<td class="px-6 py-4 font-medium text-slate-900 dark:text-white">INV-2023-007</td>
+<td class="px-6 py-4 text-slate-600 dark:text-slate-300">Jul 24, 2023</td>
+<td class="px-6 py-4 text-slate-600 dark:text-slate-300">$29.00</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
+                                        Paid
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-icons text-[20px]">download</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-neutral-dark/30 transition-colors">
+<td class="px-6 py-4 font-medium text-slate-900 dark:text-white">INV-2023-006</td>
+<td class="px-6 py-4 text-slate-600 dark:text-slate-300">Jun 24, 2023</td>
+<td class="px-6 py-4 text-slate-600 dark:text-slate-300">$29.00</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
+                                        Paid
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-icons text-[20px]">download</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>MenuKR - L'excellence digitale pour votre restaurant</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ffbc0d",
+                        "primary-glow": "#ffbc0d",
+                        "background-light": "#FFFFFF",
+                        "background-dark": "#FFFFFF",
+                        "surface-dark": "#FFFFFF",
+                        "border-dark": "#E5E5E5",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "body": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "2xl": "1.5rem", "full": "9999px" },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                        'hero-glow': 'radial-gradient(circle at center, rgba(255, 214, 0, 0.15) 0%, rgba(255, 255, 255, 0) 70%)',
+                        'card-gradient': 'linear-gradient(180deg, #FFFFFF 0%, #FAFAFA 100%)',
+                    }
+                },
+            },
+        }</script>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-black antialiased selection:bg-primary selection:text-black">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center group cursor-pointer">
+                <span
+                    class="text-2xl font-black tracking-tight text-black group-hover:text-primary transition-colors duration-300">MenuKR</span>
+            </a>
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center gap-5">
+                <a class="text-sm font-medium text-black transition-colors" href="index.html">Accueil</a>
+                <a class="text-sm font-medium text-gray-600 hover:text-black transition-colors"
+                    href="solutions.html">Solutions</a>
+                <a class="text-sm font-medium text-gray-600 hover:text-black transition-colors"
+                    href="tarifs.html">Tarifs</a>
+                <a class="text-sm font-medium text-gray-600 hover:text-black transition-colors"
+                    href="ressources.html">Ressources</a>
+                <a class="text-sm font-medium text-gray-600 hover:text-black transition-colors"
+                    href="contact.html">Contact</a>
+            </div>
+            <!-- CTAs -->
+            <div class="flex items-center gap-3">
+                <a href="#"
+                    class="bg-primary hover:bg-white text-black text-sm font-bold px-5 py-2.5 rounded-xl transition-all duration-300 shadow-lg shadow-primary/20 hover:shadow-white/20 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-lg">restaurant</span>
+                    Visiter le site démo
+                </a>
+            </div>
+        </div>
+    </nav>
+    <!-- Main Content -->
+    <main class="relative pt-16">
+        <!-- Background Glow Effects -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[800px] bg-hero-glow pointer-events-none z-0">
+        </div>
+        <div
+            class="absolute top-20 right-0 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] pointer-events-none z-0">
+        </div>
+        <!-- Hero Section -->
+        <section class="relative z-10 pt-10 pb-12 px-6 md:px-10 bg-white">
+            <div class="max-w-5xl mx-auto text-center flex flex-col items-center">
+                <div
+                    class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gray-200 bg-primary mb-8 backdrop-blur-sm">
+                    <span class="flex h-2 w-2 rounded-full bg-primary animate-pulse"></span>
+                    <span class="text-xs font-bold text-black uppercase tracking-wide">La nouvelle ère de la
+                        restauration</span>
+                </div>
+                <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.1] mb-5 text-black">
+                    Gérez votre établissement<br class="hidden md:block" /> sans le chaos du quotidien
+                </h1>
+                <p class="text-base md:text-lg text-gray-600 max-w-2xl mb-8 leading-relaxed">
+                    Restaurant, Bar, Fast-food... Servez plus vite, encaissez sans erreur et fidélisez vos clients
+                    automatiquement. La solution tout-en-un pour les pros qui veulent grandir.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+                    <a href="#"
+                        class="w-full sm:w-auto bg-primary hover:bg-white text-black text-base font-bold px-8 py-4 rounded-xl transition-all duration-300 shadow-[0_0_20px_rgba(255,214,0,0.3)] hover:shadow-white/20 flex items-center justify-center gap-2 group">
+                        <span class="material-symbols-outlined text-xl">restaurant</span>
+                        Visiter le site démo
+                    </a>
+                    <a href="partenaires.html"
+                        class="w-full sm:w-auto bg-white border border-gray-200 hover:border-gray-300 text-black text-base font-bold px-8 py-3.5 rounded-xl transition-all duration-300 hover:bg-primary flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined text-gray-600 text-[20px]">handshake</span>
+                        Devenir Partenaire
+                    </a>
+                </div>
+            </div>
+            <!-- Hero Visual / Dashboard Preview -->
+
+            </div>
+
+            <!-- Social Proof Section -->
+            <div class="max-w-6xl mx-auto px-6 md:px-10 mt-16 border-t border-gray-100 pt-10 overflow-hidden">
+                <p class="text-center text-gray-400 text-sm font-medium uppercase tracking-widest mb-8">Ils digitalisent
+                    leur service avec MenuKR</p>
+
+                <!-- Fade Gradients -->
+                <div class="relative">
+                    <div
+                        class="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none">
+                    </div>
+                    <div
+                        class="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none">
+                    </div>
+
+                    <div class="infinite-scroll-container">
+                        <div
+                            class="infinite-scroll-track animate-scroll-ltr gap-16 opacity-60 hover:opacity-100 transition-opacity duration-300">
+                            <!-- Set 1 -->
+                            <div
+                                class="flex items-center gap-2 grayscale hover:grayscale-0 transition-all flex-shrink-0">
+                                <span class="material-symbols-outlined text-4xl">anchor</span>
+                                <span class="text-xl font-bold font-display">Le Grill du Port</span>
+                            </div>
+                            <div
+                                class="flex items-center gap-2 grayscale hover:grayscale-0 transition-all flex-shrink-0">
+                                <span class="material-symbols-outlined text-4xl">coffee</span>
+                                <span class="text-xl font-bold font-display">Lounge 229</span>
+                            </div>
+                            <div
+                                class="flex items-center gap-2 grayscale hover:grayscale-0 transition-all flex-shrink-0">
+                                <span class="material-symbols-outlined text-4xl">soup_kitchen</span>
+                                <span class="text-xl font-bold font-display">Bénin Délices</span>
+                            </div>
+                            <div
+                                class="flex items-center gap-2 grayscale hover:grayscale-0 transition-all flex-shrink-0">
+                                <span class="material-symbols-outlined text-4xl">local_cafe</span>
+                                <span class="text-xl font-bold font-display">Café Haie Vive</span>
+                            </div>
+                            <div
+                                class="flex items-center gap-2 grayscale hover:grayscale-0 transition-all flex-shrink-0">
+                                <span class="material-symbols-outlined text-4xl">fastfood</span>
+                                <span class="text-xl font-bold font-display">Urban Food</span>
+                            </div>
+
+                            <!-- Set 2 (Duplicate) -->
+                            <div
+                                class="flex items-center gap-2 grayscale hover:grayscale-0 transition-all flex-shrink-0">
+                                <span class="material-symbols-outlined text-4xl">anchor</span>
+                                <span class="text-xl font-bold font-display">Le Grill du Port</span>
+                            </div>
+                            <div
+                                class="flex items-center gap-2 grayscale hover:grayscale-0 transition-all flex-shrink-0">
+                                <span class="material-symbols-outlined text-4xl">coffee</span>
+                                <span class="text-xl font-bold font-display">Lounge 229</span>
+                            </div>
+                            <div
+                                class="flex items-center gap-2 grayscale hover:grayscale-0 transition-all flex-shrink-0">
+                                <span class="material-symbols-outlined text-4xl">soup_kitchen</span>
+                                <span class="text-xl font-bold font-display">Bénin Délices</span>
+                            </div>
+                            <div
+                                class="flex items-center gap-2 grayscale hover:grayscale-0 transition-all flex-shrink-0">
+                                <span class="material-symbols-outlined text-4xl">local_cafe</span>
+                                <span class="text-xl font-bold font-display">Café Haie Vive</span>
+                            </div>
+                            <div
+                                class="flex items-center gap-2 grayscale hover:grayscale-0 transition-all flex-shrink-0">
+                                <span class="material-symbols-outlined text-4xl">fastfood</span>
+                                <span class="text-xl font-bold font-display">Urban Food</span>
+                            </div>
+
+                            <!-- Set 3 (Duplicate) -->
+                            <div
+                                class="flex items-center gap-2 grayscale hover:grayscale-0 transition-all flex-shrink-0">
+                                <span class="material-symbols-outlined text-4xl">anchor</span>
+                                <span class="text-xl font-bold font-display">Le Grill du Port</span>
+                            </div>
+                            <div
+                                class="flex items-center gap-2 grayscale hover:grayscale-0 transition-all flex-shrink-0">
+                                <span class="material-symbols-outlined text-4xl">coffee</span>
+                                <span class="text-xl font-bold font-display">Lounge 229</span>
+                            </div>
+                            <div
+                                class="flex items-center gap-2 grayscale hover:grayscale-0 transition-all flex-shrink-0">
+                                <span class="material-symbols-outlined text-4xl">soup_kitchen</span>
+                                <span class="text-xl font-bold font-display">Bénin Délices</span>
+                            </div>
+                            <div
+                                class="flex items-center gap-2 grayscale hover:grayscale-0 transition-all flex-shrink-0">
+                                <span class="material-symbols-outlined text-4xl">local_cafe</span>
+                                <span class="text-xl font-bold font-display">Café Haie Vive</span>
+                            </div>
+                            <div
+                                class="flex items-center gap-2 grayscale hover:grayscale-0 transition-all flex-shrink-0">
+                                <span class="material-symbols-outlined text-4xl">fastfood</span>
+                                <span class="text-xl font-bold font-display">Urban Food</span>
+                            </div>
+
+                            <!-- Set 4 (Duplicate) -->
+                            <div
+                                class="flex items-center gap-2 grayscale hover:grayscale-0 transition-all flex-shrink-0">
+                                <span class="material-symbols-outlined text-4xl">anchor</span>
+                                <span class="text-xl font-bold font-display">Le Grill du Port</span>
+                            </div>
+                            <div
+                                class="flex items-center gap-2 grayscale hover:grayscale-0 transition-all flex-shrink-0">
+                                <span class="material-symbols-outlined text-4xl">coffee</span>
+                                <span class="text-xl font-bold font-display">Lounge 229</span>
+                            </div>
+                            <div
+                                class="flex items-center gap-2 grayscale hover:grayscale-0 transition-all flex-shrink-0">
+                                <span class="material-symbols-outlined text-4xl">soup_kitchen</span>
+                                <span class="text-xl font-bold font-display">Bénin Délices</span>
+                            </div>
+                            <div
+                                class="flex items-center gap-2 grayscale hover:grayscale-0 transition-all flex-shrink-0">
+                                <span class="material-symbols-outlined text-4xl">local_cafe</span>
+                                <span class="text-xl font-bold font-display">Café Haie Vive</span>
+                            </div>
+                            <div
+                                class="flex items-center gap-2 grayscale hover:grayscale-0 transition-all flex-shrink-0">
+                                <span class="material-symbols-outlined text-4xl">fastfood</span>
+                                <span class="text-xl font-bold font-display">Urban Food</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="text-center text-gray-500 text-sm mt-8">Rejoignez les établissements de Cotonou et Calavi qui
+                    ont choisi de ne plus payer de commissions.</p>
+            </div>
+        </section>
+
+        <!-- Dashboard Showcase Section -->
+        <section class="py-10 px-6 md:px-10 bg-primary relative">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-6">
+                    <h2 class="text-3xl md:text-5xl font-bold mb-4 tracking-tight">Une plateforme intuitive et puissante
+                    </h2>
+                    <p class="text-black font-bold max-w-3xl mx-auto text-lg">Pilotez votre restaurant depuis un tableau
+                        de
+                        bord conçu pour la performance et la simplicité.</p>
+                </div>
+
+                <!-- Dashboard Image -->
+                <div class="relative group">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-primary/20 via-transparent to-primary/20 rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                    </div>
+                    <img src="assets/img/Dashboard Showcase.jpeg"
+                        alt="Aperçu du Dashboard MenuKR - Interface de gestion complète"
+                        class="relative w-full h-auto rounded-3xl shadow-2xl group-hover:scale-[1.02] transition-transform duration-300">
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section - NEW -->
+        <section class="py-16 px-6 md:px-10 bg-gray-50">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <span class="text-primary font-bold tracking-wider uppercase text-sm">Fonctionnement</span>
+                    <h2 class="text-3xl md:text-5xl font-black mb-4 mt-2 text-black">Zéro Matériel à Acheter. Compatible
+                        à 100%.</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto text-lg">Pas besoin de changer votre caisse ou d'investir
+                        dans des tablettes coûteuses. MenuKR transforme les smartphones que vous avez déjà en terminaux
+                        de commande puissants.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-4 relative">
+                    <!-- Step 1 -->
+                    <div
+                        class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 relative z-10 group hover:-translate-y-1 transition-transform duration-300">
+                        <div
+                            class="size-12 rounded-full bg-primary flex items-center justify-center font-black text-xl mb-4 shadow-lg shadow-primary/30">
+                            1</div>
+                        <h3 class="font-bold text-lg mb-2">Immersion & Branding</h3>
+                        <p class="text-sm text-gray-600">Shooting photo 8K, site dédié et optimisation Google Maps.
+                            Votre image passe au niveau supérieur.</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div
+                        class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 relative z-10 group hover:-translate-y-1 transition-transform duration-300">
+                        <div
+                            class="size-12 rounded-full bg-black text-primary flex items-center justify-center font-black text-xl mb-4">
+                            2</div>
+                        <h3 class="font-bold text-lg mb-2">Le Scan Magique</h3>
+                        <p class="text-sm text-gray-600">Le client scanne le QR code. Pas d'app à télécharger. Le Bot
+                            Concierge l'accueille immédiatement.</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div
+                        class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 relative z-10 group hover:-translate-y-1 transition-transform duration-300">
+                        <div
+                            class="size-12 rounded-full bg-primary flex items-center justify-center font-black text-xl mb-4 shadow-lg shadow-primary/30">
+                            3</div>
+                        <h3 class="font-bold text-lg mb-2">Commande Fluide</h3>
+                        <p class="text-sm text-gray-600">Carrousels photos, options de cuisson, validation en un clic.
+                            Le client commande seul, sans attendre.</p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div
+                        class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 relative z-10 group hover:-translate-y-1 transition-transform duration-300">
+                        <div
+                            class="size-12 rounded-full bg-black text-primary flex items-center justify-center font-black text-xl mb-4">
+                            4</div>
+                        <h3 class="font-bold text-lg mb-2">Encaissement & Cuisine</h3>
+                        <p class="text-sm text-gray-600">Paiement MoMo/Espèces. Notification cuisine instantanée. Zéro
+                            commission prélevée.</p>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div
+                        class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 relative z-10 group hover:-translate-y-1 transition-transform duration-300">
+                        <div
+                            class="size-12 rounded-full bg-primary flex items-center justify-center font-black text-xl mb-4 shadow-lg shadow-primary/30">
+                            5</div>
+                        <h3 class="font-bold text-lg mb-2">Fidélisation</h3>
+                        <p class="text-sm text-gray-600">Collecte d'avis Google automatiques et données clients pour vos
+                            campagnes marketing.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Problem Section -->
+        <section class="py-8 px-6 md:px-10 relative">
+            <div class="max-w-6xl mx-auto">
+                <div class="mb-6">
+                    <h2 class="text-3xl md:text-5xl font-black mb-4 tracking-tight text-black">Le chaos opérationnel tue
+                        votre rentabilité</h2>
+                    <p class="text-gray-600 max-w-3xl text-lg leading-relaxed">Dans un établissement de bouche, chaque
+                        seconde et chaque franc comptent. Ne laissez plus les frictions invisibles grignoter vos marges.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- Problem Card 1 -->
+                    <div
+                        class="bg-white border-2 border-primary p-6 rounded-2xl hover:border-black transition-all duration-300 group animate-fade-in-up animate-delay-100 shadow-lg hover:shadow-xl">
+                        <div
+                            class="size-12 rounded-xl bg-primary/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-primary"
+                                style="font-size: 28px;">schedule</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-black mb-3">Service ralenti & Erreurs</h3>
+                        <p class="text-gray-600 leading-relaxed">Des serveurs débordés, des bons illisibles en cuisine,
+                            des clients qui s'impatientent... Chaque erreur est une perte sèche et une mauvaise note sur
+                            Google.</p>
+                    </div>
+                    <!-- Problem Card 2 -->
+                    <div
+                        class="bg-white border-2 border-primary p-6 rounded-2xl hover:border-black transition-all duration-300 group animate-fade-in-up animate-delay-200 shadow-lg hover:shadow-xl">
+                        <div
+                            class="size-12 rounded-xl bg-primary/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-primary"
+                                style="font-size: 28px;">menu_book</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-black mb-3">Menus Sales & Obsolètes</h3>
+                        <p class="text-gray-600 leading-relaxed">Une carte papier coûte cher à imprimer, s'abîme vite et
+                            ne peut pas promouvoir le plat du jour ou masquer une rupture de stock instantanément.</p>
+                    </div>
+                    <!-- Problem Card 3 -->
+                    <div
+                        class="bg-white border-2 border-primary p-6 rounded-2xl hover:border-black transition-all duration-300 group animate-fade-in-up animate-delay-300 shadow-lg hover:shadow-xl">
+                        <div
+                            class="size-12 rounded-xl bg-primary/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-primary"
+                                style="font-size: 28px;">trending_down</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-black mb-3">Paiements & Vols</h3>
+                        <p class="text-gray-600 leading-relaxed">La gestion du cash est un stress quotidien. Erreurs de
+                            rendu de monnaie, "oublis" d'encaissement ou lenteur du TPE font fuir vos bénéfices.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Solution Section (Bento Grid) -->
+        <section class="py-8 px-6 md:px-10 bg-primary relative overflow-hidden">
+            <!-- Decorative background elements -->
+
+            <div class="max-w-6xl mx-auto relative z-10">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-6 gap-6">
+                    <div>
+                        <h2 class="text-3xl md:text-5xl font-bold mb-4 tracking-tight text-black">Une suite
+                            technologique unifiée
+                        </h2>
+                        <p class="text-black max-w-xl text-lg">Plus qu'un logiciel, un écosystème complet conçu pour
+                            la croissance de votre établissement.</p>
+                    </div>
+                    <a href="solutions.html"
+                        class="text-black hover:text-black font-semibold flex items-center gap-2 transition-colors">
+                        Voir toutes les fonctionnalités
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </a>
+                </div>
+                <!-- Row 1: Infinite Scroll Left to Right -->
+                <div class="infinite-scroll-container mb-6">
+                    <div class="infinite-scroll-track animate-scroll-ltr">
+                        <!-- Original Cards -->
+                        <!-- Large Feature: Rebranding (Col-8) -->
+                        <div
+                            class="w-[600px] flex-shrink-0 bg-white border border-gray-200 rounded-2xl p-6 md:p-8 relative overflow-hidden group">
+                            <div
+                                class="absolute right-0 top-0 w-2/3 h-full bg-gradient-to-l from-primary/10 to-transparent pointer-events-none">
+                            </div>
+
+                            <div class="relative z-20 h-full flex flex-col justify-between max-w-[55%]">
+                                <div class="mb-6">
+                                    <div
+                                        class="size-10 rounded-full bg-primary flex items-center justify-center mb-4 backdrop-blur-md">
+                                        <span class="material-symbols-outlined text-black">palette</span>
+                                    </div>
+                                    <h3 class="text-xl font-bold text-black mb-2">Votre Marque, Partout.</h3>
+                                    <p class="text-gray-600 max-w-sm">Ne soyez plus "juste un resto". Devenez une marque
+                                        forte avec une identité visuelle cohérente sur le web, les réseaux et dans
+                                        l'assiette.</p>
+                                </div>
+                                <div class="flex gap-2">
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-primary text-xs font-medium text-black border border-gray-200">Web</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-primary text-xs font-medium text-black border border-gray-200">Mobile</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-primary text-xs font-medium text-black border border-gray-200">Print</span>
+                                </div>
+                            </div>
+
+                            <!-- Image -->
+                            <div
+                                class="absolute right-0 top-0 w-[45%] h-full p-6 hidden md:flex items-center justify-center">
+                                <img src="assets/img/Identité Visuelle Unifiée.jpeg"
+                                    alt="Identité Visuelle Unifiée - Branding complet et cohérent"
+                                    class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-500">
+                            </div>
+                        </div>
+
+                        <!-- Medium Feature: Interactive Menu (Col-4) -->
+                        <div
+                            class="w-[380px] flex-shrink-0 bg-white shadow-sm border border-gray-200 rounded-2xl p-6 flex flex-col justify-between group overflow-hidden relative min-h-[300px]">
+
+                            <!-- Image -->
+                            <img src="assets/img/Carte Digitale Dynamique.png"
+                                alt="Carte Digitale Dynamique - Menu digital en temps réel"
+                                class="w-full h-40 object-cover rounded-xl mb-4 group-hover:scale-105 transition-transform duration-300">
+
+                            <div class="relative z-20 mt-auto">
+                                <div
+                                    class="size-10 rounded-full bg-primary flex items-center justify-center mb-4 backdrop-blur-md shadow-lg">
+                                    <span class="material-symbols-outlined text-black">restaurant</span>
+                                </div>
+                                <h3 class="text-lg font-bold text-black mb-2">Modifiez votre carte en 1 clic</h3>
+                                <p class="text-gray-600 text-sm">Prix, photos, stocks... Tout se met à jour
+                                    instantanément. Fini les ratures et les "désolé il n'y en a plus".</p>
+                            </div>
+                        </div>
+
+                        <!-- Duplicated Cards for Seamless Loop -->
+                        <!-- Large Feature: Rebranding (Duplicate) -->
+                        <div
+                            class="w-[600px] flex-shrink-0 bg-white border border-gray-200 rounded-2xl p-6 md:p-8 relative overflow-hidden group">
+                            <div
+                                class="absolute right-0 top-0 w-2/3 h-full bg-gradient-to-l from-primary/10 to-transparent pointer-events-none">
+                            </div>
+
+                            <div class="relative z-20 h-full flex flex-col justify-between max-w-[55%]">
+                                <div class="mb-6">
+                                    <div
+                                        class="size-10 rounded-full bg-primary flex items-center justify-center mb-4 backdrop-blur-md">
+                                        <span class="material-symbols-outlined text-black">palette</span>
+                                    </div>
+                                    <h3 class="text-xl font-bold text-black mb-2">Votre Marque, Partout.</h3>
+                                    <p class="text-gray-600 max-w-sm">Ne soyez plus "juste un resto". Devenez une marque
+                                        forte avec une identité visuelle cohérente sur le web, les réseaux et dans
+                                        l'assiette.</p>
+                                </div>
+                                <div class="flex gap-2">
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-primary text-xs font-medium text-black border border-gray-200">Web</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-primary text-xs font-medium text-black border border-gray-200">Mobile</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-primary text-xs font-medium text-black border border-gray-200">Print</span>
+                                </div>
+                            </div>
+
+                            <div
+                                class="absolute right-0 top-0 w-[45%] h-full p-6 hidden md:flex items-center justify-center">
+                                <img src="assets/img/Identité Visuelle Unifiée.jpeg"
+                                    alt="Identité Visuelle Unifiée - Branding complet et cohérent"
+                                    class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-300">
+                            </div>
+                        </div>
+
+                        <!-- Medium Feature: Interactive Menu (Duplicate) -->
+                        <div
+                            class="w-[380px] flex-shrink-0 bg-white shadow-sm border border-gray-200 rounded-2xl p-6 flex flex-col justify-between group overflow-hidden relative min-h-[300px]">
+
+                            <!-- Image -->
+                            <img src="assets/img/Carte Digitale Dynamique.png"
+                                alt="Carte Digitale Dynamique - Menu digital en temps réel"
+                                class="w-full h-40 object-cover rounded-xl mb-4 group-hover:scale-105 transition-transform duration-300">
+
+                            <div class="relative z-20 mt-auto">
+                                <div
+                                    class="size-10 rounded-full bg-primary flex items-center justify-center mb-4 backdrop-blur-md shadow-lg">
+                                    <span class="material-symbols-outlined text-black">restaurant</span>
+                                </div>
+                                <h3 class="text-lg font-bold text-black mb-2">Modifiez votre carte en 1 clic</h3>
+                                <p class="text-gray-600 text-sm">Prix, photos, stocks... Tout se met à jour
+                                    instantanément. Fini les ratures et les "désolé il n'y en a plus".</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2: Infinite Scroll Right to Left -->
+                <div class="infinite-scroll-container">
+                    <div class="infinite-scroll-track animate-scroll-rtl">
+                        <!-- Original Cards -->
+                        <!-- 1. AI Concierge -->
+                        <div
+                            class="w-[320px] flex-shrink-0 bg-white shadow-sm border border-gray-200 rounded-2xl p-6 relative overflow-hidden group flex flex-col min-h-[280px]">
+                            <div
+                                class="absolute -top-10 -right-10 w-32 h-32 bg-primary/10 blur-[50px] pointer-events-none">
+                            </div>
+
+                            <!-- Image -->
+                            <img src="assets/img/Concierge IA.png" alt="Concierge IA - Réservations et réponses 24/7"
+                                class="w-full h-32 object-cover rounded-xl mb-4 group-hover:scale-105 transition-transform duration-300">
+
+                            <div
+                                class="size-10 rounded-full bg-primary/10 border border-gray-200 flex items-center justify-center mb-auto">
+                                <span class="material-symbols-outlined text-primary">smart_toy</span>
+                            </div>
+                            <div class="mt-4">
+                                <h3 class="text-lg font-bold text-black mb-2">Concierge IA</h3>
+                                <p class="text-gray-600 text-sm leading-relaxed">Il répond aux clients, prend les
+                                    réservations et gère les commandes 24/7. Ne ratez plus jamais un client.</p>
+                            </div>
+                        </div>
+
+                        <!-- 2. Analytics Main Info -->
+                        <div
+                            class="w-[550px] flex-shrink-0 bg-white shadow-sm border border-gray-200 rounded-2xl p-6 md:p-8 flex flex-col justify-center relative overflow-hidden">
+                            <div
+                                class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-primary/10 to-transparent pointer-events-none">
+                            </div>
+                            <div class="relative z-10">
+                                <div class="flex items-center gap-4 mb-4">
+                                    <div
+                                        class="size-10 rounded-full bg-primary/10 border border-gray-200 flex items-center justify-center">
+                                        <span class="material-symbols-outlined text-primary">insights</span>
+                                    </div>
+                                    <h3 class="text-xl font-bold text-black">Pilotez vos revenus</h3>
+                                </div>
+
+                                <p class="text-gray-600 mb-6 text-sm md:text-base">Arrêtez de naviguer à vue. Sachez
+                                    exactement ce qui se vend, quel serveur performe le mieux et où part votre argent.
+                                </p>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div class="flex items-center gap-2 text-sm text-gray-600">
+                                        <span
+                                            class="material-symbols-outlined text-primary text-base">check_circle</span>
+                                        Rapports quotidiens
+                                    </div>
+                                    <div class="flex items-center gap-2 text-sm text-gray-600">
+                                        <span
+                                            class="material-symbols-outlined text-primary text-base">check_circle</span>
+                                        Prédiction de stocks
+                                    </div>
+                                    <div class="flex items-center gap-2 text-sm text-gray-600">
+                                        <span
+                                            class="material-symbols-outlined text-primary text-base">check_circle</span>
+                                        Satisfaction client
+                                    </div>
+                                </div>
+
+                                <!-- Analytics Chart -->
+                                <div class="mt-6">
+                                    <img src="assets/img/Pilotage par la Donnée - Chart Section.png"
+                                        alt="Analytics Charts - Pilotage par la Données"
+                                        class="w-full h-auto rounded-xl opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. Analytics Visual Module -->
+                        <div
+                            class="w-[280px] flex-shrink-0 bg-white rounded-2xl border border-gray-200 p-4 flex flex-col justify-center items-center relative overflow-hidden group min-h-[280px]">
+                            <img src="assets/img/Pilotage par la Donnée - Chart Section.png"
+                                alt="Visualisation Data - Analytics"
+                                class="w-full h-auto rounded-xl group-hover:scale-105 transition-transform duration-300">
+                        </div>
+
+                        <!-- Duplicated Cards for Seamless Loop -->
+                        <!-- 1. AI Concierge (Duplicate) -->
+                        <div
+                            class="w-[320px] flex-shrink-0 bg-white shadow-sm border border-gray-200 rounded-2xl p-6 relative overflow-hidden group flex flex-col min-h-[280px]">
+                            <div
+                                class="absolute -top-10 -right-10 w-32 h-32 bg-primary/10 blur-[50px] pointer-events-none">
+                            </div>
+
+                            <!-- Image -->
+                            <img src="assets/img/Concierge IA.png" alt="Concierge IA - Réservations et réponses 24/7"
+                                class="w-full h-32 object-cover rounded-xl mb-4 group-hover:scale-105 transition-transform duration-300">
+
+                            <div
+                                class="size-10 rounded-full bg-primary/10 border border-gray-200 flex items-center justify-center mb-auto">
+                                <span class="material-symbols-outlined text-primary">smart_toy</span>
+                            </div>
+                            <div class="mt-4">
+                                <h3 class="text-lg font-bold text-black mb-2">Concierge IA</h3>
+                                <p class="text-gray-600 text-sm leading-relaxed">Il répond aux clients, prend les
+                                    réservations et gère les commandes 24/7. Ne ratez plus jamais un client.</p>
+                            </div>
+                        </div>
+
+                        <!-- 2. Analytics Main Info (Duplicate) -->
+                        <div
+                            class="w-[550px] flex-shrink-0 bg-white shadow-sm border border-gray-200 rounded-2xl p-6 md:p-8 flex flex-col justify-center relative overflow-hidden">
+                            <div
+                                class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-primary/10 to-transparent pointer-events-none">
+                            </div>
+                            <div class="relative z-10">
+                                <div class="flex items-center gap-4 mb-4">
+                                    <div
+                                        class="size-10 rounded-full bg-primary/10 border border-gray-200 flex items-center justify-center">
+                                        <span class="material-symbols-outlined text-primary">insights</span>
+                                    </div>
+                                    <h3 class="text-xl font-bold text-black">Pilotez vos revenus</h3>
+                                </div>
+
+                                <p class="text-gray-600 mb-6 text-sm md:text-base">Arrêtez de naviguer à vue. Sachez
+                                    exactement ce qui se vend, quel serveur performe le mieux et où part votre argent.
+                                </p>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div class="flex items-center gap-2 text-sm text-gray-600">
+                                        <span
+                                            class="material-symbols-outlined text-primary text-base">check_circle</span>
+                                        Rapports quotidiens
+                                    </div>
+                                    <div class="flex items-center gap-2 text-sm text-gray-600">
+                                        <span
+                                            class="material-symbols-outlined text-primary text-base">check_circle</span>
+                                        Prédiction de stocks
+                                    </div>
+                                    <div class="flex items-center gap-2 text-sm text-gray-600">
+                                        <span
+                                            class="material-symbols-outlined text-primary text-base">check_circle</span>
+                                        Satisfaction client
+                                    </div>
+                                </div>
+
+                                <!-- Analytics Chart -->
+                                <div class="mt-6">
+                                    <img src="assets/img/Pilotage par la Donnée - Chart Section.png"
+                                        alt="Analytics Charts - Pilotage par la Données"
+                                        class="w-full h-auto rounded-xl opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. Analytics Visual Module (Duplicate) -->
+                        <div
+                            class="w-[280px] flex-shrink-0 bg-white rounded-2xl border border-gray-200 p-4 flex flex-col justify-center items-center relative overflow-hidden group min-h-[280px]">
+                            <img src="assets/img/Pilotage par la Donnée - Chart Section.png"
+                                alt="Visualisation Data - Analytics"
+                                class="w-full h-auto rounded-xl group-hover:scale-105 transition-transform duration-300">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+        <!-- ROI Calculator Section - NEW -->
+        <section class="py-16 px-6 md:px-10 bg-white relative overflow-hidden">
+            <div class="max-w-5xl mx-auto bg-black rounded-3xl p-8 md:p-12 shadow-2xl relative">
+                <!-- Decorative Glow -->
+                <div
+                    class="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[100px] pointer-events-none">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 relative z-10">
+                    <div>
+                        <span
+                            class="text-primary font-bold tracking-wider uppercase text-sm mb-2 block">Rentabilité</span>
+                        <h2 class="text-3xl md:text-4xl font-black text-white mb-6">Combien perdez-vous chaque mois sans
+                            MenuKR ?</h2>
+                        <p class="text-gray-400 mb-8">Découvrez le chiffre d'affaires caché qui dort dans votre
+                            restaurant. Simulation basée sur +15% de CA moyen constaté.</p>
+
+                        <!-- Sliders -->
+                        <div class="space-y-8">
+                            <div>
+                                <label class="flex justify-between text-white font-bold mb-4">
+                                    Nombre de couverts / jour
+                                    <span class="text-primary" id="couvertsValue">50</span>
+                                </label>
+                                <input type="range" min="10" max="500" value="50" step="10"
+                                    class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-primary hover:accent-primary-glow"
+                                    id="couvertsSlider">
+                            </div>
+
+                            <div>
+                                <label class="flex justify-between text-white font-bold mb-4">
+                                    Ticket moyen (FCFA)
+                                    <span class="text-primary" id="ticketValue">5 000 FCFA</span>
+                                </label>
+                                <input type="range" min="1000" max="20000" value="5000" step="500"
+                                    class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-primary hover:accent-primary-glow"
+                                    id="ticketSlider">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="flex flex-col justify-center items-center bg-gray-900/50 rounded-2xl p-8 border border-white/10 backdrop-blur-sm text-center">
+                        <p class="text-gray-400 text-sm font-medium uppercase tracking-widest mb-4">Votre potentiel
+                            inexploité</p>
+                        <div class="text-4xl md:text-5xl font-black text-primary mb-2" id="roiResult">+ 1 125 000 FCFA
+                        </div>
+                        <p class="text-white text-lg font-bold mb-8">par mois de revenus supplémentaires</p>
+
+                        <a href="#"
+                            class="w-full bg-primary hover:bg-primary-glow text-black font-bold py-4 rounded-xl transition-all duration-300 shadow-lg shadow-primary/20 hover:shadow-primary/40 flex items-center justify-center gap-2">
+                            Je veux récupérer ce CA
+                            <span class="material-symbols-outlined">payments</span>
+                        </a>
+                        <p class="text-xs text-gray-500 mt-4">* Basé sur une augmentation conservatrice de 15% grâce à
+                            la rapidité de service et l'upselling automatique.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Founder Story Section - NEW -->
+        <section class="py-16 px-6 md:px-10 bg-gray-50">
+            <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-12">
+                <div class="w-full md:w-1/3 relative">
+                    <div class="absolute inset-0 bg-primary/20 translate-x-4 translate-y-4 rounded-2xl"></div>
+                    <!-- Placeholder Img with Class for script to target if needed, but using a generic diverse business person from unsplash logic if available or local asset -->
+                    <img src="assets/img/founder.jpg"
+                        onerror="this.src='https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=800&auto=format&fit=crop'"
+                        alt="Welman GBAGUIDI - Fondateur MenuKR"
+                        class="relative z-10 rounded-2xl shadow-xl w-full h-auto object-cover grayscale hover:grayscale-0 transition-all duration-500">
+                </div>
+                <div class="w-full md:w-2/3">
+                    <span class="text-primary font-bold tracking-wider uppercase text-sm mb-2 block">L'équipe</span>
+                    <h2 class="text-3xl md:text-4xl font-black text-black mb-6">Conçu par des passionnés, pour des
+                        restaurateurs exigeants.</h2>
+                    <div class="prose prose-lg text-gray-600 mb-8">
+                        <p class="mb-4">"Nous savons ce que c'est que le 'coup de feu' de midi. Nous connaissons la
+                            frustration des erreurs de commande, des clients qui s'impatientent pour l'addition et des
+                            commissions abusives qui mangent vos marges.</p>
+                        <p class="mb-4">C'est pour cela que nous avons créé MenuKR. Nous ne sommes pas une
+                            multinationale déconnectée. Nous sommes une équipe basée ici, au Bénin, avec une mission
+                            simple : redonner le pouvoir aux établissements locaux grâce à une technologie accessible,
+                            fiable et rentable."</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="h-px bg-gray-300 w-12"></div>
+                        <div>
+                            <p class="font-bold text-black text-lg">Welman GBAGUIDI</p>
+                            <p class="text-sm text-gray-500">Fondateur de MenuKR</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section class="py-10 px-6 md:px-10 relative overflow-hidden">
+            <!-- Background Grid -->
+            <div class="absolute inset-0 z-0 opacity-10"
+                style="background-image: linear-gradient(#ffbc0d 1px, transparent 1px), linear-gradient(90deg, #ffbc0d 1px, transparent 1px); background-size: 40px 40px;">
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-background-dark via-transparent to-background-dark z-0">
+            </div>
+            <div class="max-w-4xl mx-auto relative z-10 text-center">
+                <h2 class="text-3xl md:text-5xl font-black mb-6 tracking-tight">Prêt à réinventer votre service ?</h2>
+                <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">Rejoignez les 500+ restaurateurs qui utilisent
+                    MenuKR pour offrir une expérience inoubliable.</p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#"
+                        class="bg-primary hover:bg-white text-black text-base font-bold px-8 py-4 rounded-xl transition-all duration-300 shadow-lg shadow-primary/20 hover:shadow-white/20 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-xl">restaurant</span>
+                        Visiter le site démo
+                    </a>
+                    <a href="contact.html"
+                        class="w-full sm:w-auto bg-transparent border border-gray-300 text-black hover:bg-primary text-base font-bold px-8 py-4 rounded-xl transition-all duration-300">
+                        Contacter les ventes
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section - Infinite Scroll -->
+        <section class="py-8 px-6 md:px-10 bg-black overflow-hidden">
+            <div class="max-w-6xl mx-auto mb-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-3 text-white">Ils nous font confiance</h2>
+                <p class="text-gray-400 text-center max-w-2xl mx-auto">Rejoignez les restaurateurs qui ont transformé
+                    leur activité avec MenuKR</p>
+            </div>
+
+            <!-- Testimonials Infinite Scroll Track -->
+            <div class="infinite-scroll-container">
+                <div class="infinite-scroll-track animate-scroll-ltr">
+                    <!-- Original Testimonials -->
+                    <!-- Testimonial 1 -->
+                    <div class="w-[400px] flex-shrink-0 bg-gray-50 border border-gray-200 rounded-2xl p-6 shadow-sm">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="size-12 rounded-full bg-primary flex items-center justify-center font-bold text-black">
+                                JD
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-black">Jean Dupont</h4>
+                                <p class="text-sm text-gray-600">Restaurant Le Petit Paris</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-1 mb-3">
+                            <span class="text-primary">★</span>
+                            <span class="text-primary">★</span>
+                            <span class="text-primary">★</span>
+                            <span class="text-primary">★</span>
+                            <span class="text-primary">★</span>
+                        </div>
+                        <p class="text-gray-700 text-sm leading-relaxed">"Avant, c'était la panique en cuisine à chaque
+                            coup de feu. Avec MenuKR, tout est fluide. On sert 20% de tables en plus chaque midi sans
+                            courir."</p>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="w-[400px] flex-shrink-0 bg-gray-50 border border-gray-200 rounded-2xl p-6 shadow-sm">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="size-12 rounded-full bg-primary flex items-center justify-center font-bold text-black">
+                                SK
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-black">Sarah Koné</h4>
+                                <p class="text-sm text-gray-600">Café Saveurs d'Afrique</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-1 mb-3">
+                            <span class="text-primary">★</span>
+                            <span class="text-primary">★</span>
+                            <span class="text-primary">★</span>
+                            <span class="text-primary">★</span>
+                            <span class="text-primary">★</span>
+                        </div>
+                        <p class="text-gray-700 text-sm leading-relaxed">"Je ratais des appels clients pendant le
+                            service. L'IA de MenuKR prend les réservations toute seule sur WhatsApp. C'est comme avoir
+                            une secrétaire gratuite 24/7."</p>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div class="w-[400px] flex-shrink-0 bg-gray-50 border border-gray-200 rounded-2xl p-6 shadow-sm">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="size-12 rounded-full bg-primary flex items-center justify-center font-bold text-black">
+                                MA
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-black">Marc Assogba</h4>
+                                <p class="text-sm text-gray-600">Brasserie La Jonction</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-1 mb-3">
+                            <span class="text-primary">★</span>
+                            <span class="text-primary">★</span>
+                            <span class="text-primary">★</span>
+                            <span class="text-primary">★</span>
+                            <span class="text-gray-300">★</span>
+                        </div>
+                        <p class="text-gray-700 text-sm leading-relaxed">"Je pensais perdre de l'argent mais je ne
+                            savais pas où. Les analytics m'ont montré qu'un plat me coûtait trop cher. J'ai ajusté le
+                            prix et doublé ma marge."</p>
+                    </div>
+
+                    <!-- Testimonial 4 -->
+                    <div class="w-[400px] flex-shrink-0 bg-gray-50 border border-gray-200 rounded-2xl p-6 shadow-sm">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="size-12 rounded-full bg-primary flex items-center justify-center font-bold text-black">
+                                FT
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-black">Fatima Traoré</h4>
+                                <p class="text-sm text-gray-600">Restaurant Chez Faty</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-1 mb-3">
+                            <span class="text-primary">★</span>
+                            <span class="text-primary">★</span>
+                            <span class="text-primary">★</span>
+                            <span class="text-primary">★</span>
+                            <span class="text-primary">★</span>
+                        </div>
+                        <p class="text-gray-700 text-sm leading-relaxed">"Notre identité visuelle n'a jamais été aussi
+                            cohérente. MenuKR nous a donné une image vraiment professionnelle."</p>
+                    </div>
+
+                    <!-- Duplicated Testimonials for Seamless Loop -->
+                    <!-- Testimonial 1 (Duplicate) -->
+                    <div class="w-[400px] flex-shrink-0 bg-gray-50 border border-gray-200 rounded-2xl p-6 shadow-sm">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="size-12 rounded-full bg-primary flex items-center justify-center font-bold text-black">
+                                JD
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-black">Jean Dupont</h4>
+                                <p class="text-sm text-gray-600">Restaurant Le Petit Paris</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-1 mb-3">
+                            <span class="text-primary">★</span>
+                            <span class="text-primary">★</span>
+                            <span class="text-primary">★</span>
+                            <span class="text-primary">★</span>
+                            <span class="text-primary">★</span>
+                        </div>
+                        <p class="text-gray-700 text-sm leading-relaxed">"Avant, c'était la panique en cuisine à chaque
+                            coup de feu. Avec MenuKR, tout est fluide. On sert 20% de tables en plus chaque midi sans
+                            courir."</p>
+                    </div>
+
+                    <!-- Testimonial 2 (Duplicate) -->
+                    <div class="w-[400px] flex-shrink-0 bg-gray-50 border border-gray-200 rounded-2xl p-6 shadow-sm">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="size-12 rounded-full bg-primary flex items-center justify-center font-bold text-black">
+                                SK
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-black">Sarah Koné</h4>
+                                <p class="text-sm text-gray-600">Café Saveurs d'Afrique</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-1 mb-3">
+                            <span class="text-primary">★</span>
+                            <span class="text-primary">★</span>
+                            <span class="text-primary">★</span>
+                            <span class="text-primary">★</span>
+                            <span class="text-primary">★</span>
+                        </div>
+                        <p class="text-gray-700 text-sm leading-relaxed">"Je ratais des appels clients pendant le
+                            service. L'IA de MenuKR prend les réservations toute seule sur WhatsApp. C'est comme avoir
+                            une secrétaire gratuite 24/7."</p>
+                    </div>
+
+                    <!-- Testimonial 3 (Duplicate) -->
+                    <div class="w-[400px] flex-shrink-0 bg-gray-50 border border-gray-200 rounded-2xl p-6 shadow-sm">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="size-12 rounded-full bg-primary flex items-center justify-center font-bold text-black">
+                                MA
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-black">Marc Assogba</h4>
+                                <p class="text-sm text-gray-600">Brasserie La Jonction</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-1 mb-3">
+                            <span class="text-primary">★</span>
+                            <span class="text-primary">★</span>
+                            <span class="text-primary">★</span>
+                            <span class="text-primary">★</span>
+                            <span class="text-gray-300">★</span>
+                        </div>
+                        <p class="text-gray-700 text-sm leading-relaxed">"Je pensais perdre de l'argent mais je ne
+                            savais pas où. Les analytics m'ont montré qu'un plat me coûtait trop cher. J'ai ajusté le
+                            prix et doublé ma marge."</p>
+                    </div>
+
+                    <!-- Testimonial 4 (Duplicate) -->
+                    <div class="w-[400px] flex-shrink-0 bg-gray-50 border border-gray-200 rounded-2xl p-6 shadow-sm">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="size-12 rounded-full bg-primary flex items-center justify-center font-bold text-black">
+                                FT
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-black">Fatima Traoré</h4>
+                                <p class="text-sm text-gray-600">Restaurant Chez Faty</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-1 mb-3">
+                            <span class="text-primary">★</span>
+                            <span class="text-primary">★</span>
+                            <span class="text-primary">★</span>
+                            <span class="text-primary">★</span>
+                            <span class="text-primary">★</span>
+                        </div>
+                        <p class="text-gray-700 text-sm leading-relaxed">"Mes clients me disent souvent que mon site
+                            fait 'très pro'. Ça nous a permis d'attirer une clientèle plus haut de gamme qui dépense
+                            plus."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="border-t border-gray-200 bg-primary pt-12 pb-6 px-6 md:px-10 relative overflow-hidden" id="footer">
+            <!-- Interactive Glow -->
+            <div class="footer-glow" id="footerGlow"></div>
+            <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-5 mb-6">
+                <div class="col-span-2 lg:col-span-2 pr-8">
+                    <div class="flex items-center mb-6">
+                        <span class="text-xl font-black text-black">MenuKR</span>
+                    </div>
+                    <p class="text-black text-sm leading-relaxed mb-6 max-w-xs">
+                        La plateforme tout-en-un pour les restaurateurs ambitieux. Design, gestion et intelligence
+                        artificielle au service de votre passion.
+                    </p>
+                    <div class="flex gap-4">
+                        <a class="text-black hover:text-black transition-colors" href="#"><span
+                                class="material-symbols-outlined">dataset</span></a>
+                        <!-- generic social icon placeholder -->
+                        <a class="text-black hover:text-black transition-colors" href="#"><span
+                                class="material-symbols-outlined">public</span></a>
+                        <a class="text-black hover:text-black transition-colors" href="#"><span
+                                class="material-symbols-outlined">alternate_email</span></a>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <h4 class="font-semibold text-black mb-4">Produit</h4>
+                    <ul class="space-y-2">
+                        <li><a href="solutions.html"
+                                class="text-sm text-black hover:text-black transition-colors">Solutions</a></li>
+                        <li><a href="tarifs.html"
+                                class="text-sm text-black hover:text-black transition-colors">Tarifs</a></li>
+                        <li><a href="#" class="text-sm text-black hover:text-black transition-colors">Démo</a>
+                        </li>
+                        <li><a href="ressources.html"
+                                class="text-sm text-black hover:text-black transition-colors">Ressources</a></li>
+                    </ul>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <h4 class="font-bold text-black">Ressources</h4>
+                    <a class="text-black hover:text-black text-sm transition-colors" href="blog.html">Blog</a>
+                    <a class="text-black hover:text-black text-sm transition-colors"
+                        href="ressources.html">Tutoriels</a>
+                    <a class="text-black hover:text-black text-sm transition-colors"
+                        href="ressources.html">Communauté</a>
+                    <a class="text-black hover:text-black text-sm transition-colors" href="ressources.html">Aide</a>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <h4 class="font-bold text-black">Légal</h4>
+                    <a class="text-black hover:text-black text-sm transition-colors" href="legal.html">Mentions
+                        légales</a>
+                    <a class="text-black hover:text-black text-sm transition-colors"
+                        href="confidentialite.html">Confidentialité</a>
+                    <a class="text-black hover:text-black text-sm transition-colors" href="cgu.html">CGU</a>
+                    <a class="text-black hover:text-black text-sm transition-colors" href="cookies.html">Cookies</a>
+                </div>
+            </div>
+            <div
+                class="max-w-6xl mx-auto border-t border-gray-100 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-black text-xs">© 2024 MenuKR Inc. Tous droits réservés.</p>
+                <div class="flex gap-6 items-center">
+                    <div class="flex items-center gap-2">
+                        <span class="h-2 w-2 rounded-full bg-green-500"></span>
+                        <span class="text-black text-xs">Systèmes opérationnels</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script src="assets/js/script.js"></script>
+    <script>
+        // ROI Calculator Logic
+        document.addEventListener('DOMContentLoaded', function () {
+            const couvertsSlider = document.getElementById('couvertsSlider');
+            const ticketSlider = document.getElementById('ticketSlider');
+            const couvertsValue = document.getElementById('couvertsValue');
+            const ticketValue = document.getElementById('ticketValue');
+            const roiResult = document.getElementById('roiResult');
+
+            function formatCurrency(num) {
+                return new Intl.NumberFormat('fr-FR').format(num) + ' FCFA';
+            }
+
+            function calculateROI() {
+                const couverts = parseInt(couvertsSlider.value);
+                const ticket = parseInt(ticketSlider.value);
+
+                // Update display values
+                couvertsValue.textContent = couverts;
+                ticketValue.textContent = formatCurrency(ticket);
+
+                // Calculation: (Couverts * Ticket * 30 days) * 0.15 increase
+                const monthlyRevenue = couverts * ticket * 30;
+                const additionalRevenue = monthlyRevenue * 0.15;
+
+                // Animate result change
+                roiResult.textContent = "+ " + formatCurrency(Math.round(additionalRevenue));
+            }
+
+            if (couvertsSlider && ticketSlider) {
+                couvertsSlider.addEventListener('input', calculateROI);
+                ticketSlider.addEventListener('input', calculateROI);
+                // Initial calc
+                calculateROI();
+            }
+        });
+    </script>
+
+    <!-- Cookie Consent Banner -->
+    <div id="cookieConsent"
+        class="fixed bottom-0 left-0 right-0 z-50 transform translate-y-0 transition-transform duration-300 hidden">
+        <div class="bg-black border-t-4 border-primary shadow-2xl">
+            <div class="max-w-6xl mx-auto px-6 md:px-10 py-4">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                    <!-- Cookie Message -->
+                    <div class="flex items-center gap-4 flex-1">
+                        <span class="material-symbols-outlined text-primary text-3xl flex-shrink-0">cookie</span>
+                        <div>
+                            <p class="text-white font-medium mb-1">🍪 Nous utilisons des cookies</p>
+                            <p class="text-gray-400 text-sm">Ce site utilise des cookies pour améliorer votre
+                                expérience. En continuant, vous acceptez notre <a href="cookies.html"
+                                    class="text-primary hover:underline">politique de cookies</a>.</p>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex gap-3 flex-shrink-0">
+                        <button id="rejectCookies"
+                            class="px-6 md:px-10 py-2.5 bg-gray-800 text-white rounded-lg hover:bg-gray-700 transition-colors duration-300 font-medium text-sm">
+                            Refuser
+                        </button>
+                        <button id="acceptCookies"
+                            class="px-6 md:px-10 py-2.5 bg-primary text-black rounded-lg hover:bg-yellow-400 transition-colors duration-300 font-bold text-sm shadow-lg">
+                            Accepter
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Widget -->
+    <div id="chatbotWidget" class="fixed bottom-6 right-6 z-40">
+        <!-- Chat Bubble Container -->
+        <div id="chatBubble"
+            class="absolute bottom-20 right-0 w-[380px] bg-white rounded-2xl shadow-2xl border-2 border-gray-200 overflow-hidden transform scale-0 origin-bottom-right transition-transform duration-300 opacity-0">
+            <!-- Chat Header -->
+            <div class="bg-primary p-4 flex items-center justify-between border-b-2 border-black">
+                <div class="flex items-center gap-3">
+                    <div class="size-10 bg-black rounded-full flex items-center justify-center">
+                        <span class="material-symbols-outlined text-primary text-xl">support_agent</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-black">MenuKR Assistant</h3>
+                        <p class="text-xs text-black/70">En ligne • Réponse instantanée</p>
+                    </div>
+                </div>
+                <button id="closeChatBtn"
+                    class="size-8 rounded-full hover:bg-black/10 flex items-center justify-center transition-colors">
+                    <span class="material-symbols-outlined text-black">close</span>
+                </button>
+            </div>
+
+            <!-- Chat Messages -->
+            <div id="chatMessages" class="h-[400px] overflow-y-auto p-4 bg-gray-50">
+                <!-- Welcome Message -->
+                <div class="flex gap-3 mb-4">
+                    <div class="size-8 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
+                        <span class="material-symbols-outlined text-black text-sm">smart_toy</span>
+                    </div>
+                    <div class="bg-white rounded-2xl rounded-tl-none p-3 shadow-sm max-w-[280px]">
+                        <p class="text-sm text-gray-800">
+                            👋 Bonjour! Je suis l'assistant virtuel MenuKR. Comment puis-je vous aider aujourd'hui?
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Quick Questions -->
+                <div class="mb-4">
+                    <p class="text-xs text-gray-500 mb-2 px-2">Questions fréquentes :</p>
+                    <div class="flex flex-col gap-2">
+                        <button
+                            class="faq-btn text-left px-4 py-2.5 bg-white hover:bg-primary/10 rounded-xl text-sm text-gray-700 hover:text-black transition-colors border border-gray-200 hover:border-primary"
+                            data-question="Quels sont vos tarifs?">
+                            💰 Quels sont vos tarifs?
+                        </button>
+                        <button
+                            class="faq-btn text-left px-4 py-2.5 bg-white hover:bg-primary/10 rounded-xl text-sm text-gray-700 hover:text-black transition-colors border border-gray-200 hover:border-primary"
+                            data-question="Comment fonctionne MenuKR?">
+                            🤔 Comment fonctionne MenuKR?
+                        </button>
+                        <button
+                            class="faq-btn text-left px-4 py-2.5 bg-white hover:bg-primary/10 rounded-xl text-sm text-gray-700 hover:text-black transition-colors border border-gray-200 hover:border-primary"
+                            data-question="Puis-je avoir une démo?">
+                            🎯 Puis-je avoir une démo?
+                        </button>
+                        <button
+                            class="faq-btn text-left px-4 py-2.5 bg-white hover:bg-primary/10 rounded-xl text-sm text-gray-700 hover:text-black transition-colors border border-gray-200 hover:border-primary"
+                            data-question="Contact support">
+                            📞 Contacter le support
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Input -->
+            <div class="p-4 bg-white border-t-2 border-gray-200">
+                <div class="flex gap-2">
+                    <input type="text" id="chatInput" placeholder="Posez votre question..."
+                        class="flex-1 px-4 py-2.5 bg-gray-50 rounded-xl text-sm border border-gray-200 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+                    <button id="sendChatBtn"
+                        class="size-10 bg-primary hover:bg-yellow-400 rounded-xl flex items-center justify-center transition-colors shadow-lg">
+                        <span class="material-symbols-outlined text-black">send</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chatbot Button with White Border -->
+        <button id="chatbotButton"
+            class="group relative size-16 bg-primary rounded-full shadow-2xl hover:scale-110 transition-all duration-300 flex items-center justify-center animate-pulse hover:animate-none border-4 border-white">
+            <!-- Glow Effect -->
+            <div
+                class="absolute inset-0 bg-primary rounded-full blur-xl opacity-50 group-hover:opacity-75 transition-opacity">
+            </div>
+
+            <!-- Icon -->
+            <span
+                class="material-symbols-outlined text-black text-3xl relative z-10 group-hover:scale-110 transition-transform">
+                support_agent
+            </span>
+
+            <!-- Notification Badge -->
+            <span id="chatBadge"
+                class="absolute -top-1 -right-1 size-5 bg-red-500 rounded-full flex items-center justify-center text-white text-xs font-bold border-2 border-white">
+                1
+            </span>
+        </button>
+    </div>
+
+    <script>
+        // Cookie Consent Logic
+        document.addEventListener('DOMContentLoaded', function () {
+            const cookieConsent = document.getElementById('cookieConsent');
+            const acceptBtn = document.getElementById('acceptCookies');
+            const rejectBtn = document.getElementById('rejectCookies');
+
+            // Check if user has already made a choice
+            const cookieChoice = localStorage.getItem('cookieConsent');
+
+            if (!cookieChoice) {
+                // Show banner after 1 second
+                setTimeout(() => {
+                    cookieConsent.classList.remove('hidden');
+                }, 1000);
+            }
+
+            // Accept cookies
+            acceptBtn.addEventListener('click', function () {
+                localStorage.setItem('cookieConsent', 'accepted');
+                hideBanner();
+            });
+
+            // Reject cookies
+            rejectBtn.addEventListener('click', function () {
+                localStorage.setItem('cookieConsent', 'rejected');
+                hideBanner();
+            });
+
+            function hideBanner() {
+                cookieConsent.classList.add('translate-y-full');
+                setTimeout(() => {
+                    cookieConsent.classList.add('hidden');
+                }, 300);
+            }
+        });
+
+        // Chatbot Widget Logic
+        document.addEventListener('DOMContentLoaded', function () {
+            const chatbotButton = document.getElementById('chatbotButton');
+            const chatBubble = document.getElementById('chatBubble');
+            const closeChatBtn = document.getElementById('closeChatBtn');
+            const chatMessages = document.getElementById('chatMessages');
+            const chatInput = document.getElementById('chatInput');
+            const sendChatBtn = document.getElementById('sendChatBtn');
+            const chatBadge = document.getElementById('chatBadge');
+            const faqButtons = document.querySelectorAll('.faq-btn');
+
+            let isChatOpen = false;
+
+            // FAQ Responses
+            const responses = {
+                "Quels sont vos tarifs?": "💰 Nos tarifs commencent à partir de 29 000 FCFA/mois pour le pack complet incluant : Menu digital, Concierge IA, Analytics et Identité visuelle unifiée. Consultez notre page <a href='tarifs.html' class='text-primary underline'>Tarifs</a> pour plus de détails!",
+                "Comment fonctionne MenuKR?": "🚀 MenuKR est une plateforme tout-en-un pour digitaliser votre restaurant :\n\n✅ Menu digital dynamique\n✅ Concierge IA 24/7\n✅ Analytics en temps réel\n✅ Branding professionnel\n\nTout est géré depuis un tableau de bord unique. Simple et puissant!",
+                "Puis-je avoir une démo?": "🎯 Absolument! Nous serions ravis de vous montrer MenuKR en action. <a href="#" class='text-primary underline'>Réservez une démo gratuite</a> ou contactez-nous au +229 XX XX XX XX pour un appel immédiat!",
+                "Contact support": "📞 Notre équipe est disponible 24/7 :\n\n📧 Email: support@menukr.com\n📱 WhatsApp: +229 XX XX XX XX\n💬 Chat: Vous êtes déjà au bon endroit!\n\nComment pouvons-nous vous aider?"
+            };
+
+            // Toggle chat
+            chatbotButton.addEventListener('click', function () {
+                toggleChat();
+            });
+
+            closeChatBtn.addEventListener('click', function () {
+                toggleChat();
+            });
+
+            function toggleChat() {
+                isChatOpen = !isChatOpen;
+
+                if (isChatOpen) {
+                    chatBubble.classList.remove('scale-0', 'opacity-0');
+                    chatBubble.classList.add('scale-100', 'opacity-100');
+                    chatbotButton.classList.remove('animate-pulse');
+                    chatBadge.style.display = 'none';
+                } else {
+                    chatBubble.classList.add('scale-0', 'opacity-0');
+                    chatBubble.classList.remove('scale-100', 'opacity-100');
+                }
+            }
+
+            // Handle FAQ buttons
+            faqButtons.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const question = this.dataset.question;
+                    sendMessage(question, true);
+                });
+            });
+
+            // Handle send button
+            sendChatBtn.addEventListener('click', function () {
+                const message = chatInput.value.trim();
+                if (message) {
+                    sendMessage(message, true);
+                    chatInput.value = '';
+                }
+            });
+
+            // Handle Enter key
+            chatInput.addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') {
+                    sendChatBtn.click();
+                }
+            });
+
+            function sendMessage(message, isUser = true) {
+                // Add user message
+                if (isUser) {
+                    const userMsgDiv = document.createElement('div');
+                    userMsgDiv.className = 'flex gap-3 mb-4 justify-end';
+                    userMsgDiv.innerHTML = `
+                        <div class="bg-primary rounded-2xl rounded-tr-none p-3 shadow-sm max-w-[280px]">
+                            <p class="text-sm text-black">${message}</p>
+                        </div>
+                        <div class="size-8 bg-black rounded-full flex items-center justify-center flex-shrink-0">
+                            <span class="material-symbols-outlined text-primary text-sm">person</span>
+                        </div>
+                    `;
+                    chatMessages.appendChild(userMsgDiv);
+                }
+
+                // Scroll to bottom
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                // Show typing indicator
+                const typingDiv = document.createElement('div');
+                typingDiv.className = 'flex gap-3 mb-4';
+                typingDiv.id = 'typingIndicator';
+                typingDiv.innerHTML = `
+                    <div class="size-8 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
+                        <span class="material-symbols-outlined text-black text-sm">smart_toy</span>
+                    </div>
+                    <div class="bg-white rounded-2xl rounded-tl-none p-3 shadow-sm">
+                        <div class="flex gap-1">
+                            <div class="size-2 bg-gray-400 rounded-full animate-bounce"></div>
+                            <div class="size-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
+                            <div class="size-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                        </div>
+                    </div>
+                `;
+                chatMessages.appendChild(typingDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                // Simulate response delay
+                setTimeout(() => {
+                    document.getElementById('typingIndicator').remove();
+
+                    // Get response
+                    const response = responses[message] || "Merci pour votre message! Un membre de notre équipe vous répondra sous peu. Pour une assistance immédiate, appelez-nous au +229 XX XX XX XX. 😊";
+
+                    const botMsgDiv = document.createElement('div');
+                    botMsgDiv.className = 'flex gap-3 mb-4';
+                    botMsgDiv.innerHTML = `
+                        <div class="size-8 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
+                            <span class="material-symbols-outlined text-black text-sm">smart_toy</span>
+                        </div>
+                        <div class="bg-white rounded-2xl rounded-tl-none p-3 shadow-sm max-w-[280px]">
+                            <p class="text-sm text-gray-800" style="white-space: pre-line">${response}</p>
+                        </div>
+                    `;
+                    chatMessages.appendChild(botMsgDiv);
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 1500);
+            }
+        });
+    </script>
+
+</body>
+
+</html>

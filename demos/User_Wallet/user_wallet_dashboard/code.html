@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OneTap Bénin Dashboard</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0f8a6b",
+                        "primary-dark": "#0a5f4a",
+                        "accent": "#DF7C47",
+                        "background-light": "#f9fafb",
+                        "background-dark": "#1c1f22",
+                        "surface-light": "#FFFFFF",
+                        "surface-dark": "#2d3135",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"],
+                        "body": ["Manrope", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                    boxShadow: {
+                        "soft": "0 4px 20px -2px rgba(0, 0, 0, 0.05)",
+                        "glow": "0 0 15px rgba(15, 138, 107, 0.3)",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Pattern for the Card - Beninese Textile Inspired */
+        .benin-pattern {
+            background-color: #0f8a6b;
+            background-image: 
+                linear-gradient(135deg, #0a5f4a 25%, transparent 25%), 
+                linear-gradient(225deg, #0a5f4a 25%, transparent 25%), 
+                linear-gradient(45deg, #0a5f4a 25%, transparent 25%), 
+                linear-gradient(315deg, #0a5f4a 25%, transparent 25%);
+            background-position: 10px 0, 10px 0, 0 0, 0 0;
+            background-size: 20px 20px;
+            background-repeat: repeat;
+        }
+        
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#111816] dark:text-white antialiased selection:bg-primary selection:text-white">
+<!-- Mobile Container -->
+<div class="relative flex flex-col h-screen w-full max-w-md mx-auto bg-background-light dark:bg-background-dark overflow-hidden shadow-2xl border-x border-gray-100 dark:border-gray-800">
+<!-- Header -->
+<header class="flex items-center justify-between px-6 pt-6 pb-2 bg-transparent z-10">
+<div class="flex items-center gap-3">
+<div class="relative group">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 border-2 border-white dark:border-gray-700 shadow-sm cursor-pointer" data-alt="User profile picture of a young professional African man" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB0q1RuO8hz3Fkm31TuRVulvCOrEGlearnN2vpzDcLG-Vaj6xYGdbGJc41UzQ1sBvzPn6BhO78RrB1unjJp2SWeh1mMjbdx3ZGW-EArx5gvRu05o47ox1CkuR2Y8YTE4-JbZJ0L8OwH7wFY8Y_saOkwBCAog6MkG99b3P9RXODw2ZqXZyf19VRfDHdR00RWbLSAxYoDto9B2j5WWLIRe6J-DnmXdfD5sHm-rkkgbFzcc_lfkAXz_NAPalggiExtFs72uiXbzYZMCdc");'>
+</div>
+<div class="absolute bottom-0 right-0 size-3 bg-green-500 rounded-full border-2 border-white dark:border-background-dark"></div>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-medium text-gray-500 dark:text-gray-400 font-body">Hello, Koffi</span>
+<span class="text-sm font-bold text-gray-900 dark:text-white leading-tight">Good Morning</span>
+</div>
+</div>
+<button class="relative p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-800 dark:text-gray-200">
+<span class="material-symbols-outlined text-[24px]">notifications</span>
+<span class="absolute top-2 right-2 flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-accent"></span>
+</span>
+</button>
+</header>
+<!-- Main Scrollable Content -->
+<main class="flex-1 overflow-y-auto pb-24 hide-scrollbar">
+<!-- Balance Section -->
+<div class="px-6 pt-4 pb-2 text-center">
+<div class="flex items-center justify-center gap-2 mb-1 opacity-70">
+<span class="text-sm font-medium font-body text-gray-600 dark:text-gray-300">Total Balance</span>
+<button class="flex items-center justify-center text-gray-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</div>
+<h1 class="text-4xl font-bold text-gray-900 dark:text-white tracking-tight">24,500 <span class="text-lg align-top font-bold text-gray-500 dark:text-gray-400">FCFA</span></h1>
+</div>
+<!-- Digital Card -->
+<div class="px-5 mt-6 mb-8 relative group perspective-1000">
+<div class="relative w-full aspect-[1.65] rounded-2xl overflow-hidden shadow-glow transition-transform duration-500 transform group-hover:scale-[1.02]">
+<!-- Card Background Pattern -->
+<div class="absolute inset-0 benin-pattern opacity-95"></div>
+<div class="absolute inset-0 bg-gradient-to-br from-white/10 to-black/30"></div>
+<!-- Content -->
+<div class="relative h-full flex flex-col justify-between p-6 z-10">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-1">
+<span class="text-white/80 text-xs font-bold tracking-widest uppercase">OneTap Bénin</span>
+<div class="w-8 h-5 bg-yellow-400/90 rounded-sm flex items-center justify-center relative overflow-hidden shadow-sm">
+<div class="w-full h-[1px] bg-yellow-600/50"></div>
+</div>
+</div>
+<div class="flex items-center gap-1 bg-white/20 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
+<span class="material-symbols-outlined text-white text-[16px] animate-pulse">contactless</span>
+<span class="text-white text-xs font-bold">Tap to Pay</span>
+</div>
+</div>
+<div class="flex justify-between items-end">
+<div class="flex flex-col gap-1">
+<p class="text-white font-mono text-lg tracking-widest drop-shadow-md">•••• 4290</p>
+<p class="text-white/70 text-xs font-mono">Exp 12/26</p>
+</div>
+<button class="bg-white text-primary hover:bg-gray-50 active:scale-95 transition-all text-xs font-bold py-2.5 px-4 rounded-lg shadow-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">qr_code_2</span>
+                                Show QR
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Actions Grid -->
+<div class="px-6 mb-8">
+<div class="grid grid-cols-4 gap-3">
+<!-- Action 1 -->
+<button class="flex flex-col items-center gap-2 group">
+<div class="size-14 rounded-2xl bg-primary/10 dark:bg-primary/20 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300 shadow-sm border border-primary/5">
+<span class="material-symbols-outlined text-[28px]">qr_code_scanner</span>
+</div>
+<span class="text-xs font-semibold text-gray-700 dark:text-gray-300 font-body">Scan</span>
+</button>
+<!-- Action 2 -->
+<button class="flex flex-col items-center gap-2 group">
+<div class="size-14 rounded-2xl bg-primary/10 dark:bg-primary/20 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300 shadow-sm border border-primary/5">
+<span class="material-symbols-outlined text-[28px] -rotate-45">send</span>
+</div>
+<span class="text-xs font-semibold text-gray-700 dark:text-gray-300 font-body">Send</span>
+</button>
+<!-- Action 3 (Transport) -->
+<button class="flex flex-col items-center gap-2 group">
+<div class="size-14 rounded-2xl bg-primary/10 dark:bg-primary/20 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300 shadow-sm border border-primary/5">
+<span class="material-symbols-outlined text-[28px]">two_wheeler</span>
+</div>
+<span class="text-xs font-semibold text-gray-700 dark:text-gray-300 font-body">Zémidjan</span>
+</button>
+<!-- Action 4 (Top Up) -->
+<button class="flex flex-col items-center gap-2 group">
+<div class="size-14 rounded-2xl bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-gray-800 dark:text-white group-hover:bg-gray-200 dark:group-hover:bg-gray-700 transition-all duration-300 shadow-sm">
+<span class="material-symbols-outlined text-[28px]">add</span>
+</div>
+<span class="text-xs font-semibold text-gray-700 dark:text-gray-300 font-body">Top-Up</span>
+</button>
+</div>
+</div>
+<!-- Recent Activity List -->
+<div class="px-6">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold text-gray-900 dark:text-white">Recent Activity</h3>
+<a class="text-sm font-bold text-primary hover:text-primary-dark font-body" href="#">See All</a>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Transaction 1: Zémidjan -->
+<div class="flex items-center justify-between p-4 rounded-xl bg-surface-light dark:bg-surface-dark border border-gray-100 dark:border-gray-800 shadow-soft">
+<div class="flex items-center gap-4">
+<div class="size-10 rounded-full bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center text-orange-600 dark:text-orange-400">
+<span class="material-symbols-outlined text-[20px]">two_wheeler</span>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-gray-900 dark:text-white">Zémidjan Ride</span>
+<span class="text-xs text-gray-500 dark:text-gray-400 font-body">Today, 08:30 AM</span>
+</div>
+</div>
+<span class="text-sm font-bold text-red-500 font-body">-500 F</span>
+</div>
+<!-- Transaction 2: Pharmacy -->
+<div class="flex items-center justify-between p-4 rounded-xl bg-surface-light dark:bg-surface-dark border border-gray-100 dark:border-gray-800 shadow-soft">
+<div class="flex items-center gap-4">
+<div class="size-10 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 dark:text-blue-400">
+<span class="material-symbols-outlined text-[20px]">vaccines</span>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-gray-900 dark:text-white">Pharmacy Godomey</span>
+<span class="text-xs text-gray-500 dark:text-gray-400 font-body">Yesterday, 14:15 PM</span>
+</div>
+</div>
+<span class="text-sm font-bold text-red-500 font-body">-3,200 F</span>
+</div>
+<!-- Transaction 3: Supermarket -->
+<div class="flex items-center justify-between p-4 rounded-xl bg-surface-light dark:bg-surface-dark border border-gray-100 dark:border-gray-800 shadow-soft">
+<div class="flex items-center gap-4">
+<div class="size-10 rounded-full bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center text-purple-600 dark:text-purple-400">
+<span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-gray-900 dark:text-white">Erevan Supermarket</span>
+<span class="text-xs text-gray-500 dark:text-gray-400 font-body">24 Oct, 18:45 PM</span>
+</div>
+</div>
+<span class="text-sm font-bold text-gray-900 dark:text-white font-body">-15,000 F</span>
+</div>
+<!-- Transaction 4: Top Up -->
+<div class="flex items-center justify-between p-4 rounded-xl bg-surface-light dark:bg-surface-dark border border-gray-100 dark:border-gray-800 shadow-soft">
+<div class="flex items-center gap-4">
+<div class="size-10 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-600 dark:text-green-400">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-gray-900 dark:text-white">Mobile Money Top-up</span>
+<span class="text-xs text-gray-500 dark:text-gray-400 font-body">24 Oct, 09:00 AM</span>
+</div>
+</div>
+<span class="text-sm font-bold text-primary font-body">+20,000 F</span>
+</div>
+</div>
+</div>
+<!-- Safe Area Spacer -->
+<div class="h-8"></div>
+</main>
+<!-- Bottom Navigation -->
+<nav class="absolute bottom-0 w-full bg-white dark:bg-background-dark border-t border-gray-100 dark:border-gray-800 pb-safe pt-2 px-6 z-20">
+<div class="flex items-center justify-between h-16">
+<a class="flex flex-col items-center gap-1 text-primary w-16 group" href="#">
+<span class="material-symbols-outlined text-[26px] group-hover:scale-110 transition-transform">home</span>
+<span class="text-[10px] font-bold font-body">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-400 dark:text-gray-500 hover:text-gray-800 dark:hover:text-gray-200 transition-colors w-16 group" href="#">
+<span class="material-symbols-outlined text-[26px] group-hover:scale-110 transition-transform">account_balance_wallet</span>
+<span class="text-[10px] font-medium font-body">Wallet</span>
+</a>
+<div class="relative -top-6">
+<button class="size-14 bg-primary rounded-full shadow-lg shadow-primary/30 flex items-center justify-center text-white hover:bg-primary-dark transition-colors transform hover:scale-105 active:scale-95">
+<span class="material-symbols-outlined text-[32px]">qr_code_scanner</span>
+</button>
+</div>
+<a class="flex flex-col items-center gap-1 text-gray-400 dark:text-gray-500 hover:text-gray-800 dark:hover:text-gray-200 transition-colors w-16 group" href="#">
+<span class="material-symbols-outlined text-[26px] group-hover:scale-110 transition-transform">grid_view</span>
+<span class="text-[10px] font-medium font-body">Services</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-400 dark:text-gray-500 hover:text-gray-800 dark:hover:text-gray-200 transition-colors w-16 group" href="#">
+<span class="material-symbols-outlined text-[26px] group-hover:scale-110 transition-transform">person</span>
+<span class="text-[10px] font-medium font-body">Profile</span>
+</a>
+</div>
+<!-- iOS Home Indicator simulation -->
+<div class="flex justify-center pb-2">
+<div class="w-1/3 h-1 bg-gray-300 dark:bg-gray-700 rounded-full"></div>
+</div>
+</nav>
+</div>
+</body></html>

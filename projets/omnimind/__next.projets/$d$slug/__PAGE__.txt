@@ -1,0 +1,7 @@
+1:"$Sreact.fragment"
+2:I[57689,["/_next/static/chunks/e8c7c22a16d6a2aa.js","/_next/static/chunks/7f4b7c4338276c89.js","/_next/static/chunks/4bddca28bc7502ba.js"],"default"]
+3:I[87097,["/_next/static/chunks/d3c537b2a75b0099.js","/_next/static/chunks/f9715433f497bf05.js"],"OutletBoundary"]
+4:"$Sreact.suspense"
+:HL["/_next/static/chunks/f897d2588d309f0a.css","style"]
+0:{"buildId":"LU8OlTu61NiKbGvQAP4bG","rsc":["$","$1","c",{"children":[["$","$L2",null,{"slug":"omnimind"}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/f897d2588d309f0a.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/4bddca28bc7502ba.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"loading":null,"isPartial":false}
+5:null

@@ -1,0 +1,7 @@
+1:"$Sreact.fragment"
+2:I[78920,["/_next/static/chunks/e8c7c22a16d6a2aa.js","/_next/static/chunks/7f4b7c4338276c89.js","/_next/static/chunks/1d624d5d83ee28b0.js"],"default"]
+3:I[87097,["/_next/static/chunks/d3c537b2a75b0099.js","/_next/static/chunks/f9715433f497bf05.js"],"OutletBoundary"]
+4:"$Sreact.suspense"
+:HL["/_next/static/chunks/b3f897b4b8fdf404.css","style"]
+0:{"buildId":"LU8OlTu61NiKbGvQAP4bG","rsc":["$","$1","c",{"children":[["$","$L2",null,{"slug":"react-19-new-features"}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/b3f897b4b8fdf404.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/1d624d5d83ee28b0.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"loading":null,"isPartial":false}
+5:null

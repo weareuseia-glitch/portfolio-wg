@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Zénith Lounge - Premium African Gastronomy</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec6d13",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#181411", // Deep charcoal/brown from provided component
+                        "surface-dark": "#27201c", // Slightly lighter for cards
+                        "surface-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for horizontal sections */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#181411] dark:text-white font-display overflow-x-hidden transition-colors duration-300">
+<!-- Sticky Header -->
+<header class="sticky top-0 z-50 w-full bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-[#e6e0db] dark:border-[#392f28]">
+<div class="layout-container max-w-[1200px] mx-auto px-4 sm:px-8 py-3 flex items-center justify-between">
+<div class="flex items-center gap-3 text-[#181411] dark:text-white">
+<div class="size-8 text-primary">
+<span class="material-symbols-outlined text-3xl">diamond</span>
+</div>
+<h2 class="text-xl font-bold leading-tight tracking-[-0.015em] uppercase">Zénith Lounge</h2>
+</div>
+<!-- Desktop Nav -->
+<nav class="hidden md:flex flex-1 justify-end gap-8 items-center">
+<div class="flex items-center gap-8">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Menu</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Story</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Reservations</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Events</a>
+</div>
+<button class="flex items-center justify-center rounded-lg h-10 px-6 bg-primary hover:bg-orange-600 transition-colors text-white text-sm font-bold tracking-wide">
+                    Order Now
+                </button>
+</nav>
+<!-- Mobile Menu Icon -->
+<button class="md:hidden p-2 text-[#181411] dark:text-white">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<main class="flex flex-col w-full min-h-screen">
+<!-- Hero Section -->
+<section class="relative w-full h-[600px] md:h-[700px] flex items-center justify-center overflow-hidden">
+<!-- Background Image with Overlay -->
+<div class="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat" data-alt="Close up of delicious gourmet plated food in dark setting" style="background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuAsDj6l59OQjIJ2XeDbTDjp5RWOz_tlQgXOPtZdPR2zVGUijcrg_T5d4tHFw7qda03zNwt_qFIO1KdY8bwV2pjHB1kT_D_k3F1qYUKn2PETbjOaF3YKkhTWBVFR5-IBGrt_3CTjtA_mQGVIbE5NoZ_kaKm8pPV9uKhR3JcnT6dvlZ4rSzKRb9qRvKqlqEHl0Oldd5QEHSnzusF30kOq6MLmnQ449mD7k67m2q-ffE7a3qmUN3aRSXIczu5Gm_IKk5x8rm3vEQArH6R5');">
+</div>
+<div class="relative z-10 layout-container max-w-[1200px] mx-auto px-4 sm:px-8 w-full text-center flex flex-col items-center gap-6">
+<span class="inline-block py-1 px-3 rounded-full bg-primary/20 border border-primary/30 text-primary text-xs font-bold uppercase tracking-widest backdrop-blur-sm">
+                    Premium African Dining
+                </span>
+<h1 class="text-white text-4xl sm:text-5xl md:text-7xl font-black leading-tight tracking-tight max-w-4xl drop-shadow-lg">
+                    The Pinnacle of <br class="hidden md:block"/> African Gastronomy
+                </h1>
+<p class="text-gray-200 text-base md:text-xl font-light leading-relaxed max-w-2xl drop-shadow-md">
+                    Experience the vibrant flavors of Abidjan in the heart of the city. Taste our signature Attiéké with braised fish in an atmosphere of pure elegance.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4 mt-4 w-full justify-center">
+<button class="h-12 px-8 bg-primary hover:bg-orange-600 text-white rounded-lg font-bold text-base transition-all transform hover:scale-105 shadow-lg shadow-orange-900/20">
+                        Book a Table
+                    </button>
+<button class="h-12 px-8 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white rounded-lg font-bold text-base transition-all">
+                        View Menu
+                    </button>
+</div>
+</div>
+</section>
+<!-- Concept / Story Section -->
+<section class="py-16 md:py-24 bg-background-light dark:bg-background-dark">
+<div class="layout-container max-w-[1200px] mx-auto px-4 sm:px-8">
+<div class="grid md:grid-cols-2 gap-12 items-center">
+<div class="flex flex-col gap-6 order-2 md:order-1">
+<div class="flex items-center gap-2 text-primary font-bold tracking-widest uppercase text-sm">
+<span class="w-8 h-[2px] bg-primary"></span>
+                            Our Philosophy
+                        </div>
+<h2 class="text-4xl md:text-5xl font-bold tracking-tight text-[#181411] dark:text-white leading-tight">
+                            A Taste of <span class="text-primary">Zénith</span>
+</h2>
+<p class="text-gray-600 dark:text-[#b9a89d] text-lg leading-relaxed">
+                            Where traditional recipes meet modern culinary artistry. We bring you the soul of African cuisine, elevated to a fine dining experience. Our ingredients are sourced directly from West Africa to ensure every bite transports you home.
+                        </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-4">
+<div class="flex items-start gap-4">
+<div class="p-3 rounded-full bg-primary/10 text-primary shrink-0">
+<span class="material-symbols-outlined">restaurant</span>
+</div>
+<div>
+<h3 class="font-bold text-lg dark:text-white">Authentic Flavors</h3>
+<p class="text-sm text-gray-500 dark:text-[#b9a89d]">Recipes passed down through generations of culinary masters.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="p-3 rounded-full bg-primary/10 text-primary shrink-0">
+<span class="material-symbols-outlined">wine_bar</span>
+</div>
+<div>
+<h3 class="font-bold text-lg dark:text-white">Curated Spirits</h3>
+<p class="text-sm text-gray-500 dark:text-[#b9a89d]">An exclusive selection of wines and signature cocktails.</p>
+</div>
+</div>
+</div>
+<button class="mt-4 w-fit px-6 py-3 border-b-2 border-primary text-primary font-bold hover:bg-primary/5 transition-colors flex items-center gap-2 group">
+                            Read Our Story
+                            <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+<div class="order-1 md:order-2 relative group">
+<div class="absolute -inset-4 bg-gradient-to-tr from-primary/20 to-transparent rounded-2xl blur-xl opacity-75 group-hover:opacity-100 transition-opacity"></div>
+<div class="relative w-full aspect-square md:aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 hover:scale-105" data-alt="Interior of a luxury dark restaurant with warm lighting" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBgd7-VDyhq4pnfXBvOFvKzehOxxyPin1FLHwXGzkoz0btc9rdMc43TSiwkAoK_ac3Wp25RoqBUyDhs0MsNohriMC-eZQ9-xLr7E_CJPtpiTr2Lyznt9Mw_jy_fFKyK-WawfP_R00Ch274pz4nlNqojV32xmWxhChDzA1JN5DRaEij6xQqQLjWlDoaEPuc9Rpz5iSIKCIu_jeD7ltxCEW7ueSxIPZfL-XFSpempF974kUat_YQLowggR_s0SpSZrdloE3LJITBkdBOx');"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Chef's Specials Carousel -->
+<section class="py-16 bg-[#e6e0db] dark:bg-[#1f1a16]">
+<div class="layout-container max-w-[1200px] mx-auto px-4 sm:px-8">
+<div class="flex items-end justify-between mb-10">
+<div>
+<h2 class="text-3xl md:text-4xl font-bold dark:text-white mb-2">Chef's Specials</h2>
+<p class="text-gray-600 dark:text-[#b9a89d]">Signature dishes selected for the season.</p>
+</div>
+<div class="hidden sm:flex gap-2">
+<button class="size-10 rounded-full border border-gray-400 dark:border-[#392f28] flex items-center justify-center text-gray-600 dark:text-white hover:bg-primary hover:border-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="size-10 rounded-full border border-gray-400 dark:border-[#392f28] flex items-center justify-center text-gray-600 dark:text-white hover:bg-primary hover:border-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Scrollable Container -->
+<div class="flex gap-6 overflow-x-auto pb-8 hide-scrollbar snap-x snap-mandatory">
+<!-- Card 1 -->
+<div class="min-w-[280px] md:min-w-[350px] snap-center bg-white dark:bg-surface-dark rounded-xl overflow-hidden shadow-lg group hover:-translate-y-1 transition-transform duration-300">
+<div class="h-48 md:h-56 w-full overflow-hidden">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Grilled fish dish with garnish on dark plate" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDAJJF9FerzPNvu65-z4r3hP6sGOPcmJdefmnM0u4-QCxpVV6DTYiLZYD2aFMVjCrLdDrDXmE-4qLgeYF4H-nKn4nqOGlbQy-FeWPtlw4d8DGgYwUJTjpeEJ1WZdoR6aSGqeTPgvQ6o-5m62lyEKYYF_xaAKmExANsJtX5qQla85mcU4Gd_AzayRZPRnsFn5S4Q_rPuQyYnyga-2LBEyYMt0Nx-T_ZvqTAcV0P2wKdKeI4-x9P-ii-5sRld0Kkmo1wvsiitm3XYkCrN');"></div>
+</div>
+<div class="p-5 flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<h3 class="text-xl font-bold dark:text-white">Braised Tilapia Royal</h3>
+<span class="text-primary font-bold text-lg">$35</span>
+</div>
+<p class="text-sm text-gray-500 dark:text-[#b9a89d] line-clamp-2">Fresh tilapia slow-cooked with proprietary spice blend, served with plantains and onion relish.</p>
+<button class="mt-2 w-full py-2 rounded border border-primary text-primary hover:bg-primary hover:text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">shopping_bag</span> Add to Order
+                            </button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="min-w-[280px] md:min-w-[350px] snap-center bg-white dark:bg-surface-dark rounded-xl overflow-hidden shadow-lg group hover:-translate-y-1 transition-transform duration-300">
+<div class="h-48 md:h-56 w-full overflow-hidden">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Bowl of spicy jollof rice with chicken" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB2ikO0l7dXQHRq30rBdNSpUECUUYEkCFBnw5ny44v1RVVph_RUdid8zVYF6pTVbJOcte0dDz0ounvwOvlf-qyCr9eCD4fn6tT_eCAOjqDFGBapIe_bd2RvZkiHOj2mZKywt_Q9lhJsYjfmDiwhzXJe9tYHwQ_jStnZPCwuY4CUDx_NvorwI8tzuk4gDLSAFQDTGWpaBj5-HZ6vTqhd0WtbDdJvTSnNhxYS8X65IcYiSb-QfBm__Wj96y-EHBjmHoBdpj1-Qwe_F6cb');"></div>
+</div>
+<div class="p-5 flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<h3 class="text-xl font-bold dark:text-white">Zénith Jollof Supreme</h3>
+<span class="text-primary font-bold text-lg">$28</span>
+</div>
+<p class="text-sm text-gray-500 dark:text-[#b9a89d] line-clamp-2">Smoky long-grain rice cooked in tomato stew, served with grilled chicken and coleslaw.</p>
+<button class="mt-2 w-full py-2 rounded border border-primary text-primary hover:bg-primary hover:text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">shopping_bag</span> Add to Order
+                            </button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="min-w-[280px] md:min-w-[350px] snap-center bg-white dark:bg-surface-dark rounded-xl overflow-hidden shadow-lg group hover:-translate-y-1 transition-transform duration-300">
+<div class="h-48 md:h-56 w-full overflow-hidden">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Skewer of grilled meat with spices" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBkCLWKWIdX5WwXPaLN-l6ayjZkJFvjGXxiEa4Eb_4Zlc21pwdAJzgQF46cT073OB8Ul6vZZ2fSWnwBntMqtksKd4BMUVoUybjyFYxwZ3cnuUENbdazUfkyhvwS8qumF5H0jqMAAhYUuP05jHKJiuZO6L-WUMWd19V8vRGEV3vb3Jzx9yjGDW_BH8_s-E_NX97a7bFDQyGfv7sGQwtD8huCFHdsospKG0ftQIzPBInBm-plXNyKp25y9v53pnegdlBO0j4f51j-zwXu');"></div>
+</div>
+<div class="p-5 flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<h3 class="text-xl font-bold dark:text-white">Suya Skewer Platter</h3>
+<span class="text-primary font-bold text-lg">$24</span>
+</div>
+<p class="text-sm text-gray-500 dark:text-[#b9a89d] line-clamp-2">Spicy beef skewers seasoned with roasted peanut powder and cayenne pepper.</p>
+<button class="mt-2 w-full py-2 rounded border border-primary text-primary hover:bg-primary hover:text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">shopping_bag</span> Add to Order
+                            </button>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="min-w-[280px] md:min-w-[350px] snap-center bg-white dark:bg-surface-dark rounded-xl overflow-hidden shadow-lg group hover:-translate-y-1 transition-transform duration-300">
+<div class="h-48 md:h-56 w-full overflow-hidden">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Steaming bowl of dumplings and soup" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAX6Rj_Romdbb1K0B-r8fv-GWrYQHg0afkY4PB2zHwn1TiLcnVXo7UctDx29QA50halahpVn6UTniwh3-o--XLSM2B398LBvWbVe9h_GXd30n8FE6wTuky-AkowpF46Rr9ftDfb7sbbDhKvF1t3ARkdgyQWkz-8Fiyg7IXXFLlVOPyiAXeufsF1JtCoRuSDJv6ufSE9vNYOSbuHEAYyXwsUFy8HMsw8HFdASGm4VXqa22R6iVd22OZrL1zgXrI7ecs24qXtNAjSJ4Fk');"></div>
+</div>
+<div class="p-5 flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<h3 class="text-xl font-bold dark:text-white">Pepe Soup</h3>
+<span class="text-primary font-bold text-lg">$22</span>
+</div>
+<p class="text-sm text-gray-500 dark:text-[#b9a89d] line-clamp-2">A light and spicy soup made with goat meat and traditional African spices.</p>
+<button class="mt-2 w-full py-2 rounded border border-primary text-primary hover:bg-primary hover:text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">shopping_bag</span> Add to Order
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonial Section -->
+<section class="py-20 relative bg-background-light dark:bg-background-dark overflow-hidden">
+<!-- Decorative abstract pattern background -->
+<div class="absolute inset-0 opacity-5 dark:opacity-10 pointer-events-none" style="background-image: radial-gradient(circle at 2px 2px, #ec6d13 1px, transparent 0); background-size: 40px 40px;">
+</div>
+<div class="layout-container max-w-[960px] mx-auto px-4 sm:px-8 relative z-10 text-center">
+<span class="material-symbols-outlined text-6xl text-primary/30 mb-6">format_quote</span>
+<h2 class="text-2xl md:text-4xl font-light italic leading-relaxed text-[#181411] dark:text-white mb-8">
+                    "The best Attiéké I've had outside of Ivory Coast. The ambiance is unmatched—truly a premium service that honors our heritage."
+                </h2>
+<div class="flex items-center justify-center gap-4">
+<div class="size-12 rounded-full bg-cover bg-center border-2 border-primary" data-alt="Portrait of a smiling woman" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC4_D5EvoQk_6F_TLrJELpWx4yz3C5klny1EdSr7RupZjM32Z21RbhBUzwXWVJoQih8OYi5S0zbxJM2Ak9U2AE4A0YXLLuxK8dp7skqzCb4oDEL9IV5dX4CGm_0Pe27VSPqlC9e4kpn_CIFlSkpJKif6LuKidxaJVzNJg8LXbJaF2A3aSJ_lg_XQg4U6UsBJwFOMoFjSe0ClBzSml1tXAt1maun6xj6KfVUNDI_n8xGFx9mMEa_merLm8awFtoJum7lEtZWDXtH7Q0C');"></div>
+<div class="text-left">
+<p class="font-bold text-[#181411] dark:text-white text-lg">Amara K.</p>
+<p class="text-sm text-primary">Verified Guest</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Newsletter & Map -->
+<section class="grid md:grid-cols-2">
+<div class="bg-surface-dark p-10 md:p-16 flex flex-col justify-center gap-6 text-white bg-[#1f1a16] dark:bg-[#1f1a16]">
+<h3 class="text-3xl font-bold">Join the Inner Circle</h3>
+<p class="text-[#b9a89d]">Subscribe to our newsletter for exclusive event invitations and seasonal menu updates.</p>
+<form class="flex flex-col sm:flex-row gap-3">
+<input class="flex-1 bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="Your email address" type="email"/>
+<button class="bg-primary hover:bg-orange-600 text-white font-bold px-6 py-3 rounded-lg transition-colors">Subscribe</button>
+</form>
+</div>
+<div class="min-h-[300px] w-full bg-gray-800 relative">
+<div class="w-full h-full bg-cover bg-center filter grayscale hover:grayscale-0 transition-all duration-500" data-alt="Map view of city streets" data-location="Abidjan City Map" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCQc_oid84qfUXv04X7EanLf-44W-zujh6tr8LTQykuBiMga25oAgxg8oTvfkd9XZpFprXRil04YNXaeJoxBWEsV19Q-2YrMKvJMylK4VIApC6mEwTOOHC9avtX1BOH0hzodZR3_9EzYx6h9MKoZJ-8--P0Rj7oBBmMmkn_aCuztjFKcpZT0OZacCSfKwWLAV8X4SaA_feT5tMvudKt2ZpmtHSeVPSAD-sGR63cJXLhclkrvpR6Dt4unKm6xAvE4l-oFN24nkEN6FON');"></div>
+<div class="absolute bottom-6 left-6 bg-background-dark/90 backdrop-blur p-4 rounded-lg shadow-lg border border-white/10 max-w-xs">
+<h4 class="text-white font-bold mb-1">Zénith Lounge</h4>
+<p class="text-[#b9a89d] text-sm">124 Boulevard de la République, Abidjan</p>
+<a class="text-primary text-sm font-bold mt-2 inline-block hover:underline" href="#">Get Directions</a>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-background-dark border-t border-[#392f28] pt-16 pb-8">
+<div class="layout-container max-w-[1200px] mx-auto px-4 sm:px-8">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+<div class="col-span-2 md:col-span-1 flex flex-col gap-4">
+<div class="flex items-center gap-2 text-white">
+<span class="material-symbols-outlined text-2xl text-primary">diamond</span>
+<span class="font-bold text-lg uppercase tracking-wide">Zénith</span>
+</div>
+<p class="text-[#b9a89d] text-sm leading-relaxed">
+                        Elevating African cuisine to a global standard of excellence.
+                    </p>
+<div class="flex gap-4 mt-2">
+<a class="text-white hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">thumb_up</span></a> <!-- Social Icon Placeholder -->
+<a class="text-white hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">photo_camera</span></a> <!-- Social Icon Placeholder -->
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="text-white font-bold uppercase tracking-wider text-sm">Explore</h4>
+<a class="text-[#b9a89d] hover:text-primary text-sm transition-colors" href="#">Our Menu</a>
+<a class="text-[#b9a89d] hover:text-primary text-sm transition-colors" href="#">Private Events</a>
+<a class="text-[#b9a89d] hover:text-primary text-sm transition-colors" href="#">Gift Cards</a>
+<a class="text-[#b9a89d] hover:text-primary text-sm transition-colors" href="#">Careers</a>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="text-white font-bold uppercase tracking-wider text-sm">Contact</h4>
+<p class="text-[#b9a89d] text-sm">+225 07 07 07 07 07</p>
+<p class="text-[#b9a89d] text-sm">reservations@zenithlounge.com</p>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="text-white font-bold uppercase tracking-wider text-sm">Hours</h4>
+<div class="text-[#b9a89d] text-sm">
+<p class="flex justify-between"><span>Mon - Thu</span> <span>17:00 - 23:00</span></p>
+<p class="flex justify-between"><span>Fri - Sat</span> <span>17:00 - 01:00</span></p>
+<p class="flex justify-between"><span>Sunday</span> <span>16:00 - 22:00</span></p>
+</div>
+</div>
+</div>
+<div class="border-t border-[#392f28] pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-[#5c544d] text-sm">© 2024 Zénith Lounge. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="text-[#5c544d] hover:text-white text-sm transition-colors" href="#">Privacy Policy</a>
+<a class="text-[#5c544d] hover:text-white text-sm transition-colors" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

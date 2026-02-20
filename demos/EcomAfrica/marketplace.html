@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html class="dark" lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EcomAfrica - Marketplace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                colors: {
+                    "primary": "#19e65e",
+                    "primary-dark": "#14b84b",
+                    "background-light": "#f6f8f6",
+                    "background-dark": "#112116",
+                    "surface-dark": "#1a2e22",
+                    "surface-light": "#ffffff",
+                },
+                fontFamily: {
+                    "display": ["Manrope", "sans-serif"]
+                },
+            },
+        },
+    }
+</script>
+<style>
+    .glass-effect {
+        background: rgba(17, 33, 22, 0.7);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(25, 230, 94, 0.1);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
+</head>
+<body class="bg-background-dark text-white font-display overflow-x-hidden selection:bg-primary selection:text-background-dark">
+
+<!-- Navigation -->
+<nav class="fixed w-full z-50 glass-effect top-0 border-b border-white/5">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between h-20 items-center">
+    <a href="index.html" class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
+        <div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-background-dark font-bold text-xl">E</div>
+        <span class="font-bold text-xl tracking-tight">Ecom<span class="text-primary">Africa</span></span>
+    </a>
+    <div class="hidden md:flex items-center space-x-8">
+        <a class="text-sm font-medium text-primary" href="marketplace.html">Marketplace</a>
+        <a class="text-sm font-medium text-slate-400 hover:text-primary transition-colors" href="logistique.html">Logistique</a>
+        <a class="text-sm font-medium text-slate-400 hover:text-primary transition-colors" href="simulateur.html">Simulateur</a>
+        <a class="text-sm font-medium text-slate-400 hover:text-primary transition-colors" href="academie.html">Académie</a>
+    </div>
+    <div class="flex items-center space-x-4">
+        <a class="text-sm font-medium text-white hover:text-primary hidden sm:block" href="connexion.html">Connexion</a>
+        <a class="px-5 py-2.5 text-sm font-bold bg-primary text-background-dark rounded-lg hover:bg-primary-dark transition-colors shadow-[0_0_15px_rgba(25,230,94,0.3)]" href="inscription.html">Commencer</a>
+    </div>
+</div>
+</div>
+</nav>
+
+<!-- Search & Filter Hero -->
+<section class="pt-28 pb-12">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Explorer le <span class="text-primary">Marketplace</span></h1>
+    <p class="text-slate-400 text-lg mb-8 max-w-2xl">Découvrez des milliers de produits tendances sourcés directement depuis la Chine, prêts à être importés en Afrique.</p>
+    
+    <div class="flex flex-col md:flex-row gap-4 mb-8">
+        <div class="flex-1 relative">
+            <span class="material-icons-round absolute left-4 top-1/2 -translate-y-1/2 text-slate-500">search</span>
+            <input type="text" placeholder="Rechercher un produit, catégorie..." class="w-full pl-12 pr-4 py-4 bg-surface-dark border border-white/10 rounded-xl text-white placeholder-slate-500 focus:ring-2 focus:ring-primary focus:border-transparent">
+        </div>
+        <select class="bg-surface-dark border border-white/10 rounded-xl px-4 py-4 text-white focus:ring-2 focus:ring-primary">
+            <option>Toutes catégories</option>
+            <option>Électronique</option>
+            <option>Mode & Accessoires</option>
+            <option>Maison & Jardin</option>
+            <option>Beauté & Santé</option>
+            <option>Sport & Loisirs</option>
+        </select>
+        <select class="bg-surface-dark border border-white/10 rounded-xl px-4 py-4 text-white focus:ring-2 focus:ring-primary">
+            <option>Trier par: Popularité</option>
+            <option>Prix croissant</option>
+            <option>Prix décroissant</option>
+            <option>Score IA</option>
+            <option>Marge estimée</option>
+        </select>
+    </div>
+
+    <!-- Category Pills -->
+    <div class="flex gap-3 overflow-x-auto no-scrollbar pb-4">
+        <button class="px-5 py-2.5 bg-primary text-background-dark rounded-full text-sm font-bold whitespace-nowrap">Tout</button>
+        <button class="px-5 py-2.5 bg-surface-dark border border-white/10 text-white rounded-full text-sm font-medium whitespace-nowrap hover:border-primary/50 transition-colors">📱 Électronique</button>
+        <button class="px-5 py-2.5 bg-surface-dark border border-white/10 text-white rounded-full text-sm font-medium whitespace-nowrap hover:border-primary/50 transition-colors">👗 Mode</button>
+        <button class="px-5 py-2.5 bg-surface-dark border border-white/10 text-white rounded-full text-sm font-medium whitespace-nowrap hover:border-primary/50 transition-colors">🏠 Maison</button>
+        <button class="px-5 py-2.5 bg-surface-dark border border-white/10 text-white rounded-full text-sm font-medium whitespace-nowrap hover:border-primary/50 transition-colors">💄 Beauté</button>
+        <button class="px-5 py-2.5 bg-surface-dark border border-white/10 text-white rounded-full text-sm font-medium whitespace-nowrap hover:border-primary/50 transition-colors">⚽ Sport</button>
+        <button class="px-5 py-2.5 bg-surface-dark border border-white/10 text-white rounded-full text-sm font-medium whitespace-nowrap hover:border-primary/50 transition-colors">🧸 Jouets</button>
+    </div>
+</div>
+</section>
+
+<!-- Product Grid -->
+<section class="pb-24">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center mb-6">
+        <p class="text-slate-400 text-sm">Affichage de <span class="text-white font-bold">248</span> produits</p>
+        <div class="flex gap-2">
+            <button class="p-2 bg-surface-dark border border-white/10 rounded-lg text-primary"><span class="material-icons-round text-sm">grid_view</span></button>
+            <button class="p-2 bg-surface-dark border border-white/10 rounded-lg text-slate-400 hover:text-white"><span class="material-icons-round text-sm">view_list</span></button>
+        </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Product 1 -->
+        <div class="bg-surface-dark border border-white/5 rounded-xl overflow-hidden hover:border-primary/30 hover:shadow-[0_0_20px_rgba(25,230,94,0.1)] transition-all duration-300 group">
+            <div class="relative aspect-[4/3] overflow-hidden">
+                <div class="absolute top-3 left-3 z-10 bg-primary text-background-dark text-xs font-bold px-2 py-1 rounded">Score 9.4</div>
+                <div class="absolute top-3 right-3 z-10 bg-red-500/80 text-white text-xs font-bold px-2 py-1 rounded">🔥 HOT</div>
+                <img alt="Écouteurs sans fil" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADXAR1zc8eUr-SDcfvjZU9IQCI1lfDszBWOmKmme35OxDXW4t1PGO4hQA5eztOsdDpMiJT6szx-8dRTQIbhsbFfV-EzoEnFD7oMGEp9jqm6hUwZ6qoKMoTX4zoM26wl0h0QfIxZmtEMCx9LmRhO9URouTm6_VFN-qr6dO9kAwPCraAYnHVq1UCsRyE0IOyyGC_pXoLqqHPsHFP6l0BgHmgl9bPXcrNK7vQJgFSrPKE7ExLF2VV2geM0YwWy5tUeXz4COIPTsm9Mbk"/>
+            </div>
+            <div class="p-5">
+                <h3 class="font-bold text-lg mb-1 truncate">Écouteurs Sans Fil Pro</h3>
+                <div class="text-xs text-slate-500 mb-4">Audio • Guangzhou</div>
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div class="bg-white/5 p-2 rounded">
+                        <div class="text-xs text-slate-400">Prix Chine</div>
+                        <div class="font-bold text-primary">$8.20</div>
+                    </div>
+                    <div class="bg-white/5 p-2 rounded">
+                        <div class="text-xs text-slate-400">Revente Est.</div>
+                        <div class="font-bold text-white">$25.00</div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs text-primary font-bold">Marge: +205%</span>
+                    <span class="text-xs text-slate-500">MOQ: 50 pcs</span>
+                </div>
+                <button onclick="window.location.href='simulateur.html'" class="w-full py-2.5 bg-primary/10 text-primary border border-primary/20 rounded-lg hover:bg-primary hover:text-background-dark font-bold text-sm transition-colors">Calculer Profit</button>
+            </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="bg-surface-dark border border-white/5 rounded-xl overflow-hidden hover:border-primary/30 hover:shadow-[0_0_20px_rgba(25,230,94,0.1)] transition-all duration-300 group">
+            <div class="relative aspect-[4/3] overflow-hidden">
+                <div class="absolute top-3 left-3 z-10 bg-primary text-background-dark text-xs font-bold px-2 py-1 rounded">Score 9.1</div>
+                <img alt="Montre connectée" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIVLf6QHf1e_G9BHGjcZe1m_VlBPHFg0MyhNmHrMLi-tp6MEF-NVz3KIBs3N_gpCq3BDGwpgfXK7e5oHTHLqUSRYTFLWTkmyw9h7mAYgT_8YkKnQdyoHlJdT_8L8G6HbU0HN17d3oIy2jWQSTcPEOZJgmynxoGFHWHL5MJM0oN5LilM-qlMaDzWRPbnGcApF4SDzmVgbQ8qhfSv41WcNqK_JG6l_TLNK8TaVvtJMAbLICptzC5x5JlC0rh8LZ1EqFWFly1_eesWMM"/>
+            </div>
+            <div class="p-5">
+                <h3 class="font-bold text-lg mb-1 truncate">Smart Watch Series 8</h3>
+                <div class="text-xs text-slate-500 mb-4">Electronics • Shenzhen</div>
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div class="bg-white/5 p-2 rounded"><div class="text-xs text-slate-400">Prix Chine</div><div class="font-bold text-primary">$12.50</div></div>
+                    <div class="bg-white/5 p-2 rounded"><div class="text-xs text-slate-400">Revente Est.</div><div class="font-bold text-white">$45.00</div></div>
+                </div>
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs text-primary font-bold">Marge: +260%</span>
+                    <span class="text-xs text-slate-500">MOQ: 30 pcs</span>
+                </div>
+                <button onclick="window.location.href='simulateur.html'" class="w-full py-2.5 bg-primary/10 text-primary border border-primary/20 rounded-lg hover:bg-primary hover:text-background-dark font-bold text-sm transition-colors">Calculer Profit</button>
+            </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="bg-surface-dark border border-white/5 rounded-xl overflow-hidden hover:border-primary/30 hover:shadow-[0_0_20px_rgba(25,230,94,0.1)] transition-all duration-300 group">
+            <div class="relative aspect-[4/3] overflow-hidden">
+                <div class="absolute top-3 left-3 z-10 bg-primary text-background-dark text-xs font-bold px-2 py-1 rounded">Score 8.8</div>
+                <img alt="Ring light LED" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWZEJ24vXhzyjiwz_wZpAho_WeAKg40f0BCnDdXnyfhmuNa8kTeeDYK2KulC1r5Gx8vAmBQAZO2hm5jBbyRxxa6TWm7lRvgha7ycoMSOi1_LpcR4V0Mcvv0-MCl0-DsouAj36wKZS8xhenTbL3G-BSk6TG3AiK4_vUD14TpIQbW6OxBSAgKixzdddGjnkUs-0JNgkLO03C-Mcr4TBu2GG__7r_kVAgQdTbMvlcH0v2yEv8HnZQSy31sIj7yy_9kI5IOnRJ4Qb8xGo"/>
+            </div>
+            <div class="p-5">
+                <h3 class="font-bold text-lg mb-1 truncate">Ring Light LED 18"</h3>
+                <div class="text-xs text-slate-500 mb-4">Photography • Yiwu</div>
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div class="bg-white/5 p-2 rounded"><div class="text-xs text-slate-400">Prix Chine</div><div class="font-bold text-primary">$15.00</div></div>
+                    <div class="bg-white/5 p-2 rounded"><div class="text-xs text-slate-400">Revente Est.</div><div class="font-bold text-white">$55.00</div></div>
+                </div>
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs text-primary font-bold">Marge: +267%</span>
+                    <span class="text-xs text-slate-500">MOQ: 20 pcs</span>
+                </div>
+                <button onclick="window.location.href='simulateur.html'" class="w-full py-2.5 bg-primary/10 text-primary border border-primary/20 rounded-lg hover:bg-primary hover:text-background-dark font-bold text-sm transition-colors">Calculer Profit</button>
+            </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="bg-surface-dark border border-white/5 rounded-xl overflow-hidden hover:border-primary/30 hover:shadow-[0_0_20px_rgba(25,230,94,0.1)] transition-all duration-300 group">
+            <div class="relative aspect-[4/3] overflow-hidden">
+                <div class="absolute top-3 left-3 z-10 bg-primary text-background-dark text-xs font-bold px-2 py-1 rounded">Score 8.5</div>
+                <img alt="Blender portable" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_qazHVPdBO68CohYyraxe16TAbxh2v18Pjn00Z-K72owud647L5iYc0mZZLb_lx2fqU44x-IhdlnLdLwOXxr1bCH3oPqa4SeuAhWHqrlEw9GJOOYBJN0rfoUL4UR_h36ciyFoPaWk-QG2ZE6vIiCjDS72-P0XO1b45bz8Ew7jYkFqkmwcUs9r6E9Xq8vzxA7p_mrB3Ch4qpXhtXMSW3n8K8okpjl-qc6j4ENm5JiueOWGnt7tzZCGADy8UuSgSmj8xhnROwEhtvY"/>
+            </div>
+            <div class="p-5">
+                <h3 class="font-bold text-lg mb-1 truncate">Blender Portable USB</h3>
+                <div class="text-xs text-slate-500 mb-4">Home • Ningbo</div>
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div class="bg-white/5 p-2 rounded"><div class="text-xs text-slate-400">Prix Chine</div><div class="font-bold text-primary">$4.50</div></div>
+                    <div class="bg-white/5 p-2 rounded"><div class="text-xs text-slate-400">Revente Est.</div><div class="font-bold text-white">$18.00</div></div>
+                </div>
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs text-primary font-bold">Marge: +300%</span>
+                    <span class="text-xs text-slate-500">MOQ: 100 pcs</span>
+                </div>
+                <button onclick="window.location.href='simulateur.html'" class="w-full py-2.5 bg-primary/10 text-primary border border-primary/20 rounded-lg hover:bg-primary hover:text-background-dark font-bold text-sm transition-colors">Calculer Profit</button>
+            </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="bg-surface-dark border border-white/5 rounded-xl overflow-hidden hover:border-primary/30 hover:shadow-[0_0_20px_rgba(25,230,94,0.1)] transition-all duration-300 group">
+            <div class="relative aspect-[4/3] overflow-hidden">
+                <div class="absolute top-3 left-3 z-10 bg-primary text-background-dark text-xs font-bold px-2 py-1 rounded">Score 9.2</div>
+                <div class="absolute top-3 right-3 z-10 bg-primary/80 text-background-dark text-xs font-bold px-2 py-1 rounded">NOUVEAU</div>
+                <img alt="Chargeur solaire portable" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSN_Fp_-fhfh9kEuPgH5x7hWQRp8zT9tEmv7HkAVQlQawy2w0-pkBPqPvabSDdC7puPPqOBPEjnqiYqFx0S7YdB3VxncjE4HLWqXoFRpZAOKTMOHacvMs4z9e8qn1684JZtA-TUBgcX7fOB4NqP6zBKJaAel7bQUw7NusGe-ywT8Rt8g6jOllGB38RV7ZLsUsdS6Glop6XcaOiGoZhc_HyBMJ7QGSyK_rSd7nLZa1M5pqCtY-OeRKUMKo45_cBKVCPhVDkqj2EkfA"/>
+            </div>
+            <div class="p-5">
+                <h3 class="font-bold text-lg mb-1 truncate">Chargeur Solaire 20W</h3>
+                <div class="text-xs text-slate-500 mb-4">Énergie • Shenzhen</div>
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div class="bg-white/5 p-2 rounded"><div class="text-xs text-slate-400">Prix Chine</div><div class="font-bold text-primary">$6.80</div></div>
+                    <div class="bg-white/5 p-2 rounded"><div class="text-xs text-slate-400">Revente Est.</div><div class="font-bold text-white">$30.00</div></div>
+                </div>
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs text-primary font-bold">Marge: +341%</span>
+                    <span class="text-xs text-slate-500">MOQ: 50 pcs</span>
+                </div>
+                <button onclick="window.location.href='simulateur.html'" class="w-full py-2.5 bg-primary/10 text-primary border border-primary/20 rounded-lg hover:bg-primary hover:text-background-dark font-bold text-sm transition-colors">Calculer Profit</button>
+            </div>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="bg-surface-dark border border-white/5 rounded-xl overflow-hidden hover:border-primary/30 hover:shadow-[0_0_20px_rgba(25,230,94,0.1)] transition-all duration-300 group">
+            <div class="relative aspect-[4/3] overflow-hidden">
+                <div class="absolute top-3 left-3 z-10 bg-primary text-background-dark text-xs font-bold px-2 py-1 rounded">Score 8.9</div>
+                <img alt="Sac à dos anti-vol" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcvK9XScQ6C_OdK_SAliJczthKIPGnLTggXvTSP-EFExFG5Hac_igvsazOFI5QSUDlLzx2gKXc5PazzM71IqB7E7qPPZgUQdImiwTQ2ZVXxhnDTHrIwh6QoKeZTYWzc50FXMSAyYBTYvmwFQ3Z9tuaLKt1E0T4nrYYYGi19-tvnop4jeLlEMI5_6Bhvu1x5mXKVVzMtWyPUDOeIvxbJ0ch0RD89z4hHgh5oYxSRrzwJe4MVkxrgGzv8XTvHyFqHaU-mIucaV_IkuY"/>
+            </div>
+            <div class="p-5">
+                <h3 class="font-bold text-lg mb-1 truncate">Sac à Dos Anti-Vol</h3>
+                <div class="text-xs text-slate-500 mb-4">Mode • Guangzhou</div>
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div class="bg-white/5 p-2 rounded"><div class="text-xs text-slate-400">Prix Chine</div><div class="font-bold text-primary">$7.30</div></div>
+                    <div class="bg-white/5 p-2 rounded"><div class="text-xs text-slate-400">Revente Est.</div><div class="font-bold text-white">$28.00</div></div>
+                </div>
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs text-primary font-bold">Marge: +283%</span>
+                    <span class="text-xs text-slate-500">MOQ: 40 pcs</span>
+                </div>
+                <button onclick="window.location.href='simulateur.html'" class="w-full py-2.5 bg-primary/10 text-primary border border-primary/20 rounded-lg hover:bg-primary hover:text-background-dark font-bold text-sm transition-colors">Calculer Profit</button>
+            </div>
+        </div>
+
+        <!-- Product 7 -->
+        <div class="bg-surface-dark border border-white/5 rounded-xl overflow-hidden hover:border-primary/30 hover:shadow-[0_0_20px_rgba(25,230,94,0.1)] transition-all duration-300 group">
+            <div class="relative aspect-[4/3] overflow-hidden">
+                <div class="absolute top-3 left-3 z-10 bg-primary text-background-dark text-xs font-bold px-2 py-1 rounded">Score 8.7</div>
+                <img alt="Mini projecteur" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHDSPYdIVjdjcf01FTkSt-Bx4djb3Kj9CnE4ygqYqGwVU0r-D4xAHp6pMdZ2KNNrikgpIFKwuysagSWocZv5gScfwX0IHUp6ufyHxvJ7gkvF-I2lkpFcURmVreLRTvTC-MoNCSczqKtLzhyV8yAtDP14iuffBdDFnucjipAb4jOek4M69lPRu7Omyl_881H_hpD7dKmBpTuLO9qQriWYsDbO0NOOzyU_zhjhUUfkYOhuXDqDWE8uQV5mDd4-lFjzk0vGW8nPQ4DwM"/>
+            </div>
+            <div class="p-5">
+                <h3 class="font-bold text-lg mb-1 truncate">Mini Projecteur HD</h3>
+                <div class="text-xs text-slate-500 mb-4">Electronics • Shenzhen</div>
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div class="bg-white/5 p-2 rounded"><div class="text-xs text-slate-400">Prix Chine</div><div class="font-bold text-primary">$22.00</div></div>
+                    <div class="bg-white/5 p-2 rounded"><div class="text-xs text-slate-400">Revente Est.</div><div class="font-bold text-white">$75.00</div></div>
+                </div>
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs text-primary font-bold">Marge: +241%</span>
+                    <span class="text-xs text-slate-500">MOQ: 10 pcs</span>
+                </div>
+                <button onclick="window.location.href='simulateur.html'" class="w-full py-2.5 bg-primary/10 text-primary border border-primary/20 rounded-lg hover:bg-primary hover:text-background-dark font-bold text-sm transition-colors">Calculer Profit</button>
+            </div>
+        </div>
+
+        <!-- Product 8 -->
+        <div class="bg-surface-dark border border-white/5 rounded-xl overflow-hidden hover:border-primary/30 hover:shadow-[0_0_20px_rgba(25,230,94,0.1)] transition-all duration-300 group">
+            <div class="relative aspect-[4/3] overflow-hidden">
+                <div class="absolute top-3 left-3 z-10 bg-primary text-background-dark text-xs font-bold px-2 py-1 rounded">Score 9.0</div>
+                <img alt="Lampe LED" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxTfHJchIqtGFoLcMy5Bj8h7hssXk74k35ZPQUjm7dromrBjCSFG-KX344qECp9wRG39RRvSCo1j-VjZFeAAds2bZBe9tcO67qD8lkvhzEo1tSs-762dSgHNm6HhcqlLAA355ByYjws-R2AZSNApQg4M9AaWIHyO2Sj6aVCf2GLpNHg71AAxr-ys9cvN9uYX2HujztS0cmCi1VIwy8ZGeUnpTz87aulHnm0ENUhKFwqwbSuz5KftGeKSyKpVsK9cR_C0JY67AO5MI"/>
+            </div>
+            <div class="p-5">
+                <h3 class="font-bold text-lg mb-1 truncate">Lampe de Bureau LED</h3>
+                <div class="text-xs text-slate-500 mb-4">Home • Yiwu</div>
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div class="bg-white/5 p-2 rounded"><div class="text-xs text-slate-400">Prix Chine</div><div class="font-bold text-primary">$3.20</div></div>
+                    <div class="bg-white/5 p-2 rounded"><div class="text-xs text-slate-400">Revente Est.</div><div class="font-bold text-white">$15.00</div></div>
+                </div>
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs text-primary font-bold">Marge: +369%</span>
+                    <span class="text-xs text-slate-500">MOQ: 100 pcs</span>
+                </div>
+                <button onclick="window.location.href='simulateur.html'" class="w-full py-2.5 bg-primary/10 text-primary border border-primary/20 rounded-lg hover:bg-primary hover:text-background-dark font-bold text-sm transition-colors">Calculer Profit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="flex justify-center items-center gap-2 mt-12">
+        <button class="p-2 bg-surface-dark border border-white/10 rounded-lg text-slate-400 hover:text-white"><span class="material-icons-round">chevron_left</span></button>
+        <button class="w-10 h-10 bg-primary text-background-dark rounded-lg font-bold">1</button>
+        <button class="w-10 h-10 bg-surface-dark border border-white/10 rounded-lg text-white hover:border-primary/50">2</button>
+        <button class="w-10 h-10 bg-surface-dark border border-white/10 rounded-lg text-white hover:border-primary/50">3</button>
+        <span class="text-slate-500">...</span>
+        <button class="w-10 h-10 bg-surface-dark border border-white/10 rounded-lg text-white hover:border-primary/50">12</button>
+        <button class="p-2 bg-surface-dark border border-white/10 rounded-lg text-slate-400 hover:text-white"><span class="material-icons-round">chevron_right</span></button>
+    </div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer class="border-t border-white/5 bg-background-dark pt-12 pb-8">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-background-dark font-bold text-xl">E</div>
+            <span class="font-bold text-xl">Ecom<span class="text-primary">Africa</span></span>
+        </div>
+        <div class="flex gap-8 text-sm text-slate-500">
+            <a href="index.html" class="hover:text-primary transition-colors">Accueil</a>
+            <a href="marketplace.html" class="hover:text-primary transition-colors">Marketplace</a>
+            <a href="simulateur.html" class="hover:text-primary transition-colors">Simulateur</a>
+            <a href="academie.html" class="hover:text-primary transition-colors">Académie</a>
+        </div>
+    </div>
+    <div class="border-t border-white/5 mt-8 pt-8 text-center text-sm text-slate-500">
+        <p>© 2025 EcomAfrica Inc. Tous droits réservés.</p>
+    </div>
+</div>
+</footer>
+
+</body>
+</html>

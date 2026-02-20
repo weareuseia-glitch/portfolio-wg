@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>VidForge IA - Studio de Création</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2547f4",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#101322",
+                        "surface-dark": "#1a1d2d",
+                        "surface-darker": "#151828",
+                        "border-dark": "#2a2f45",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for dark theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #101322;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #2a2f45;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3a405a;
+        }
+
+        .loading-wave {
+            display: inline-block;
+            position: relative;
+            width: 64px;
+            height: 64px;
+        }
+
+        .loading-wave div {
+            position: absolute;
+            border: 4px solid #2547f4;
+            opacity: 1;
+            border-radius: 50%;
+            animation: loading-wave 1s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+        }
+
+        .loading-wave div:nth-child(2) {
+            animation-delay: -0.5s;
+        }
+
+        @keyframes loading-wave {
+            0% {
+                top: 28px;
+                left: 28px;
+                width: 0;
+                height: 0;
+                opacity: 0;
+            }
+
+            4.9% {
+                top: 28px;
+                left: 28px;
+                width: 0;
+                height: 0;
+                opacity: 0;
+            }
+
+            5% {
+                top: 28px;
+                left: 28px;
+                width: 0;
+                height: 0;
+                opacity: 1;
+            }
+
+            100% {
+                top: 0px;
+                left: 0px;
+                width: 56px;
+                height: 56px;
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-200 font-display h-screen flex flex-col overflow-hidden">
+    <!-- Header -->
+    <header
+        class="h-16 border-b border-gray-200 dark:border-border-dark bg-white dark:bg-surface-dark flex items-center justify-between px-6 shrink-0 z-20">
+        <div class="flex items-center gap-6">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+                    <span class="material-icons text-white text-xl">movie_filter</span>
+                </div>
+                <span class="font-bold text-lg tracking-tight text-slate-900 dark:text-white">VidForge IA</span>
+            </div>
+            <div class="h-6 w-px bg-gray-300 dark:bg-border-dark"></div>
+            <div class="flex items-center gap-2 text-sm">
+                <span class="text-slate-500 dark:text-slate-400">Projet :</span>
+                <span
+                    class="font-medium text-slate-900 dark:text-white flex items-center gap-1 cursor-pointer hover:text-primary transition-colors">
+                    Campagne Été 2024
+                    <span class="material-icons text-base">edit</span>
+                </span>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <div class="flex -space-x-2">
+                <img alt="Team member" class="w-8 h-8 rounded-full border-2 border-white dark:border-surface-dark"
+                    data-alt="Team member avatar"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUv0WojSTZCqfLktVz7vfK1MzXvcrT--upFRWeV49HuoQtKxnrwPmiID65vGpfNvKzBUD1GW2ZnKEsXwyLisLvAB_DfoPH35rzBlkChdnHgTXlJ6yGhxcPZEWgnJOqTIUPuxBXCrwB7SSlESQZ7I_DhGPHQX-LSAWSlPJpYgMxeVKquKwkHbBvfptD_BtlsE17ZrD_6YNlw81ixnbYGjd-hof1Q2SW9Zyczyx3ZPfsAhjuzc4KMbo4T55sSwyBqePV_FZv--R9tjo" />
+                <img alt="Team member" class="w-8 h-8 rounded-full border-2 border-white dark:border-surface-dark"
+                    data-alt="Team member avatar"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1eU1VDaVdFWgF0H4vu9qi58NRmGQjSFy02dMc7WDX1P-RF-vK1t5gErYp4mgyVLRBW4TJGojtEoBALYnNkb-X6lJriDfx3NLBB5hKxqKd9F3oHhX7Tpb1zf0GoLVSXZ5j7lWDZerP8DLYHZpX6y9vEHzSLrWj1OcLFWeiXLvYWhKq8TKuiEyJsX7y2W8pjgp8comk4trm6ulkWdTJ2sdnOCX4U30WUK0391IuzAJncjDrLd3PI28Vk0WBJgyQBvXJQ1YtdBLXzpI" />
+                <div
+                    class="w-8 h-8 rounded-full border-2 border-white dark:border-surface-dark bg-slate-200 dark:bg-border-dark flex items-center justify-center text-xs font-medium text-slate-600 dark:text-slate-300">
+                    +2</div>
+            </div>
+            <button
+                class="bg-primary hover:bg-blue-600 text-white px-5 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 transition-all shadow-lg shadow-primary/20">
+                <span class="material-icons text-sm">ios_share</span>
+                Exporter la Vidéo
+            </button>
+        </div>
+    </header>
+    <!-- Main Workspace -->
+    <main class="flex-1 flex overflow-hidden">
+        <!-- Left Panel: Script & Settings -->
+        <aside
+            class="w-80 bg-white dark:bg-surface-dark border-r border-gray-200 dark:border-border-dark flex flex-col shrink-0 overflow-y-auto">
+            <div class="p-6 space-y-8">
+                <!-- Input Source Tabs -->
+                <div>
+                    <h3 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3">
+                        Source d'Entrée</h3>
+                    <div class="bg-gray-100 dark:bg-surface-darker p-1 rounded-lg flex text-sm">
+                        <button
+                            class="flex-1 py-1.5 px-3 rounded-md bg-white dark:bg-border-dark shadow-sm text-primary font-medium transition-all">Texte
+                            / Prompt</button>
+                        <button
+                            class="flex-1 py-1.5 px-3 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-all">URL
+                            vers Vidéo</button>
+                    </div>
+                </div>
+                <!-- Prompt Area -->
+                <div>
+                    <div class="flex justify-between items-center mb-2">
+                        <label class="text-sm font-medium text-slate-900 dark:text-white">Script / Prompt</label>
+                        <span class="text-xs text-primary cursor-pointer hover:underline">Améliorer avec l'IA ✨</span>
+                    </div>
+                    <textarea
+                        class="w-full h-32 bg-gray-50 dark:bg-surface-darker border border-gray-200 dark:border-border-dark rounded-lg p-3 text-sm text-slate-900 dark:text-slate-200 focus:ring-2 focus:ring-primary focus:border-transparent resize-none leading-relaxed placeholder-slate-400 dark:placeholder-slate-500"
+                        placeholder="Décrivez votre idée vidéo. Ex. : Créez une promo de 30 secondes pour notre nouvel outil SaaS d'analytics axé sur les données en temps réel..."></textarea>
+                    <div class="flex gap-2 mt-2">
+                        <span
+                            class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-primary/10 text-primary border border-primary/20">#SaaS</span>
+                        <span
+                            class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-primary/10 text-primary border border-primary/20">#Promo</span>
+                    </div>
+                </div>
+                <!-- Settings Grid -->
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-900 dark:text-white mb-2">Ton</label>
+                        <div class="relative">
+                            <select
+                                class="w-full bg-gray-50 dark:bg-surface-darker border border-gray-200 dark:border-border-dark rounded-lg py-2.5 px-3 text-sm text-slate-900 dark:text-slate-200 focus:ring-2 focus:ring-primary focus:border-transparent appearance-none">
+                                <option>Professionnel &amp; Épuré</option>
+                                <option>Énergique &amp; Dynamique</option>
+                                <option>Émotionnel &amp; Narratif</option>
+                                <option>Minimaliste</option>
+                            </select>
+                            <span
+                                class="material-icons absolute right-3 top-2.5 text-slate-500 dark:text-slate-400 pointer-events-none text-lg">expand_more</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-900 dark:text-white mb-2">Langue</label>
+                        <div class="relative">
+                            <select
+                                class="w-full bg-gray-50 dark:bg-surface-darker border border-gray-200 dark:border-border-dark rounded-lg py-2.5 px-3 text-sm text-slate-900 dark:text-slate-200 focus:ring-2 focus:ring-primary focus:border-transparent appearance-none">
+                                <option>Anglais (US)</option>
+                                <option>Anglais (UK)</option>
+                                <option>Espagnol</option>
+                                <option selected>Français</option>
+                            </select>
+                            <span
+                                class="material-icons absolute right-3 top-2.5 text-slate-500 dark:text-slate-400 pointer-events-none text-lg">expand_more</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Voiceover Selection -->
+                <div>
+                    <div class="flex justify-between items-center mb-3">
+                        <label class="text-sm font-medium text-slate-900 dark:text-white">Voix Narratrice</label>
+                        <button class="text-xs text-slate-500 hover:text-primary">Voir Tout</button>
+                    </div>
+                    <div class="space-y-2">
+                        <!-- Active Voice -->
+                        <div
+                            class="flex items-center p-2 rounded-lg bg-primary/10 border border-primary/30 cursor-pointer">
+                            <button
+                                class="w-8 h-8 rounded-full bg-primary flex items-center justify-center mr-3 shrink-0">
+                                <span class="material-icons text-white text-sm">pause</span>
+                            </button>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-semibold text-slate-900 dark:text-white truncate">Adam (Grave)
+                                </p>
+                                <p class="text-xs text-primary truncate">Narratif • Calme</p>
+                            </div>
+                            <span class="material-icons text-primary text-lg">check_circle</span>
+                        </div>
+                        <!-- Option 2 -->
+                        <div
+                            class="flex items-center p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-surface-darker border border-transparent hover:border-gray-200 dark:hover:border-border-dark cursor-pointer transition-colors">
+                            <button
+                                class="w-8 h-8 rounded-full bg-gray-200 dark:bg-border-dark flex items-center justify-center mr-3 shrink-0 group hover:bg-primary transition-colors">
+                                <span
+                                    class="material-icons text-slate-500 dark:text-slate-400 text-sm group-hover:text-white">play_arrow</span>
+                            </button>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-medium text-slate-700 dark:text-slate-300 truncate">Sarah (Pro)
+                                </p>
+                                <p class="text-xs text-slate-500 dark:text-slate-500 truncate">Commercial • Vif</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Sticky Generate Button -->
+            <div
+                class="mt-auto p-6 border-t border-gray-200 dark:border-border-dark bg-white dark:bg-surface-dark sticky bottom-0 z-10">
+                <button
+                    class="w-full bg-gradient-to-r from-primary to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white py-3.5 rounded-lg font-bold shadow-lg shadow-primary/25 flex items-center justify-center gap-2 transition-all transform active:scale-95 group">
+                    <span class="material-icons group-hover:animate-pulse">auto_awesome</span>
+                    Générer la Vidéo
+                    <span class="ml-auto bg-white/20 px-2 py-0.5 rounded text-xs font-medium">20 Crédits</span>
+                </button>
+            </div>
+        </aside>
+        <!-- Center Stage: Video Preview -->
+        <section class="flex-1 bg-gray-100 dark:bg-background-dark relative flex flex-col min-w-0">
+            <!-- Video Container -->
+            <div class="flex-1 p-8 flex items-center justify-center relative">
+                <!-- Player Wrapper -->
+                <div
+                    class="aspect-video w-full max-w-4xl bg-black rounded-xl shadow-2xl overflow-hidden relative group ring-1 ring-white/10">
+                    <!-- Main Video Content (Simulated) -->
+                    <div class="absolute inset-0 bg-cover bg-center opacity-60"
+                        data-alt="Abstract data visualization background for video preview"
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD0JH_t91Nbae6XE3LTyWjJsN-NLxTTs1GsG0ehHXZn4tfQAxaN9B1sgMNdyk4vGqmwKYalS6bHMZJSIcbgw5FbYBovjuUzmbvjlKMxcRJI4P2jJ475lKBcJ_lu4Z2HIjLSPuV_AqnNuBfwAlBwWk5dbAw90p1akHy6KpYeCQ55gwTFLyDW2wWpQlKixT6cshFTs3B4_-d2wgpvwO_PClGNHTTTlQq9Wg584eEFbOlVFI8qmbseYis2tB02jsbcrLp5ZxdlEp7Mrrk');">
+                    </div>
+                    <!-- AI Processing Overlay -->
+                    <div
+                        class="absolute inset-0 bg-black/40 backdrop-blur-sm flex flex-col items-center justify-center z-10">
+                        <div class="loading-wave mb-4">
+                            <div></div>
+                            <div></div>
+                        </div>
+                        <h2 class="text-xl font-bold text-white mb-2 tracking-tight">Génération de la Scène 3...</h2>
+                        <p class="text-slate-300 text-sm mb-6">L'IA visualise le concept "Tableau de Bord Analytics"</p>
+                        <!-- Progress Bar -->
+                        <div class="w-64 h-1.5 bg-white/10 rounded-full overflow-hidden">
+                            <div class="h-full bg-primary w-[65%] rounded-full relative overflow-hidden">
+                                <div class="absolute inset-0 bg-white/30 animate-[shimmer_2s_infinite]"></div>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-2 font-mono">65% Terminé</p>
+                    </div>
+                    <!-- Floating Controls (Hidden during generation, normally visible) -->
+                    <div
+                        class="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-4 bg-surface-dark/90 backdrop-blur-md px-6 py-2 rounded-full border border-white/10 shadow-xl z-20 opacity-40 pointer-events-none">
+                        <button class="text-slate-300 hover:text-white"><span
+                                class="material-icons">skip_previous</span></button>
+                        <button
+                            class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center hover:scale-105 transition-transform"><span
+                                class="material-icons">play_arrow</span></button>
+                        <button class="text-slate-300 hover:text-white"><span
+                                class="material-icons">skip_next</span></button>
+                        <div class="w-px h-4 bg-white/20 mx-1"></div>
+                        <span class="text-xs font-mono text-slate-300">00:12 / 00:30</span>
+                    </div>
+                    <!-- Aspect Ratio Badge -->
+                    <div
+                        class="absolute top-4 right-4 bg-black/60 backdrop-blur px-2 py-1 rounded text-xs font-mono text-slate-300 border border-white/10">
+                        16:9 • 1080p
+                    </div>
+                </div>
+            </div>
+            <!-- Bottom Timeline / Storyboard -->
+            <div
+                class="h-48 bg-white dark:bg-surface-dark border-t border-gray-200 dark:border-border-dark shrink-0 flex flex-col">
+                <div
+                    class="h-10 border-b border-gray-200 dark:border-border-dark flex items-center px-4 justify-between bg-gray-50 dark:bg-surface-darker">
+                    <div class="flex items-center gap-4">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Timeline</h4>
+                        <div class="flex items-center gap-2 text-xs text-slate-400">
+                            <span class="material-icons text-base">timer</span>
+                            <span>Durée Totale : 00:30</span>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="p-1 hover:bg-gray-200 dark:hover:bg-border-dark rounded text-slate-500"><span
+                                class="material-icons text-sm">zoom_in</span></button>
+                        <button class="p-1 hover:bg-gray-200 dark:hover:bg-border-dark rounded text-slate-500"><span
+                                class="material-icons text-sm">zoom_out</span></button>
+                    </div>
+                </div>
+                <div class="flex-1 overflow-x-auto p-4 flex gap-3 items-center">
+                    <!-- Scene Card 1 -->
+                    <div class="w-48 shrink-0 group cursor-pointer relative">
+                        <div
+                            class="aspect-video bg-gray-800 rounded-lg overflow-hidden border-2 border-primary relative mb-2 shadow-lg shadow-primary/10">
+                            <img alt="Meeting room scene thumbnail"
+                                class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity"
+                                data-alt="Office meeting room scene thumbnail"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvEGy8CDJ6-IKpEwQD-Z3o-B3dSTd5ANYZUZtMxc3lLtbp_26ET2PqlBzRfm1FE0xWHOz8wtE4A6JXcOe_3GQZnC0Eeij9iGQjrqrJyDJ9T6xfjgX5-zJZpMVfPW-jkq9NAmEAsEzt5PEBURMPHCelIlscg3xQdpfPf9lVPt1SbA7YttVSh6ijGDEIc-hiFU1PKsdsnLIFtobsq2SmX41svaBsgqZPc8n_azeJgnWgLcRARWBNESDC_ScQuHLdmvLiyRL2t8ehCds" />
+                            <div
+                                class="absolute bottom-1 right-1 bg-black/70 px-1.5 rounded text-[10px] font-mono text-white">
+                                00:05</div>
+                        </div>
+                        <p class="text-xs font-medium text-slate-900 dark:text-white truncate px-1">1. Intro : Le
+                            Problème</p>
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400 truncate px-1">Bureau animé, chaos...
+                        </p>
+                        <div
+                            class="h-1 bg-primary w-full mt-2 rounded-full absolute -bottom-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                        </div>
+                    </div>
+                    <!-- Scene Card 2 -->
+                    <div class="w-48 shrink-0 group cursor-pointer opacity-60 hover:opacity-100 transition-opacity">
+                        <div
+                            class="aspect-video bg-gray-800 rounded-lg overflow-hidden border-2 border-transparent hover:border-slate-500 relative mb-2">
+                            <img alt="Data charts scene thumbnail" class="w-full h-full object-cover"
+                                data-alt="Data analytics charts scene thumbnail"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuLjs3FDL5d0AefGkwZbFNy16KMfEGtiP8lnyUgdVf9-iPF8l7rhJLB2P2lrFJE9oWR_xSDnBantOnRgEygpffDWxueITFPJ1x7-m14aQyn40XV6EXL0Ve5pzawfpEph4hEKra7-UVJPpjJ7UxS6gKmKcUG2fzkncJS-uuII7vgevAj__Vday-Uuqiw_w4gSv11n_K2OFoNUgOn2H9V-nIVmxm-CTVZYilbDwCI54v8h4IkDFdB02MVuNHLBSO5FKPczrQHfVn7Rc" />
+                            <div
+                                class="absolute bottom-1 right-1 bg-black/70 px-1.5 rounded text-[10px] font-mono text-white">
+                                00:07</div>
+                        </div>
+                        <p class="text-xs font-medium text-slate-900 dark:text-white truncate px-1">2. Solution :
+                            L'Appli</p>
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400 truncate px-1">Zoom sur le tableau de
+                            bord...</p>
+                    </div>
+                    <!-- Scene Card 3 (Processing) -->
+                    <div class="w-48 shrink-0 relative">
+                        <div
+                            class="aspect-video bg-surface-darker rounded-lg border-2 border-dashed border-primary/30 flex flex-col items-center justify-center relative mb-2">
+                            <div
+                                class="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin mb-2">
+                            </div>
+                            <span class="text-[10px] text-primary font-medium animate-pulse">Génération...</span>
+                        </div>
+                        <p class="text-xs font-medium text-slate-900 dark:text-white truncate px-1">3. Avantage :
+                            Rapidité</p>
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400 truncate px-1">Horloge qui défile...
+                        </p>
+                    </div>
+                    <!-- Add Scene Button -->
+                    <button
+                        class="w-12 h-full flex flex-col items-center justify-center border-l border-gray-200 dark:border-border-dark text-slate-400 hover:text-primary hover:bg-gray-50 dark:hover:bg-surface-darker transition-colors ml-2">
+                        <span class="material-icons">add_circle_outline</span>
+                        <span class="text-[10px] mt-1 font-medium">Ajouter</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+        <!-- Right Panel: Style & Assets -->
+        <aside
+            class="w-72 bg-white dark:bg-surface-dark border-l border-gray-200 dark:border-border-dark flex flex-col shrink-0 overflow-y-auto">
+            <div class="p-5 space-y-6">
+                <h3 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Style Visuel
+                </h3>
+                <!-- Aspect Ratio -->
+                <div>
+                    <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-3">Format</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button
+                            class="flex flex-col items-center gap-2 p-2 rounded-lg bg-primary/10 border border-primary/50 text-primary transition-all">
+                            <div class="w-6 h-4 border-2 border-current rounded-sm"></div>
+                            <span class="text-[10px] font-bold">16:9</span>
+                        </button>
+                        <button
+                            class="flex flex-col items-center gap-2 p-2 rounded-lg bg-gray-50 dark:bg-surface-darker border border-gray-200 dark:border-border-dark text-slate-500 hover:border-slate-400 transition-all">
+                            <div class="w-3 h-5 border-2 border-current rounded-sm"></div>
+                            <span class="text-[10px] font-medium">9:16</span>
+                        </button>
+                        <button
+                            class="flex flex-col items-center gap-2 p-2 rounded-lg bg-gray-50 dark:bg-surface-darker border border-gray-200 dark:border-border-dark text-slate-500 hover:border-slate-400 transition-all">
+                            <div class="w-4 h-4 border-2 border-current rounded-sm"></div>
+                            <span class="text-[10px] font-medium">1:1</span>
+                        </button>
+                    </div>
+                </div>
+                <hr class="border-gray-200 dark:border-border-dark" />
+                <!-- Branding -->
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <label class="text-sm font-medium text-slate-900 dark:text-white">Kit de Marque</label>
+                        <div
+                            class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+                            <input
+                                class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer checked:right-0 checked:border-primary transition-all duration-300 right-5"
+                                id="toggle" name="toggle" type="checkbox" />
+                            <label
+                                class="toggle-label block overflow-hidden h-5 rounded-full bg-gray-300 dark:bg-border-dark cursor-pointer checked:bg-primary/50"
+                                for="toggle"></label>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-gray-50 dark:bg-surface-darker p-3 rounded-lg border border-gray-200 dark:border-border-dark space-y-3">
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-8 h-8 rounded bg-white flex items-center justify-center border border-gray-200">
+                                <span class="material-icons text-primary text-sm">diamond</span>
+                            </div>
+                            <div class="text-xs">
+                                <p class="text-slate-900 dark:text-white font-medium">Logo VidForge</p>
+                                <p class="text-slate-500">Filigrane : Haut Droit</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-4 h-4 rounded-full bg-primary border border-white/20 shadow-sm"></div>
+                            <div class="w-4 h-4 rounded-full bg-slate-900 border border-white/20 shadow-sm"></div>
+                            <div class="w-4 h-4 rounded-full bg-white border border-gray-200 shadow-sm"></div>
+                            <span class="text-[10px] text-slate-500 ml-auto">Palette</span>
+                        </div>
+                    </div>
+                </div>
+                <hr class="border-gray-200 dark:border-border-dark" />
+                <!-- Music Selection -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-900 dark:text-white mb-3">Musique de Fond</label>
+                    <div class="relative mb-3">
+                        <span class="material-icons absolute left-3 top-2.5 text-slate-400 text-sm">search</span>
+                        <input
+                            class="w-full bg-gray-50 dark:bg-surface-darker border border-gray-200 dark:border-border-dark rounded-md py-2 pl-9 pr-3 text-xs focus:ring-1 focus:ring-primary focus:border-primary placeholder-slate-500"
+                            placeholder="Rechercher une ambiance..." type="text" />
+                    </div>
+                    <div class="space-y-1">
+                        <div
+                            class="group flex items-center justify-between p-2 rounded-md hover:bg-gray-100 dark:hover:bg-surface-darker cursor-pointer transition-colors bg-primary/5 dark:bg-primary/10 border border-primary/20">
+                            <div class="flex items-center gap-2 overflow-hidden">
+                                <span class="material-icons text-primary text-base">music_note</span>
+                                <div class="flex flex-col min-w-0">
+                                    <span class="text-xs font-semibold text-primary truncate">Corporate Dynamique</span>
+                                    <span class="text-[10px] text-slate-500 truncate">Énergique • 2:30</span>
+                                </div>
+                            </div>
+                            <span class="material-icons text-primary text-sm">volume_up</span>
+                        </div>
+                        <div
+                            class="group flex items-center justify-between p-2 rounded-md hover:bg-gray-100 dark:hover:bg-surface-darker cursor-pointer transition-colors">
+                            <div class="flex items-center gap-2 overflow-hidden">
+                                <span class="material-icons text-slate-400 text-base">music_note</span>
+                                <div class="flex flex-col min-w-0">
+                                    <span class="text-xs font-medium text-slate-700 dark:text-slate-300 truncate">Techno
+                                        Futuriste</span>
+                                    <span class="text-[10px] text-slate-500 truncate">Électronique • 3:15</span>
+                                </div>
+                            </div>
+                            <span
+                                class="material-icons text-slate-400 text-sm opacity-0 group-hover:opacity-100">play_arrow</span>
+                        </div>
+                        <div
+                            class="group flex items-center justify-between p-2 rounded-md hover:bg-gray-100 dark:hover:bg-surface-darker cursor-pointer transition-colors">
+                            <div class="flex items-center gap-2 overflow-hidden">
+                                <span class="material-icons text-slate-400 text-base">music_note</span>
+                                <div class="flex flex-col min-w-0">
+                                    <span class="text-xs font-medium text-slate-700 dark:text-slate-300 truncate">Chill
+                                        Lo-Fi</span>
+                                    <span class="text-[10px] text-slate-500 truncate">Détendu • 1:45</span>
+                                </div>
+                            </div>
+                            <span
+                                class="material-icons text-slate-400 text-sm opacity-0 group-hover:opacity-100">play_arrow</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </main>
+    <style>
+        /* Custom toggle switch CSS matching theme */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #2547f4;
+        }
+
+        .toggle-checkbox:checked+.toggle-label {
+            background-color: rgba(37, 71, 244, 0.2);
+        }
+    </style>
+</body>
+
+</html>
